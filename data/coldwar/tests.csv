@@ -1,0 +1,12 @@
+mission,test,country,time_utc,time_precision,lat,lon,yield_kt
+Gemini 10,Tamouré,France,1966-07-19 15:05:00,minute,-21.743649,-138.002247,50
+Gemini 10,Ganymède,France,1966-07-21 12:00:00,minute,-21.780835,-138.903544,0
+Salyut 1,Encelade,France,1971-06-12 19:14:57,second,-21.80316,-138.91391,440
+Skylab 3,Melpomène,France,1973-07-28 23:06:00,minute,-21.83,-138.88,0.05
+Skylab 3,Pallas,France,1973-08-18 18:15:00,minute,-21.83,-138.88,4
+Skylab 3,Parthénope,France,1973-08-24 18:00:00,minute,-21.83,-138.88,0.2
+Skylab 3,Tamara,France,1973-08-28 18:30:00,minute,-21.88862,-139.277,6.6
+Skylab 3,Vesta,France,1973-09-13 15:42:00,minute,-21.78122,-138.90476,0
+Salyut 3,Gémeaux,France,1974-07-07 23:15:00,minute,-21.83,-138.88,150
+Salyut 3,Centaure,France,1974-07-17 17:00:00,minute,-21.83,-138.88,4
+Salyut 6,Chinese test 23,China,1978-03-15 05:00:00,minute,41.5,88.5,11

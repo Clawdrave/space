@@ -7,8 +7,8 @@ import pytest
 import requests
 from astropy.io import fits
 
-from secondlight import archive, asteroids, search
-from secondlight import lightcurve as lc
+from space import archive, asteroids, search
+from space import lightcurve as lc
 
 PERIOD, EPOCH, DEPTH = 3.217, 1.1, 4000e-6
 

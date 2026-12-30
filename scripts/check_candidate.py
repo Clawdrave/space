@@ -14,8 +14,8 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from secondlight import archive, catalogs, search
-from secondlight import lightcurve as lc
+from space import archive, catalogs, search
+from space import lightcurve as lc
 
 
 def main() -> None:

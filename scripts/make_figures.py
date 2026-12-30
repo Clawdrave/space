@@ -2,10 +2,9 @@
 """Redraw every figure in the README from the files in data/. Works offline.
 
 python scripts/make_figures.py
-python scripts/make_figures.py --name "New Name"    # redraws the banner title
 """
 
-import argparse
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import matplotlib
@@ -14,29 +13,30 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import LinearSegmentedColormap
+
+from space import passes
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, OUT = ROOT / "data", ROOT / "assets"
 THEMES = {
     "light": {
         "bg": "#ffffff",
-        "ink": "#191919",
-        "soft": "#666666",
-        "grid": "#e8e8e6",
-        "blue": "#257de0",
-        "orange": "#f47230",
+        "ink": "#1f2328",
+        "soft": "#59636e",
+        "grid": "#d1d9e0",
+        "blue": "#0969da",
+        "accent": "#b07d00",
     },
     "dark": {
         "bg": "#0d1117",
-        "ink": "#efefef",
-        "soft": "#9c9c9c",
-        "grid": "#23292f",
-        "blue": "#338ced",
-        "orange": "#e76624",
+        "ink": "#e6edf3",
+        "soft": "#8b949e",
+        "grid": "#30363d",
+        "blue": "#58a6ff",
+        "accent": "#f2cc60",
     },
 }
-plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 12, "axes.titlesize": 14})
+plt.rcParams.update({"font.family": ["Segoe UI", "Arial", "DejaVu Sans"], "font.size": 12, "axes.titlesize": 14})
 
 
 def style(ax, c, title, xlabel="", ylabel=""):
@@ -63,7 +63,7 @@ def funnel(mode):
     fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2)
     y = np.arange(len(table))[::-1]
     # Log scale, so the bars start at 0.6 to keep a single star visible.
-    ax.barh(y, table.stars - 0.6, left=0.6, height=0.56, color=[c["blue"]] * (len(table) - 1) + [c["orange"]])
+    ax.barh(y, table.stars - 0.6, left=0.6, height=0.56, color=[c["blue"]] * (len(table) - 1) + [c["accent"]])
     for yy, stars in zip(y, table.stars):
         ax.text(stars * 1.13, yy, f"{stars:,}", va="center", color=c["ink"], weight="semibold")
     ax.set_xscale("log")
@@ -104,7 +104,7 @@ def imposters(mode):
         part = table[table.object == key]
         ax.plot(part.hours, part.change_percent, "o", ms=4.5, color=c["blue"])
         style(ax, c, title, "Hours from the event", "Brightness change (%)" if key == "rosalia" else "")
-    axes[0].axvline(-0.4, color=c["orange"], lw=2)
+    axes[0].axvline(-0.4, color=c["accent"], lw=2)
     axes[0].text(-1.0, 0.95, "314 Rosalia\nat its closest", ha="right", va="top", color=c["ink"])
     axes[1].text(3.4, -0.24, "missing light is centred\nnearly 2 pixels off the star", color=c["ink"], va="center")
     save(fig, "imposters", mode)
@@ -116,7 +116,7 @@ def audit(mode):
     fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2)
     line = np.array([350, 40000])
     ax.plot(line, line, color=c["soft"], lw=1.2, ls="--")
-    for status, colour, marker in (("reproduced", c["blue"], "o"), ("needs review", c["orange"], "D")):
+    for status, colour, marker in (("reproduced", c["blue"], "o"), ("needs review", c["accent"], "D")):
         part = table[table.status == status]
         ax.scatter(
             part.depth_ppm, part.measured_ppm.clip(lower=50), s=62, marker=marker, color=colour, edgecolor=c["bg"], lw=1.2,
@@ -158,60 +158,154 @@ def pulsators(mode):
     save(fig, "pulsators", mode)
 
 
-def banner(name, tagline, filename, size, title_size):
-    """Real data only: the stars searched, at their sky positions, over the folded dip."""
-    stars = pd.read_csv(DATA / "plots/sector110_stars.csv")
-    dip = pd.read_csv(DATA / "plots/tic4809705_folded.csv").query("ephemeris == 'measured'")
-    scale = size[0] / 15
-    fig = plt.figure(figsize=size, facecolor="#060914")
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_axis_off()
-    glow = np.linspace(-1, 1, 400)
-    xx, yy = np.meshgrid(glow, glow)
-    haze = np.exp(-((xx - 0.45) ** 2 / 0.5 + (yy - 0.15) ** 2 / 0.7))
-    night = LinearSegmentedColormap.from_list("night", ["#060914", "#0d1a38", "#17305f"])
-    ax.imshow(haze, extent=[0, 1, 0, 1], aspect="auto", cmap=night, origin="lower", vmin=0, vmax=1.35)
-    x = 1 - (stars.ra - stars.ra.min()) / np.ptp(stars.ra)
-    y = (stars.dec - stars.dec.min()) / np.ptp(stars.dec)
-    bright = np.clip((14.5 - stars.tmag) / 10, 0.04, 1)
-    warm = np.clip((stars.teff.fillna(6500) - 3000) / 7000, 0, 1).to_numpy()[:, None]
-    colour = (1 - warm) * np.array([1.0, 0.74, 0.5]) + warm * np.array([0.72, 0.84, 1.0])
-    fade = np.clip((x - 0.12) / 0.45, 0.18, 1)
-    ax.scatter(
-        x, y, s=(0.35 + 15 * bright**2.8) * scale, c=np.column_stack([colour, (0.35 + 0.65 * bright) * fade]), lw=0
+LAUNCH = datetime(1966, 7, 18, 22, 20, 26)
+
+
+def tamoure():
+    table = pd.read_csv(DATA / "coldwar/tests.csv").merge(pd.read_csv(DATA / "coldwar/orbits.csv"))
+    row = table[table.test == "Tamouré"].iloc[0]
+    return passes.load_orbit(row.line1, row.line2), row
+
+
+def gemini10(mode):
+    c, (sat, row) = THEMES[mode], tamoure()
+    minute = np.arange(17 * 60 + 40, 18 * 60 + 12, 0.1)
+    height = np.array(
+        [passes.look(sat, LAUNCH + timedelta(minutes=float(m)), row.lat, row.lon)["elevation"] for m in minute]
     )
-    top = stars.assign(x=x, y=y, fade=fade)[stars.tmag < 5]
-    ax.scatter(
-        top.x,
-        top.y,
-        s=110 * scale,
-        c=np.column_stack([np.tile([0.6, 0.78, 1.0], (len(top), 1)), 0.13 * top.fade]),
-        lw=0,
+    fig, ax = plt.subplots(figsize=(11, 4.8), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2)
+    ax.axvspan(1065, 1075, color=c["accent"], alpha=0.22, lw=0)
+    seen = height > 0
+    ax.fill_between(minute[seen], height[seen], color=c["blue"], alpha=0.14, lw=0)
+    ax.plot(minute[seen], height[seen], color=c["blue"], lw=2)
+    best = np.argmax(height)
+    ax.plot(minute[best], height[best], "o", ms=9, color=c["blue"], mec=c["bg"], mew=2)
+    ax.text(1070, 90, "Ordered not to look", ha="center", va="center", color=c["ink"], weight="semibold")
+    ax.annotate(
+        "Closest approach: 800 km,\n73 minutes after the bomb", (minute[best], height[best]), xytext=(1080.6, 71),
+        color=c["ink"], va="center", arrowprops={"arrowstyle": "-", "color": c["soft"], "shrinkB": 7},
+    )  # fmt: skip
+    ax.text(1078.8, 10, "Site still in view,\norder already over", ha="center", va="center", color=c["ink"])
+    style(
+        ax,
+        c,
+        "Gemini 10 passes the French test site, 19 July 1966",
+        "Mission time (hours:minutes)",
+        "Height above the site's horizon (°)",
     )
-    dx = 0.50 + (dip.hours + 4) / 8 * 0.46
-    dy = 0.44 + dip.change_percent * 0.95
-    for width, alpha in ((16, 0.05), (9, 0.09), (4.5, 0.18)):
-        ax.plot(dx, dy, color="#5fb0ff", lw=width * scale, alpha=alpha, solid_capstyle="round")
-    ax.plot(dx, dy, "o-", color="#e4f2ff", lw=1.8 * scale, ms=5 * scale)
-    ax.text(0.05, 0.76, name, color="white", fontsize=title_size, weight="bold", va="center")
-    ax.text(0.052, 0.575, tagline, color="#b9c8e2", fontsize=title_size * 0.32, va="center", linespacing=1.5)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    fig.savefig(OUT / filename, dpi=160)
-    plt.close(fig)
+    ax.set_ylim(0, 98)
+    ax.set_xlim(1062, 1090)
+    ticks = np.arange(1065, 1091, 5)
+    ax.set_xticks(ticks, [f"{t // 60}:{t % 60:02d}" for t in ticks])
+    save(fig, "gemini10", mode)
+
+
+def globe(cx, cy, r, lat0=-8.0, lon0=-138.0):
+    """Gemini 10's real path over the Pacific, on a plain globe, in front of the real stars searched."""
+
+    def project(lat, lon, scale=1.0):
+        a, b, a0 = np.radians(lat), np.radians(np.asarray(lon) - lon0), np.radians(lat0)
+        depth = np.sin(a0) * np.sin(a) + np.cos(a0) * np.cos(a) * np.cos(b)
+        x = np.cos(a) * np.sin(b)
+        y = np.cos(a0) * np.sin(a) - np.sin(a0) * np.cos(a) * np.cos(b)
+        return cx + r * scale * x, cy - r * scale * y, (depth > 0) | (scale * np.hypot(x, y) > 1)
+
+    def line(lat, lon, scale=1.0):
+        x, y, shown = project(lat, lon, scale)
+        path, pen = "", False
+        for px, py, ok in zip(x, y, shown):
+            path += f"{'L' if pen else 'M'}{px:.1f} {py:.1f}" if ok else ""
+            pen = ok
+        return path
+
+    span = np.arange(-180, 181, 4.0)
+    grid = "".join(line(np.full_like(span, lat), span + lon0) for lat in range(-60, 61, 20))
+    grid += "".join(line(span[(span >= -80) & (span <= 80)], np.full(41, lon)) for lon in range(0, 360, 20))
+    sat, row = tamoure()
+    track = [passes.look(sat, datetime(1966, 7, 19, 15, 58) + timedelta(seconds=30 * k), 0, 0) for k in range(96)]
+    path = line(np.array([t["lat"] for t in track]), np.array([t["lon"] for t in track]), 1.12)
+    sx, sy, _ = project(np.array([row.lat]), np.array([row.lon]))
+    return (
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#0d1117" stroke="#30363d"/>'
+        f'<path d="{grid}" fill="none" stroke="#30363d" stroke-width="1"/>'
+        f'<path d="{path}" fill="none" stroke="#f2cc60" stroke-width="2.5" stroke-linecap="round"/>'
+        f'<circle cx="{sx[0]:.1f}" cy="{sy[0]:.1f}" r="16" fill="#ff7b72" opacity="0.18"/>'
+        f'<circle cx="{sx[0]:.1f}" cy="{sy[0]:.1f}" r="5" fill="#ff7b72"/>'
+    )
+
+
+def stars(x0, y0, w, h, limit=11.2):
+    """The middle of the searched band, cropped so real stars fill the frame."""
+    table = pd.read_csv(DATA / "plots/sector110_stars.csv").query("tmag < @limit")
+    x = 1 - (table.ra - table.ra.min()) / np.ptp(table.ra)
+    y = 1 - (table.dec - table.dec.min()) / np.ptp(table.dec)
+    x, y = (x - 0.36) / 0.28, (y - 0.36) / 0.28
+    keep = x.between(0, 1) & y.between(0, 1)
+    size = np.clip((limit + 0.5 - table.tmag) * 0.32, 0.5, 2.4)
+    dots = "".join(
+        f'<circle cx="{x0 + w * a:.1f}" cy="{y0 + h * b:.1f}" r="{s:.2f}"/>'
+        for a, b, s in zip(x[keep], y[keep], size[keep])
+    )
+    return f'<g fill="#58a6ff" opacity="0.7">{dots}</g>'
+
+
+SANS = "ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, monospace"
+LABEL = "space: hunting for discoveries in public space data"
+DEFS = (
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/>'
+    '<stop offset="1" stop-color="#161b2e"/></linearGradient><radialGradient id="glow"><stop offset="0" '
+    'stop-color="#58a6ff" stop-opacity="0.18"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></radialGradient></defs>'
+)
+
+
+def words(x, y, size, text, fill, font=SANS, extra=""):
+    return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{fill}" {extra}>{text}</text>'
+
+
+def banner():
+    """Same layout and colours as the math repo's banner, so the two sit together."""
+    art = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="{LABEL}">'
+        f'<title>{LABEL}</title>{DEFS}<rect width="1280" height="360" rx="20" fill="url(#g)"/>'
+        '<circle cx="1055" cy="169" r="202" fill="url(#glow)"/>'
+        '<rect x="910" y="24" width="290" height="290" rx="10" fill="none" stroke="#30363d"/>'
+        + stars(918, 32, 274, 274)
+        + globe(1055, 169, 100)
+        + words(80, 178, 96, "space", "#e6edf3", extra='font-weight="700" letter-spacing="-3"')
+        + words(84, 230, 26, "Looking for what everyone missed in public space data.", "#8b949e")
+        + words(84, 266, 26, "Every find gets attacked before it gets believed.", "#8b949e")
+        + words(1055, 340, 13, "Gemini 10 over a French test site, 1966", "#8b949e", MONO, 'text-anchor="middle"')
+        + "</svg>\n"
+    )
+    (OUT / "banner.svg").write_text(art, encoding="utf-8", newline="\n")
+
+
+def social():
+    """GitHub's link preview must be a PNG, so this one is drawn as SVG and converted."""
+    import resvg_py
+
+    art = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">'
+        f'{DEFS}<rect width="1280" height="640" fill="url(#g)"/><circle cx="960" cy="320" r="340" fill="url(#glow)"/>'
+        + stars(690, 40, 550, 560)
+        + globe(965, 320, 200)
+        + words(80, 300, 132, "space", "#e6edf3", "Segoe UI", 'font-weight="700" letter-spacing="-4"')
+        + words(86, 366, 30, "Looking for what everyone", "#8b949e", "Segoe UI")
+        + words(86, 408, 30, "missed in public space data.", "#8b949e", "Segoe UI")
+        + "</svg>"
+    )
+    (OUT / "social-preview.png").write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=art)))
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--name", default="Second Light")
-    parser.add_argument("--tagline", default="A skeptical second look at public space data")
-    args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     for mode in THEMES:
-        for draw in (funnel, candidate, imposters, audit, pulsators):
+        for draw in (gemini10, funnel, candidate, imposters, audit, pulsators):
             draw(mode)
-    banner(args.name, args.tagline, "banner.png", (15, 5), 50)
-    banner(args.name, args.tagline.replace(" at ", "\nat "), "social-preview.png", (8, 4), 30)
+    banner()
+    social()
 
 
 if __name__ == "__main__":

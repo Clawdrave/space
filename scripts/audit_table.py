@@ -20,8 +20,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from secondlight import archive, search
-from secondlight import lightcurve as lc
+from space import archive, search
+from space import lightcurve as lc
 
 PERIOD_TOLERANCE = 0.0015
 EPOCH_TOLERANCE = 0.4

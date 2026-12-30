@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from secondlight import archive, lightcurve, search
+from space import archive, lightcurve, search
 
 FIELDS = {"tic": "TICID", "ra": "RA_OBJ", "dec": "DEC_OBJ", "tmag": "TESSMAG", "teff": "TEFF", "radius": "RADIUS"}
 

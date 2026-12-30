@@ -1,31 +1,44 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Second Light. A band of 11,491 stars at their real sky positions, crossed by a measured dip in starlight.">
+  <img src="assets/banner.svg" width="100%" alt="space: hunting for discoveries in public space data">
 </p>
 
 <p align="center">
-  <a href="#findings">Findings</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#limits">Limits</a> ·
-  <a href="docs/methods.md">Methods</a>
+  <img alt="language" src="https://img.shields.io/badge/language-Python-58a6ff?style=flat-square&labelColor=161b22">
+  <img alt="data" src="https://img.shields.io/badge/data-public-3fb950?style=flat-square&labelColor=161b22">
+  <img alt="status" src="https://img.shields.io/badge/status-not%20peer%20reviewed-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-A telescope's first image is called *first light*. This project takes the second look: it searches public space data for things worth reporting, then tries hard to prove each one wrong.
-
-The first run covers **11,491 stars** from TESS Sector 110, downloaded two days after NASA released it. No account, API key or telescope is needed to repeat it.
-
-> [!IMPORTANT]
-> These are working results. They have not been peer reviewed, and no new planet is claimed.
+Space agencies publish far more than anyone has time to look at. This repo looks again, at Cold War missions and at brand-new telescope data, then tries hard to prove each find wrong. No account, API key or telescope is needed to repeat any of it.
 
 ## Findings
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **2** | **104 of 122** candidates in the same published table reproduce. The other 18 need a closer look. | Measured, not yet reviewed one by one |
-| **3** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
+| **1** | Mission Control ordered the crew of **Gemini 10** not to look at a French nuclear test. The order ended **before** their closest pass. | Order: in NASA's transcript. Timing: calculated here |
+| **2** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
+| **3** | **104 of 122** candidates in the same published table reproduce. The other 18 need a closer look. | Measured, not yet reviewed one by one |
+| **4** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
 
-### 1. A planet candidate on the wrong orbit
+### 1. "Don't look at the ground"
+
+On 19 July 1966, John Young and Michael Collins were in orbit when France dropped a 50-kiloton bomb near Mururoa. NASA's transcript has Mission Control telling them:
+
+> "between time 17:45 and 17:55 keep your eyes in the cockpit, don't look at the ground"
+
+Five hours later Deke Slayton teased them for being so quiet: "As soon as the French stop shooting at you, why don't you do a little more talking from here on?"
+
+Working from the tracked orbit, the site rose into view at about 17:50, was closest at about 17:58 and set at about 18:05. So the order covered the approach but not the closest part of the pass. The bomb itself had gone off 73 minutes before that, with the spacecraft on the other side of the horizon.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/gemini10-dark.png">
+  <img src="assets/gemini10-light.png" alt="Height of Gemini 10 above the test site's horizon against mission time. The order not to look covers 17:45 to 17:55. The closest approach comes at about 17:58, after it ends.">
+</picture>
+
+**Is there a photo?** None found. [The full account](docs/gemini10.md) covers the evidence, a second warning two days later that left the crew guessing, and what could be wrong.
+
+**Everyone else in orbit.** Apollo 8 aside, eleven French and Chinese atmospheric tests were found to fall within a crewed flight, from Gemini 10 to Salyut 6. In every case the site was below the crew's horizon at the moment of the blast. The best remaining lead is Skylab 3, which passed 794 km from the *Pallas* test 22 minutes afterwards, in daylight.
+
+### 2. A planet candidate on the wrong orbit
 
 [Salinas et al. (2025)](https://doi.org/10.1093/mnras/staf347) list something crossing the Sun-like star TIC 4809705 every 4.461 days. Folding the starlight at that period shows nothing. Folding it at 1.4645 days shows a clean dip of about 0.3%.
 
@@ -40,7 +53,7 @@ The first run covers **11,491 stars** from TESS Sector 110, downloaded two days 
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source.
 
-### 2. Checking the rest of the table
+### 3. Checking the rest of the table
 
 One mismatch could be a mistake in this code. So the same test was run on all 122 candidates in the table, allowing for rounding in the printed values. Most land on the line, which shows the method works.
 
@@ -51,7 +64,7 @@ One mismatch could be a mistake in this code. So the same test was run on all 12
 
 The 18 orange points are **not** 18 errors. Most show a real dip whose printed period or start time is slightly off, and some are too faint to judge here. TIC 4809705 stands out because neither printed value lands on a dip, while a strong signal sits at another period. Every measurement is in [`data/audit_salinas2025.csv`](data/audit_salinas2025.csv).
 
-### 3. Fifty-three pulsating stars
+### 4. Fifty-three pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -96,7 +109,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-**Check the headline result yourself.** This takes about ten seconds:
+**Check the planet candidate yourself.** This takes about ten seconds:
 
 ```sh
 python scripts/check_candidate.py 4809705 --period 1.464512 --epoch 4345.7598
@@ -105,6 +118,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 
 | To do this | Run this |
 | --- | --- |
+| See who was over which nuclear test, offline | `python scripts/cold_war_passes.py` |
 | Search a few hundred stars | `python scripts/search_sector.py --sector 110 --limit 200` |
 | Search a whole sector (streams about 21 GB) | `python scripts/search_sector.py --sector 110` |
 | Repeat the audit of the published table | `python scripts/audit_table.py data/salinas2025_table3.csv` |
@@ -115,10 +129,10 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 <summary><b>What is in the repository</b></summary>
 
 ```text
-secondlight/     the library: archive access, light curves, search, catalogues, asteroids
+space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes
 scripts/         command-line tools built on it
 data/            results, plus the small files behind each figure
-docs/methods.md  thresholds, assumptions and known weak points
+docs/            methods and weak points, plus the Gemini 10 account
 tests/           offline tests on synthetic stars with known answers
 assets/          figures in light and dark versions
 ```
@@ -134,6 +148,9 @@ assets/          figures in light and dark versions
 
 ## Next
 
+- [ ] Date the Skylab 3 photo of the Tuamotu atolls (SL3-121-2332) and check the frames around it for the *Pallas* cloud
+- [ ] Inspect the unlocated Gemini 10 cloud photos at full size
+- [ ] Extend the search to uncrewed weather satellites, which watched the Pacific during the French tests
 - [ ] Work out whether TIC 4809705 is a planet candidate or an eclipsing binary
 - [ ] Share the orbit correction with the authors and ExoFOP
 - [ ] Review the 18 unmatched candidates one at a time
@@ -144,4 +161,6 @@ assets/          figures in light and dark versions
 
 Inspired by Ankit Panda's [investigation of an Apollo 8 photograph](https://panda.substack.com/p/verifying-if-apollo-8s-crew-saw-chinas) and its [open code](https://github.com/ankitpanda/Apollo8CHIC8).
 
-This work uses public data from NASA's TESS mission, held at the [Mikulski Archive for Space Telescopes](https://archive.stsci.edu/), including [TESS-SPOC](https://doi.org/10.17909/t9-wpz1-8s54) and QLP light curves. It also uses the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [ExoFOP](https://exofop.ipac.caltech.edu/tess/), the [AAVSO VSX](https://vsx.aavso.org/), the [TESS Eclipsing Binary Catalog](http://tessebs.villanova.edu/), [SIMBAD](https://simbad.cds.unistra.fr/simbad/) and [JPL Solar System Dynamics](https://ssd.jpl.nasa.gov/). The candidate table is transcribed from Salinas et al. (2025), [MNRAS](https://doi.org/10.1093/mnras/staf347), [arXiv:2502.07542](https://arxiv.org/abs/2502.07542).
+Historical orbits come from [Jonathan McDowell's archive](https://planet4589.org/space/elements/), Gemini transcripts from [NASA](https://www.nasa.gov/history/mission-transcripts-mercury-gemini-and-apollo/), Gemini photographs from [March to the Moon](https://tothemoon.im-ldi.com/gallery/gemini), and test times from Wikipedia's lists of [French](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_France) and [Chinese](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_China) tests.
+
+The star search uses public data from NASA's TESS mission, held at the [Mikulski Archive for Space Telescopes](https://archive.stsci.edu/), including [TESS-SPOC](https://doi.org/10.17909/t9-wpz1-8s54) and QLP light curves. It also uses the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [ExoFOP](https://exofop.ipac.caltech.edu/tess/), the [AAVSO VSX](https://vsx.aavso.org/), the [TESS Eclipsing Binary Catalog](http://tessebs.villanova.edu/), [SIMBAD](https://simbad.cds.unistra.fr/simbad/) and [JPL Solar System Dynamics](https://ssd.jpl.nasa.gov/). The candidate table is transcribed from Salinas et al. (2025), [MNRAS](https://doi.org/10.1093/mnras/staf347), [arXiv:2502.07542](https://arxiv.org/abs/2502.07542).

@@ -85,3 +85,10 @@ The table was read from the arXiv PDF by a script. It returned 122 rows, the num
 **TIC 319367605.** JPL's small-body search gives one asteroid brighter than magnitude 18 in the field. JPL Horizons, using the TESS spacecraft as the observer, puts 314 Rosalia (magnitude 14.7) 44 arcseconds away at about 22:35–22:40 UT on 20 November 2026. The spike peaked at 23:04. The asteroid should add about 1.3% to the star's light. The spike was 1.1%.
 
 **HD 36815 (TIC 46370644).** Two dips appear 12.9 days apart in Sector 110. No regular orbit with that spacing, or half or a third of it, could have hidden in Sectors 6 and 32. In the pixels, some brighten while others fade, and the lost light is centred 1.8 pixels from the star.
+
+## Spacecraft passes
+
+- **Which tests.** A list of nuclear tests was compared by date with crewed flights from 1961 to 1981. Underground tests were dropped, as was a 1963 Nevada safety test with no yield during Mercury-Atlas 9. Apollo 8 is left to the work that inspired this project. Test times and positions come from Wikipedia's tables, not primary records, and most are given only to the minute.
+- **Orbits.** Each test uses the last published elements before it, run through SGP4 without drag. Skylab's are up to nine days old.
+- **Check.** All eleven sites stay more than 15 degrees below the horizon if the listed time is moved two minutes either way.
+- **Limits.** Mountains, refraction, cloud and window direction are ignored. "Above the horizon" does not mean anyone was looking.
