@@ -93,23 +93,6 @@ def candidate(mode):
     save(fig, "candidate", mode)
 
 
-def imposters(mode):
-    c, table = THEMES[mode], pd.read_csv(DATA / "plots/imposters.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2, wspace=0.05)
-    for ax, key, title in (
-        (axes[0], "rosalia", "An asteroid drifts past (TIC 319367605)"),
-        (axes[1], "hd36815", "A camera artefact (HD 36815)"),
-    ):
-        part = table[table.object == key]
-        ax.plot(part.hours, part.change_percent, "o", ms=4.5, color=c["blue"])
-        style(ax, c, title, "Hours from the event", "Brightness change (%)" if key == "rosalia" else "")
-    axes[0].axvline(-0.4, color=c["accent"], lw=2)
-    axes[0].text(-1.0, 0.95, "314 Rosalia\nat its closest", ha="right", va="top", color=c["ink"])
-    axes[1].text(3.4, -0.24, "missing light is centred\nnearly 2 pixels off the star", color=c["ink"], va="center")
-    save(fig, "imposters", mode)
-
-
 def audit(mode):
     c, table = THEMES[mode], pd.read_csv(DATA / "audit_salinas2025.csv")
     fig, ax = plt.subplots(figsize=(9, 6.6), layout="constrained")
@@ -302,7 +285,7 @@ def social():
 def main():
     OUT.mkdir(exist_ok=True)
     for mode in THEMES:
-        for draw in (gemini10, funnel, candidate, imposters, audit, pulsators):
+        for draw in (gemini10, funnel, candidate, audit, pulsators):
             draw(mode)
     banner()
     social()

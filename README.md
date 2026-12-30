@@ -18,8 +18,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | **2** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
 | **3** | A Skylab photo logged only as "Pacific Atoll" shows **Pratas**, a disputed island held by Taiwan. | Outline matches today's map |
 | **4** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **5** | **104 of 122** candidates in the same published table reproduce. The other 18 need a closer look. | Measured, not yet reviewed one by one |
-| **6** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
+| **5** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
 
 ### 1. "Don't look at the ground"
 
@@ -68,21 +67,11 @@ Frame [SL3-124-2758](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&
 - **Repeatable.** A blind search returns the same period in every sector tested: 8, 9, 35, 62, 89, 99 and 110, from 2019 to 2026.
 - **Independent.** Light curves from NASA's SPOC pipeline and MIT's QLP pipeline agree.
 - **On target.** The missing light peaks on the star's own pixel.
+- **The method works.** The same test recovers 104 of the 122 candidates in the table. [Details](docs/methods.md).
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source.
 
-### 5. Checking the rest of the table
-
-One mismatch could be a mistake in this code. So the same test was run on all 122 candidates in the table, allowing for rounding in the printed values. Most land on the line, which shows the method works.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/audit-dark.png">
-  <img src="assets/audit-light.png" alt="Scatter plot of published against measured depth. 104 candidates follow the one-to-one line. 18 fall below it, including TIC 4809705.">
-</picture>
-
-The 18 orange points are **not** 18 errors. Most show a real dip whose printed period or start time is slightly off, and some are too faint to judge here. TIC 4809705 stands out because neither printed value lands on a dip, while a strong signal sits at another period. Every measurement is in [`data/audit_salinas2025.csv`](data/audit_salinas2025.csv).
-
-### 6. Fifty-three pulsating stars
+### 5. Fifty-three pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -90,18 +79,6 @@ These stars brighten and dim every 27 minutes to 5 hours. None is listed in the 
   <source media="(prefers-color-scheme: dark)" srcset="assets/pulsators-dark.png">
   <img src="assets/pulsators-light.png" alt="Six example light curves, with rhythms from 4.4 hours down to 27 minutes.">
 </picture>
-
-## The ones that got away
-
-Two signals looked like discoveries and were not. Here is what they really were.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/imposters-dark.png">
-  <img src="assets/imposters-light.png" alt="Left: a dip and spike caused by asteroid 314 Rosalia. Right: a convincing dip on HD 36815 caused by the camera.">
-</picture>
-
-- **An asteroid.** The "planet" at TIC 319367605 was 314 Rosalia. JPL's records put it 44 arcseconds from the star, as seen from the spacecraft, within about 30 minutes of the spike.
-- **The camera.** HD 36815 dipped twice in Sector 110 and never in Sectors 6 or 32. The missing light was centred nearly two pixels from the star.
 
 ## How it works
 

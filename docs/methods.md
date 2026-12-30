@@ -80,11 +80,12 @@ The table was read from the arXiv PDF by a script. It returned 122 rows, the num
 
 `blind_period_d` in the results is a machine's first guess. For stars with few dips it is often wrong. Do not treat it as a corrected period.
 
-## False alarms
+104 of the 122 rows reproduce. The other 18 are not 18 errors: most show a real dip whose printed period or start time is slightly off, and some are too faint to judge here.
 
-**TIC 319367605.** JPL's small-body search gives one asteroid brighter than magnitude 18 in the field. JPL Horizons, using the TESS spacecraft as the observer, puts 314 Rosalia (magnitude 14.7) 44 arcseconds away at about 22:35–22:40 UT on 20 November 2026. The spike peaked at 23:04. The asteroid should add about 1.3% to the star's light. The spike was 1.1%.
-
-**HD 36815 (TIC 46370644).** Two dips appear 12.9 days apart in Sector 110. No regular orbit with that spacing, or half or a third of it, could have hidden in Sectors 6 and 32. In the pixels, some brighten while others fade, and the lost light is centred 1.8 pixels from the star.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/audit-dark.png">
+  <img src="../assets/audit-light.png" alt="Scatter plot of published against measured depth. 104 candidates follow the one-to-one line. 18 fall below it, including TIC 4809705.">
+</picture>
 
 ## Spacecraft passes
 
