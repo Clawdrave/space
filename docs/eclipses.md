@@ -1,6 +1,6 @@
 # Two pairs of stars that eclipse
 
-Both were found in NASA's TESS data, in the first month TESS ever watched them. In each, two stars pass in front of each other as seen from Earth. Such pairs are valuable because the eclipses, combined with the stars' speeds, give their sizes and masses directly.
+Both were found in NASA's TESS data, in the first month TESS ever watched them. Earlier TESS pointings just missed both, by about 25 pixels. In each, two stars pass in front of each other as seen from Earth. Such pairs are valuable because the eclipses, combined with the stars' speeds, give their sizes and masses directly.
 
 ## HD 31412 B: one red dwarf is really two
 
@@ -39,7 +39,7 @@ BD-01 454 was already known to be two stars, from the double lines in its spectr
 
 - **Speeds.** Spectra of either pair through one orbit would confirm it and give the masses.
 - **More eclipses.** One month of data fixes the period of each, but not how the orbits change.
-- **A fuller search for earlier reports.** Neither star is listed as eclipsing in the AAVSO variable star index, the TESS eclipsing binary catalogue or ExoFOP, as of 30 December 2026. The papers listed for them in SIMBAD do not mention eclipses in their titles; we read the most relevant ones, not all. Independent searches also post lists of new eclipsing stars online. One of the largest, [occulta](https://zenodo.org/records/24440416), could not be checked.
+- **A fuller search for earlier reports.** Neither star is listed as eclipsing in the AAVSO variable star index, the TESS eclipsing binary catalogue or ExoFOP, as of 30 December 2026. The papers listed for them in SIMBAD do not mention eclipses in their titles; we read the most relevant ones, not all. Neither is in the published lists of [occulta](https://zenodo.org/records/24440416), a large independent search, but those lists stop at TESS Sector 104, before either star was seen. VizieR was down and still needs checking.
 
 ## Repeat it
 
