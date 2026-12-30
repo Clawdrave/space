@@ -2,6 +2,11 @@
 
 **In short:** NASA told a crew in orbit not to look at the Earth because of a French nuclear test. The order is on the record. By our calculation it ended two to three minutes before their closest approach. No photograph of the site from that pass has been found.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/gemini10-dark.png">
+  <img src="../../assets/gemini10-light.png" alt="Height of Gemini 10 above the test site's horizon against mission time. The order not to look covers 17:45 to 17:55. The closest approach comes at about 17:58, after it ends.">
+</picture>
+
 ## What happened
 
 Mission times count from launch, taken as 22:20:26 UTC on 18 July 1966.
@@ -39,6 +44,10 @@ The archive lists 374 Gemini 10 images. It gives no times, and its orbit field i
 - **The orbit** is a reconstruction. Two sets of elements for this phase, 35 minutes apart, agree on the pass to within about a minute.
 - **The time of the bomb** is given only to the minute, in a secondary source. An error of 20 minutes or more would be needed to put the spacecraft in view.
 - **Whether they looked** is unknown. The order ended while the site was in view, but the transcript records nothing said between 17:25 and 18:13, and they were just waking up.
+
+## Everyone else in orbit
+
+Apollo 8 aside, eleven French and Chinese atmospheric tests were found to fall within a crewed flight, from Gemini 10 to Salyut 6. In every case the site was below the crew's horizon at the moment of the blast. Run `python scripts/cold_war_passes.py` to see them.
 
 ## Is this new?
 

@@ -14,48 +14,13 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | Mission Control ordered the crew of **Gemini 10** not to look at a French nuclear test. The order ended **before** their closest pass. | Order: in NASA's transcript. Timing: calculated here |
+| **1** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
 | **2** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
-| **3** | A Skylab photo logged only as "Pacific Atoll" shows **Pratas**, a disputed island held by Taiwan. | Outline matches today's map |
-| **4** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **5** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
+| **3** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
 
-### 1. "Don't look at the ground"
+Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
-On 19 July 1966, John Young and Michael Collins were in orbit when France dropped a 50-kiloton bomb near Mururoa. NASA's transcript has Mission Control telling them:
-
-> "between time 17:45 and 17:55 keep your eyes in the cockpit, don't look at the ground"
-
-Five hours later Deke Slayton teased them for being so quiet: "As soon as the French stop shooting at you, why don't you do a little more talking from here on?"
-
-Working from the tracked orbit, the site rose into view at about 17:50, was closest at about 17:58 and set at about 18:05. So the order covered the approach but not the closest part of the pass. The bomb itself had gone off 73 minutes before that, with the spacecraft on the other side of the horizon.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/gemini10-dark.png">
-  <img src="assets/gemini10-light.png" alt="Height of Gemini 10 above the test site's horizon against mission time. The order not to look covers 17:45 to 17:55. The closest approach comes at about 17:58, after it ends.">
-</picture>
-
-**Is there a photo?** None found. [The full account](docs/gemini10.md) covers the evidence, a second warning two days later that left the crew guessing, and what could be wrong.
-
-**Everyone else in orbit.** Apollo 8 aside, eleven French and Chinese atmospheric tests were found to fall within a crewed flight, from Gemini 10 to Salyut 6. In every case the site was below the crew's horizon at the moment of the blast.
-
-### 2. Dating a photo from the islands in it
-
-Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=121&frame=2332) shows the Tuamotu atolls. NASA's 1973 log and its database give no date. But the pattern of islands shows where the camera was, and two Skylab passes fit closely: 2 September and 20 August. Earlier frames on the same roll show the aftermath of an earthquake on 28 August and a storm that formed on 1 September. If the roll is in order, it was 2 September.
-
-<p align="center"><img src="assets/skylab-tuamotu.jpg" width="80%" alt="Left: Skylab's photo of atolls. Right: the same photo with today's coastlines drawn over it in red. They line up."></p>
-
-*Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo.
-
-### 3. The "Pacific Atoll" that is Pratas
-
-Frame [SL3-124-2758](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=124&frame=2758) is logged as "Pacific Atoll" and has no place name in NASA's database. It is Pratas, also called Dongsha, in the South China Sea.
-
-<p align="center"><img src="assets/skylab-pratas.jpg" width="80%" alt="Left: Skylab's photo of a ring-shaped reef with a small island on its rim. Right: today's map of Pratas, turned upside down, with the same outline."></p>
-
-*Left, the photo. Right, today's map, turned so south is up. Yellow is the island; red is its modern runway.* [How both photos were worked out](docs/skylab.md).
-
-### 4. A planet candidate on the wrong orbit
+### 1. A planet candidate on the wrong orbit
 
 [Salinas et al. (2025)](https://doi.org/10.1093/mnras/staf347) list something crossing the Sun-like star TIC 4809705 every 4.461 days. Folding the starlight at that period shows nothing. Folding it at 1.4645 days shows a clean dip of about 0.3%.
 
@@ -71,7 +36,15 @@ Frame [SL3-124-2758](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source.
 
-### 5. Fifty-three pulsating stars
+### 2. Dating a photo that never had a date
+
+Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=121&frame=2332) shows the Tuamotu atolls. NASA's 1973 log and its database give no date. But the pattern of islands shows where the camera was, and two Skylab passes fit closely: 2 September and 20 August. Earlier frames on the same roll show the aftermath of an earthquake on 28 August and a storm that formed on 1 September. If the roll is in order, it was 2 September.
+
+<p align="center"><img src="assets/skylab-tuamotu.jpg" width="80%" alt="Left: Skylab's photo of atolls. Right: the same photo with today's coastlines drawn over it in red. They line up."></p>
+
+*Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was first checked as a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo. [How it was worked out](docs/skylab.md).
+
+### 3. Fifty-three pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -128,7 +101,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes
 scripts/         command-line tools built on it
 data/            results, plus the small files behind each figure
-docs/            methods and weak points, plus the Gemini 10 and Skylab accounts
+docs/            methods and weak points, the Skylab photo, and smaller notes
 tests/           offline tests on synthetic stars with known answers
 assets/          figures in light and dark versions
 ```
@@ -144,9 +117,8 @@ assets/          figures in light and dark versions
 
 ## Next
 
-- [ ] Identify the other unnamed atolls in the Skylab 3 photos and date the Pratas frame
-- [ ] Offer the date and place name to NASA's photo archive
-- [ ] Inspect the unlocated Gemini 10 cloud photos at full size
+- [ ] Look for other undated photos the same method can date
+- [ ] Offer the photo's date to NASA's archive
 - [ ] Extend the search to uncrewed weather satellites, which watched the Pacific during the French tests
 - [ ] Work out whether TIC 4809705 is a planet candidate or an eclipsing binary
 - [ ] Share the orbit correction with the authors and ExoFOP

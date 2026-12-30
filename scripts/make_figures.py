@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Redraw every figure in the README from the files in data/. Works offline.
+"""Redraw every chart and banner from the files in data/. Works offline.
 
 python scripts/make_figures.py
 """
@@ -184,8 +184,8 @@ def gemini10(mode):
     save(fig, "gemini10", mode)
 
 
-def globe(cx, cy, r, lat0=-8.0, lon0=-138.0):
-    """Gemini 10's real path over the Pacific, on a plain globe, in front of the real stars searched."""
+def globe(cx, cy, r, lat0=-8.0, lon0=-145.0):
+    """Skylab's real path when it took the dated photo, on a plain globe, in front of the real stars searched."""
 
     def project(lat, lon, scale=1.0):
         a, b, a0 = np.radians(lat), np.radians(np.asarray(lon) - lon0), np.radians(lat0)
@@ -205,10 +205,13 @@ def globe(cx, cy, r, lat0=-8.0, lon0=-138.0):
     span = np.arange(-180, 181, 4.0)
     grid = "".join(line(np.full_like(span, lat), span + lon0) for lat in range(-60, 61, 20))
     grid += "".join(line(span[(span >= -80) & (span <= 80)], np.full(41, lon)) for lon in range(0, 360, 20))
-    sat, row = tamoure()
-    track = [passes.look(sat, datetime(1966, 7, 19, 15, 58) + timedelta(seconds=30 * k), 0, 0) for k in range(96)]
+    when = datetime(1973, 9, 2, 22, 27, 30)
+    orbits = pd.read_csv(DATA / "coldwar/skylab_orbits.csv").itertuples(index=False)
+    sat = passes.load_orbit(*min(orbits, key=lambda o: abs(passes.epoch(o.line1) - when)))
+    track = [passes.look(sat, when + timedelta(seconds=30 * k), 0, 0) for k in range(-48, 48)]
+    atolls = pd.read_csv(DATA / "coldwar/skylab_2332_points.csv")
     path = line(np.array([t["lat"] for t in track]), np.array([t["lon"] for t in track]), 1.12)
-    sx, sy, _ = project(np.array([row.lat]), np.array([row.lon]))
+    sx, sy, _ = project(np.array([atolls.lat.mean()]), np.array([atolls.lon.mean()]))
     return (
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#0d1117" stroke="#30363d"/>'
         f'<path d="{grid}" fill="none" stroke="#30363d" stroke-width="1"/>'
@@ -259,7 +262,7 @@ def banner():
         + words(80, 178, 96, "space", "#e6edf3", extra='font-weight="700" letter-spacing="-3"')
         + words(84, 230, 26, "Discovering things in public space data,", "#8b949e")
         + words(84, 266, 26, "from Cold War missions to distant stars.", "#8b949e")
-        + words(1055, 340, 13, "Gemini 10 over a French test site, 1966", "#8b949e", MONO, 'text-anchor="middle"')
+        + words(1055, 340, 13, "Skylab over the Tuamotu atolls, 1973", "#8b949e", MONO, 'text-anchor="middle"')
         + "</svg>\n"
     )
     (OUT / "banner.svg").write_text(art, encoding="utf-8", newline="\n")
