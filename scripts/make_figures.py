@@ -13,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
 from space import passes
 
@@ -91,6 +92,46 @@ def candidate(mode):
         style(ax, c, title, "Hours from predicted dip", "Brightness change (%)" if key == "measured" else "")
         ax.set_xlim(-4.2, 4.2)
     save(fig, "candidate", mode)
+
+
+def eclipses(mode):
+    """HD 31412 B: which pixels dim, the two eclipses, and why it takes two stars."""
+    c = THEMES[mode]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.9), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2, wspace=0.05)
+
+    pixels = pd.read_csv(DATA / "plots/hd31412_pixels.csv")
+    dimming = pixels.pivot(index="row", columns="column", values="dimming").to_numpy()
+    ramp = LinearSegmentedColormap.from_list("dimming", [c["bg"], c["blue"]])
+    axes[0].pcolormesh(np.clip(dimming, 0, None), cmap=ramp, edgecolor=c["grid"], lw=0.6)
+    # Star positions in pixels, from catalogue positions moved to the date of the data.
+    for name, x, y, height in (("A, the bright star", 5.094, 7.087, 12.2), ("B, the red dwarf", 5.606, 6.196, 1.6)):
+        axes[0].plot(x + 0.5, y + 0.5, "o", ms=11, mfc="none", mec=c["accent"], mew=2.2)
+        axes[0].annotate(
+            name, (x + 0.5, y + 0.5), xytext=(5.5, height), color=c["ink"], weight="semibold", ha="center",
+            arrowprops={"arrowstyle": "-", "color": c["soft"], "shrinkB": 8},
+        )  # fmt: skip
+    style(axes[0], c, "The light goes missing at star B")
+    axes[0].grid(False)
+    axes[0].set_xticks([])
+    axes[0].set_yticks([])
+    axes[0].set_aspect("equal")
+
+    folded = pd.read_csv(DATA / "plots/eclipses_folded.csv").query("star == 'HD 31412 B'")
+    table = pd.read_csv(DATA / "eclipses/hd31412b.csv").query("used")
+    left = 1440 * (table.time - np.polyval(np.polyfit(table.dip, table.time, 1), table.dip))
+    looks = (("even", c["blue"], "o", "First eclipse"), ("odd", c["accent"], "D", "Second eclipse"))
+    for odd, (dips, colour, marker, label) in enumerate(looks):
+        part = folded[folded.dips == dips]
+        axes[1].plot(part.hours, part.change_percent, marker, ms=5, color=colour, label=label)
+        part = table.dip % 2 == odd
+        axes[2].errorbar(table.dip[part], left[part], 1440 * table.time_error[part], fmt=marker, ms=8, color=colour)
+    axes[1].set_xlim(-3.2, 3.2)
+    style(axes[1], c, "Two eclipses, equally deep", "Hours from the middle", "Brightness change (%)")
+    axes[1].legend(frameon=False, labelcolor=c["ink"], loc="lower left", handletextpad=0.2)
+    axes[2].axhline(0, color=c["soft"], lw=1.2, ls="--")
+    style(axes[2], c, "They alternate late and early", "Dip number", "Minutes from an even rhythm")
+    save(fig, "eclipses", mode)
 
 
 def audit(mode):
@@ -288,7 +329,7 @@ def social():
 def main():
     OUT.mkdir(exist_ok=True)
     for mode in THEMES:
-        for draw in (gemini10, funnel, candidate, audit, pulsators):
+        for draw in (gemini10, funnel, candidate, eclipses, audit, pulsators):
             draw(mode)
     banner()
     social()
