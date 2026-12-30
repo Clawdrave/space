@@ -25,6 +25,10 @@ HD 31412 is a Sun-like star 117 light-years away, just bright enough for binocul
 - **Brightness.** HD 31412 B gives out nearly three times as much light as a typical single red dwarf of its colour. Two similar stars explain most of that.
 - **Size.** Two ordinary red dwarfs of about 0.45 solar radii, grazing each other for 1.9 hours, should hide 4 to 5% of their light. The measured dip is about 4%.
 
+**Did another telescope see two stars?** Yes. Gaia DR4, new this month, marks HD 31412 B as a likely pair, because 64% of its spectra showed more than one set of lines. It gives no speed and no orbit for it, so the 6.64-day period is still only from the eclipses.
+
+The flag is rarely given. Of 2,397 nearby red dwarfs of similar brightness and colour, 51 have it (2%). A bright star close by could fool it, as HD 31412 A might here, but none of 23 others with a much brighter star 8 to 45 arcseconds away was flagged. That supports two stars but does not prove it.
+
 One of the seven dips (number 3) is cut short by a jump in the data, so it is left out of the timing.
 
 ## What is still needed
@@ -39,4 +43,9 @@ One of the seven dips (number 3) is cut short by a jump in the data, so it is le
 python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3
 ```
 
-The measured times are in [`data/eclipses`](../data/eclipses).
+The measured times are in [`data/eclipses`](../data/eclipses). The Gaia flag comes from the [Gaia archive](https://gea.esac.esa.int/archive/):
+
+```sql
+SELECT rv_assumed_sb2, fraction_double_lined, nb_transits_total
+FROM gaiadr4.all_source_rvs WHERE source_id = 3239548631415741440
+```

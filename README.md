@@ -14,7 +14,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | The nearby red dwarf **HD 31412 B** is really **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute. No earlier report found |
+| **1** | The nearby red dwarf **HD 31412 B** is really **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and backed by a Gaia flag. No earlier report of eclipses found |
 | **2** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **3** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
 | **4** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
@@ -33,6 +33,7 @@ HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, b
 
 - **Two stars, not a planet.** The dips alternate early and late, which one orbiting object cannot do. Two similar stars on a slightly oval orbit fit to within about a minute.
 - **It was too bright all along.** The red dwarf gives out nearly three times the light expected for its colour. A second star explains most of that.
+- **Gaia sees two as well.** The new Gaia DR4 catalogue flags the red dwarf as a likely pair, from two sets of lines in its light. Only 2% of similar stars get that flag. It gives no orbit.
 - **That makes four.** The bright star already had a close companion, so this would be a system of four stars.
 
 Its speeds, measured from Earth, would confirm it and give the masses. [How it was done](docs/eclipses.md).
