@@ -14,13 +14,30 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **2** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
-| **3** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
+| **1** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
+| **2** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
+| **3** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
+| **4** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
 
 Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
-### 1. A planet candidate on the wrong orbit
+### 1. Fresh marks on the Moon
+
+NASA's Lunar Reconnaissance Orbiter has photographed the same ground many times since 2009. We compared old and new photos of about 265 km² where the Soviet probe Luna 13 landed in 1966. Something hit the ground there between 9 October 2020 and 1 May 2021. It left a bright point about 3 metres across with a dark halo.
+
+<p align="center"><img src="assets/moon-crater.jpg" width="60%" alt="Six photos of one spot on the Moon. The ground is plain in 2013, 2018 and 2020. From May 2021 there is a bright point with a dark halo."></p>
+
+No pit can be made out yet, so it is a probable crater, not a certain one. Around it, 49 dark marks have appeared too, most of them 5 to 15 metres across. They are most likely soil stirred up by smaller hits.
+
+<p align="center"><img src="assets/moon-marks.jpg" width="80%" alt="Four patches of the Moon, each in five photos. In every row a dark spot is missing from the first three photos and present in the last two."></p>
+
+*Four of the 49. Each row is one patch of ground, and red marks the photos where the new spot is there.*
+
+- **They appear once and stay.** Each mark is missing from every earlier photo and present in every later one.
+- **Few can be chance.** The same test on 2,160 random patches suggests about one false mark in the list.
+- **Possibly already known.** NASA's public list of new craters has nothing within 100 km. The camera team has counted many more since, but we found no list of where they are. [How it was done](docs/moon.md), and [the full list](data/moon/new_marks.csv).
+
+### 2. A planet candidate on the wrong orbit
 
 [Salinas et al. (2025)](https://doi.org/10.1093/mnras/staf347) list something crossing the Sun-like star TIC 4809705 every 4.461 days. Folding the starlight at that period shows nothing. Folding it at 1.4645 days shows a clean dip of about 0.3%.
 
@@ -36,7 +53,7 @@ Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source.
 
-### 2. Dating a photo that never had a date
+### 3. Dating a photo that never had a date
 
 Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=121&frame=2332) shows the Tuamotu atolls. NASA's 1973 log and its database give no date. But the pattern of islands shows where the camera was, and two Skylab passes fit closely: 2 September and 20 August. Earlier frames on the same roll show the aftermath of an earthquake on 28 August and a storm that formed on 1 September. If the roll is in order, it was 2 September.
 
@@ -44,7 +61,7 @@ Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?missi
 
 *Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was first checked as a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo. [How it was worked out](docs/skylab.md).
 
-### 3. Fifty-three pulsating stars
+### 4. Fifty-three pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -87,6 +104,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | To do this | Run this |
 | --- | --- |
 | See who was over which nuclear test, offline | `python scripts/cold_war_passes.py` |
+| Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Search a few hundred stars | `python scripts/search_sector.py --sector 110 --limit 200` |
 | Search a whole sector (streams about 21 GB) | `python scripts/search_sector.py --sector 110` |
@@ -98,10 +116,10 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 <summary><b>What is in the repository</b></summary>
 
 ```text
-space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes
+space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes, Moon photos
 scripts/         command-line tools built on it
 data/            results, plus the small files behind each figure
-docs/            methods and weak points, the Skylab photo, and smaller notes
+docs/            methods and weak points, the Moon marks, the Skylab photo, and smaller notes
 tests/           offline tests on synthetic stars with known answers
 assets/          figures in light and dark versions
 ```
@@ -117,6 +135,8 @@ assets/          figures in light and dark versions
 
 ## Next
 
+- [ ] Compare more of the Moon
+- [ ] Look for a sharper photo of the new crater
 - [ ] Look for other undated photos the same method can date
 - [ ] Offer the photo's date to NASA's archive
 - [ ] Extend the search to uncrewed weather satellites, which watched the Pacific during the French tests
@@ -131,5 +151,7 @@ assets/          figures in light and dark versions
 Inspired by Ankit Panda's [investigation of an Apollo 8 photograph](https://panda.substack.com/p/verifying-if-apollo-8s-crew-saw-chinas) and its [open code](https://github.com/ankitpanda/Apollo8CHIC8).
 
 Historical orbits come from [Jonathan McDowell's archive](https://planet4589.org/space/elements/), Gemini transcripts from [NASA](https://www.nasa.gov/history/mission-transcripts-mercury-gemini-and-apollo/), Gemini photographs from [March to the Moon](https://tothemoon.im-ldi.com/gallery/gemini), Skylab photographs from [NASA's astronaut photo archive](https://eol.jsc.nasa.gov/), coastlines from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), and test times from Wikipedia's lists of [French](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_France) and [Chinese](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_China) tests.
+
+Moon photographs come from the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University), found through the [Orbital Data Explorer](https://ode.rsl.wustl.edu/moon/).
 
 The star search uses public data from NASA's TESS mission, held at the [Mikulski Archive for Space Telescopes](https://archive.stsci.edu/), including [TESS-SPOC](https://doi.org/10.17909/t9-wpz1-8s54) and QLP light curves. It also uses the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [ExoFOP](https://exofop.ipac.caltech.edu/tess/), the [AAVSO VSX](https://vsx.aavso.org/), the [TESS Eclipsing Binary Catalog](http://tessebs.villanova.edu/), [SIMBAD](https://simbad.cds.unistra.fr/simbad/) and [JPL Solar System Dynamics](https://ssd.jpl.nasa.gov/). The candidate table is transcribed from Salinas et al. (2025), [MNRAS](https://doi.org/10.1093/mnras/staf347), [arXiv:2502.07542](https://arxiv.org/abs/2502.07542).
