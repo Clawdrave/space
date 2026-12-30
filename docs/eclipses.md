@@ -39,7 +39,7 @@ BD-01 454 was already known to be two stars, from the double lines in its spectr
 
 - **Speeds.** Spectra of either pair through one orbit would confirm it and give the masses.
 - **More eclipses.** One month of data fixes the period of each, but not how the orbits change.
-- **A fuller search for earlier reports.** Neither star is listed as eclipsing in the AAVSO variable star index, the TESS eclipsing binary catalogue or ExoFOP, as of 30 December 2026. The papers listed for them in SIMBAD do not mention eclipses in their titles; we read the most relevant ones, not all. Neither is in the published lists of [occulta](https://zenodo.org/records/24440416), a large independent search, but those lists stop at TESS Sector 104, before either star was seen. VizieR was down and still needs checking.
+- **A fuller search for earlier reports.** Neither star is listed as eclipsing in the AAVSO variable star index, the TESS eclipsing binary catalogue or ExoFOP, as of 30 December 2026. The papers listed for them in SIMBAD do not mention eclipses in their titles; we read the most relevant ones, not all. Neither is in the published lists of [occulta](https://zenodo.org/records/24440416), a large independent search, but those lists stop at TESS Sector 104, before either star was seen. The main variable and eclipsing star lists in VizieR do not have them either, nor does the queue for the next TESS eclipsing binary release.
 
 ## Repeat it
 
