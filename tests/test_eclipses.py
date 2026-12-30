@@ -1,4 +1,8 @@
+import sys
+from pathlib import Path
+
 import numpy as np
+import pandas as pd
 
 from space import eclipses
 
@@ -31,3 +35,19 @@ def test_evenly_spaced_dips_need_only_one_object():
     result = orbit(0.0)
     assert result["one_chi2"] < 25
     assert abs(result["shift_minutes"]) < 4 * result["shift_error"]
+
+
+def test_speeds_give_back_the_masses():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from weigh_stars import fit_orbit, masses
+
+    when = 2457000 + np.array([1.0, 3.1, 4.4, 8.0])
+    wave = np.sin(2 * np.pi * (when - 2457000 - 0.5) / 6.8)
+    table = pd.DataFrame(
+        {"hjd": when, "speed_1": 10 + 70 * wave, "error_1": 1.0, "speed_2": 10 - 80 * wave, "error_2": 1.0}
+    )
+    best, _, chi2, _ = fit_orbit(table, 6.8, 0.001, 0.5)
+    assert chi2 < 0.01
+    # The faster star is the lighter one.
+    one, two = masses(6.8, best[2], best[3])
+    assert abs(one / two - 80 / 70) < 0.01
