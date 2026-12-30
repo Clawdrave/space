@@ -30,6 +30,19 @@ A star passes as "repeating" when all of these hold:
 
 **Pulsators** have a rhythm faster than 5 cycles per day, a Lomb–Scargle power above 0.08, a peak more than 40 times the median power, a TESS magnitude below 13, and more than 80% of the light coming from the target. Four stars already in the TESS Eclipsing Binary Catalog and one cool star, probably a fast rotator, were removed by hand.
 
+### Two runs
+
+The counts in the README come from the first, exploratory run. The code was then rewritten as this package and the whole sector was searched again.
+
+| | First run | Packaged code |
+| --- | --- | --- |
+| Stars searched | 11,491 | same 11,491 |
+| Repeating dips | 771 | 788 |
+| Final 14 sharp-dip stars found | 14 | 14 |
+| Pulsation rate agrees within 1% | 53 | 53 (one falls just below a cut) |
+
+The small differences come from slightly different trend removal near the thresholds. About 40 stars that pass only in the second run have not been vetted. Another 52 stars were too faint to measure and are excluded from both columns.
+
 ### How sensitive is it?
 
 Box-shaped dips with random periods of 1–9 days were added to quiet, real light curves before cleaning.
