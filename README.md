@@ -18,7 +18,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | **2** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **3** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
 | **4** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
-| **5** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
+| **5** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. SIMBAD and Gaia DR4 checked, other papers still to do |
 
 Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
@@ -68,7 +68,7 @@ No pit can be made out yet, so it is a probable crater, not a certain one. Aroun
 - **On target.** The missing light peaks on the star's own pixel.
 - **The method works.** The same test recovers 104 of the 122 candidates in the table. [Details](docs/methods.md).
 
-**What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source.
+**What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source. Gaia DR4 lists no orbit or eclipses for the main star.
 
 ### 4. Dating a photo that never had a date
 
@@ -78,9 +78,9 @@ Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?missi
 
 *Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was first checked as a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo. [How it was worked out](docs/skylab.md).
 
-### 5. Fifty-three pulsating stars
+### 5. Fifty-two pulsating stars
 
-These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
+These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. SIMBAD does not list any as a confirmed pulsator, though it suspects one (HD 47061). For eight of them, Gaia DR4 independently puts the chance of a common pulsating type, delta Scuti, above half. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pulsators-dark.png">
@@ -148,7 +148,7 @@ assets/          figures in light and dark versions
 ## Limits
 
 - **Shallow dips are often missed.** In a test with fake planets, the search found 37 of 40 deep dips (0.3–1%), 29 of 40 medium ones (0.1–0.3%) and only 16 of 40 shallow ones (0.03–0.1%).
-- **"Not in a catalogue" is not "new".** SIMBAD and Gaia were overloaded during this run, so neither has been checked for the pulsating stars.
+- **"Not in a catalogue" is not "new".** The pulsating stars were checked against VSX, SIMBAD and Gaia DR4, but not against every published paper.
 - **TESS pixels are large.** Each covers 21 arcseconds, so a signal can come from a neighbouring star.
 - **The analysis was written with an AI assistant.** Check anything here before relying on it.
 
@@ -163,7 +163,7 @@ assets/          figures in light and dark versions
 - [ ] Work out whether TIC 4809705 is a planet candidate or an eclipsing binary
 - [ ] Share the orbit correction with the authors and ExoFOP
 - [ ] Review the 18 unmatched candidates one at a time
-- [ ] Check the 53 pulsating stars against the literature, then submit any new ones to AAVSO
+- [ ] Check the 52 pulsating stars against the literature, then submit any new ones to AAVSO
 - [ ] Search Gaia DR4
 
 ## Credits
