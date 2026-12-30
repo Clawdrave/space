@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "space"
 version = "0.1.0"
-description = "Hunting for discoveries in public space data"
+description = "Discovering things in public space data"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["astropy>=6", "matplotlib>=3.8", "numpy>=1.26", "pandas>=2", "requests>=2.31", "scipy>=1.11", "sgp4>=2.22"]

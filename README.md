@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="space: hunting for discoveries in public space data">
+  <img src="assets/banner.svg" width="100%" alt="space: discovering things in public space data">
 </p>
 
 <p align="center">
@@ -8,16 +8,18 @@
   <img alt="status" src="https://img.shields.io/badge/status-not%20peer%20reviewed-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-Space agencies publish far more than anyone has time to look at. This repo looks again, at Cold War missions and at brand-new telescope data, then tries hard to prove each find wrong. No account, API key or telescope is needed to repeat any of it.
+Space agencies publish far more than anyone has time to look at. This repo goes exploring in it, from Cold War missions to brand-new telescope data. When something turns out not to be what it seemed, we show why. No account, API key or telescope is needed to repeat any of it.
 
 ## Findings
 
 | | Result | Status |
 | --- | --- | --- |
 | **1** | Mission Control ordered the crew of **Gemini 10** not to look at a French nuclear test. The order ended **before** their closest pass. | Order: in NASA's transcript. Timing: calculated here |
-| **2** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **3** | **104 of 122** candidates in the same published table reproduce. The other 18 need a closer look. | Measured, not yet reviewed one by one |
-| **4** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
+| **2** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
+| **3** | A Skylab photo logged only as "Pacific Atoll" shows **Pratas**, a disputed island held by Taiwan. | Outline matches today's map |
+| **4** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
+| **5** | **104 of 122** candidates in the same published table reproduce. The other 18 need a closer look. | Measured, not yet reviewed one by one |
+| **6** | **53** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates, literature check still to do |
 
 ### 1. "Don't look at the ground"
 
@@ -36,9 +38,25 @@ Working from the tracked orbit, the site rose into view at about 17:50, was clos
 
 **Is there a photo?** None found. [The full account](docs/gemini10.md) covers the evidence, a second warning two days later that left the crew guessing, and what could be wrong.
 
-**Everyone else in orbit.** Apollo 8 aside, eleven French and Chinese atmospheric tests were found to fall within a crewed flight, from Gemini 10 to Salyut 6. In every case the site was below the crew's horizon at the moment of the blast. The best remaining lead is Skylab 3, which passed 794 km from the *Pallas* test 22 minutes afterwards, in daylight.
+**Everyone else in orbit.** Apollo 8 aside, eleven French and Chinese atmospheric tests were found to fall within a crewed flight, from Gemini 10 to Salyut 6. In every case the site was below the crew's horizon at the moment of the blast.
 
-### 2. A planet candidate on the wrong orbit
+### 2. Dating a photo from the islands in it
+
+Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=121&frame=2332) shows the Tuamotu atolls. NASA's 1973 log and its database give no date. But the pattern of islands shows where the camera was, and two Skylab passes fit closely: 2 September and 20 August. Earlier frames on the same roll show the aftermath of an earthquake on 28 August and a storm that formed on 1 September. If the roll is in order, it was 2 September.
+
+<p align="center"><img src="assets/skylab-tuamotu.jpg" width="80%" alt="Left: Skylab's photo of atolls. Right: the same photo with today's coastlines drawn over it in red. They line up."></p>
+
+*Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo.
+
+### 3. The "Pacific Atoll" that is Pratas
+
+Frame [SL3-124-2758](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=124&frame=2758) is logged as "Pacific Atoll" and has no place name in NASA's database. It is Pratas, also called Dongsha, in the South China Sea.
+
+<p align="center"><img src="assets/skylab-pratas.jpg" width="80%" alt="Left: Skylab's photo of a ring-shaped reef with a small island on its rim. Right: today's map of Pratas, turned upside down, with the same outline."></p>
+
+*Left, the photo. Right, today's map, turned so south is up. Yellow is the island; red is its modern runway.* [How both photos were worked out](docs/skylab.md).
+
+### 4. A planet candidate on the wrong orbit
 
 [Salinas et al. (2025)](https://doi.org/10.1093/mnras/staf347) list something crossing the Sun-like star TIC 4809705 every 4.461 days. Folding the starlight at that period shows nothing. Folding it at 1.4645 days shows a clean dip of about 0.3%.
 
@@ -53,7 +71,7 @@ Working from the tracked orbit, the site rose into view at about 17:50, was clos
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source.
 
-### 3. Checking the rest of the table
+### 5. Checking the rest of the table
 
 One mismatch could be a mistake in this code. So the same test was run on all 122 candidates in the table, allowing for rounding in the printed values. Most land on the line, which shows the method works.
 
@@ -64,7 +82,7 @@ One mismatch could be a mistake in this code. So the same test was run on all 12
 
 The 18 orange points are **not** 18 errors. Most show a real dip whose printed period or start time is slightly off, and some are too faint to judge here. TIC 4809705 stands out because neither printed value lands on a dip, while a strong signal sits at another period. Every measurement is in [`data/audit_salinas2025.csv`](data/audit_salinas2025.csv).
 
-### 4. Fifty-three pulsating stars
+### 6. Fifty-three pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -75,7 +93,7 @@ These stars brighten and dim every 27 minutes to 5 hours. None is listed in the 
 
 ## The ones that got away
 
-Two signals looked like discoveries and were not. They are kept here because catching them is the point.
+Two signals looked like discoveries and were not. Here is what they really were.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/imposters-dark.png">
@@ -119,6 +137,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | To do this | Run this |
 | --- | --- |
 | See who was over which nuclear test, offline | `python scripts/cold_war_passes.py` |
+| Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Search a few hundred stars | `python scripts/search_sector.py --sector 110 --limit 200` |
 | Search a whole sector (streams about 21 GB) | `python scripts/search_sector.py --sector 110` |
 | Repeat the audit of the published table | `python scripts/audit_table.py data/salinas2025_table3.csv` |
@@ -132,7 +151,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes
 scripts/         command-line tools built on it
 data/            results, plus the small files behind each figure
-docs/            methods and weak points, plus the Gemini 10 account
+docs/            methods and weak points, plus the Gemini 10 and Skylab accounts
 tests/           offline tests on synthetic stars with known answers
 assets/          figures in light and dark versions
 ```
@@ -148,7 +167,8 @@ assets/          figures in light and dark versions
 
 ## Next
 
-- [ ] Date the Skylab 3 photo of the Tuamotu atolls (SL3-121-2332) and check the frames around it for the *Pallas* cloud
+- [ ] Identify the other unnamed atolls in the Skylab 3 photos and date the Pratas frame
+- [ ] Offer the date and place name to NASA's photo archive
 - [ ] Inspect the unlocated Gemini 10 cloud photos at full size
 - [ ] Extend the search to uncrewed weather satellites, which watched the Pacific during the French tests
 - [ ] Work out whether TIC 4809705 is a planet candidate or an eclipsing binary
@@ -161,6 +181,6 @@ assets/          figures in light and dark versions
 
 Inspired by Ankit Panda's [investigation of an Apollo 8 photograph](https://panda.substack.com/p/verifying-if-apollo-8s-crew-saw-chinas) and its [open code](https://github.com/ankitpanda/Apollo8CHIC8).
 
-Historical orbits come from [Jonathan McDowell's archive](https://planet4589.org/space/elements/), Gemini transcripts from [NASA](https://www.nasa.gov/history/mission-transcripts-mercury-gemini-and-apollo/), Gemini photographs from [March to the Moon](https://tothemoon.im-ldi.com/gallery/gemini), and test times from Wikipedia's lists of [French](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_France) and [Chinese](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_China) tests.
+Historical orbits come from [Jonathan McDowell's archive](https://planet4589.org/space/elements/), Gemini transcripts from [NASA](https://www.nasa.gov/history/mission-transcripts-mercury-gemini-and-apollo/), Gemini photographs from [March to the Moon](https://tothemoon.im-ldi.com/gallery/gemini), Skylab photographs from [NASA's astronaut photo archive](https://eol.jsc.nasa.gov/), coastlines from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), and test times from Wikipedia's lists of [French](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_France) and [Chinese](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_China) tests.
 
 The star search uses public data from NASA's TESS mission, held at the [Mikulski Archive for Space Telescopes](https://archive.stsci.edu/), including [TESS-SPOC](https://doi.org/10.17909/t9-wpz1-8s54) and QLP light curves. It also uses the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [ExoFOP](https://exofop.ipac.caltech.edu/tess/), the [AAVSO VSX](https://vsx.aavso.org/), the [TESS Eclipsing Binary Catalog](http://tessebs.villanova.edu/), [SIMBAD](https://simbad.cds.unistra.fr/simbad/) and [JPL Solar System Dynamics](https://ssd.jpl.nasa.gov/). The candidate table is transcribed from Salinas et al. (2025), [MNRAS](https://doi.org/10.1093/mnras/staf347), [arXiv:2502.07542](https://arxiv.org/abs/2502.07542).

@@ -252,7 +252,7 @@ def stars(x0, y0, w, h, limit=11.2):
 
 SANS = "ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, monospace"
-LABEL = "space: hunting for discoveries in public space data"
+LABEL = "space: discovering things in public space data"
 DEFS = (
     '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/>'
     '<stop offset="1" stop-color="#161b2e"/></linearGradient><radialGradient id="glow"><stop offset="0" '
@@ -274,8 +274,8 @@ def banner():
         + stars(918, 32, 274, 274)
         + globe(1055, 169, 100)
         + words(80, 178, 96, "space", "#e6edf3", extra='font-weight="700" letter-spacing="-3"')
-        + words(84, 230, 26, "Looking for what everyone missed in public space data.", "#8b949e")
-        + words(84, 266, 26, "Every find gets attacked before it gets believed.", "#8b949e")
+        + words(84, 230, 26, "Discovering things in public space data,", "#8b949e")
+        + words(84, 266, 26, "from Cold War missions to distant stars.", "#8b949e")
         + words(1055, 340, 13, "Gemini 10 over a French test site, 1966", "#8b949e", MONO, 'text-anchor="middle"')
         + "</svg>\n"
     )
@@ -292,8 +292,8 @@ def social():
         + stars(690, 40, 550, 560)
         + globe(965, 320, 200)
         + words(80, 300, 132, "space", "#e6edf3", "Segoe UI", 'font-weight="700" letter-spacing="-4"')
-        + words(86, 366, 30, "Looking for what everyone", "#8b949e", "Segoe UI")
-        + words(86, 408, 30, "missed in public space data.", "#8b949e", "Segoe UI")
+        + words(86, 366, 30, "Discovering things in", "#8b949e", "Segoe UI")
+        + words(86, 408, 30, "public space data", "#8b949e", "Segoe UI")
         + "</svg>"
     )
     (OUT / "social-preview.png").write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=art)))

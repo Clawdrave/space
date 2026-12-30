@@ -1,3 +1,3 @@
-"""space: discoveries hunted in public space data, then attacked until they break."""
+"""space: discovering things in public space data, from Cold War missions to distant stars."""
 
 __version__ = "0.1.0"
