@@ -168,6 +168,10 @@ assets/          figures in light and dark versions
 - [ ] Read the papers on the 41 pulsating stars with no known study, then submit any new ones to AAVSO
 - [ ] Search Gaia DR4 for new stars
 
+## Licence
+
+The code is under the [MIT licence](LICENSE). Photos, catalogues and other material from the sources below keep their own terms.
+
 ## Credits
 
 Inspired by Ankit Panda's [investigation of an Apollo 8 photograph](https://panda.substack.com/p/verifying-if-apollo-8s-crew-saw-chinas) and its [open code](https://github.com/ankitpanda/Apollo8CHIC8).
