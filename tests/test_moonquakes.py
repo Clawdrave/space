@@ -1,0 +1,47 @@
+import numpy as np
+import pytest
+from astropy import units as u
+from astropy.time import Time
+
+from space import moonquakes as mq
+
+
+def test_overlap_of_two_discs():
+    assert mq.overlap(3, 1, 1) == 0
+    assert mq.overlap(0.1, 4, 1) == 1
+    assert mq.overlap(1, 1, 1) == pytest.approx(0.391, abs=0.001)
+
+
+def test_known_eclipses():
+    around = np.arange(-3, 3, 0.1) * u.hour
+    assert mq.sun_hidden(16, Time("1975-05-25T05:48") + around).max() == 1  # total
+    assert 0.85 < mq.sun_hidden(17, Time("1977-04-04T04:18") + around).max() < 0.97  # partial
+    assert mq.sun_hidden(15, Time("1975-06-23T16:54") + around).max() == 0  # an ordinary full moon
+
+
+def test_full_moon():
+    assert abs((mq.full_moon("1975-05-25") - Time("1975-05-25T05:51")).to_value("min")) < 15
+
+
+def test_shaking_in_shadow_is_found_and_gaps_are_ignored():
+    rate, rng = 53.0, np.random.default_rng(1)
+    time = np.arange(int(12 * 3600 * rate)) / rate
+    hidden = np.interp((np.arange(720) + 0.5) / 60, [4, 5, 7, 8], [0, 1, 1, 0])
+    strength = np.where((time > 4.2 * 3600) & (time < 5 * 3600), 6.0, 2.0)
+    signal = 500 + strength * rng.normal(size=len(time))
+    signal[int(3600 * rate) : int(4000 * rate)] = -1
+    shaking = mq.vibration(signal, rate)[:, 2]
+    assert np.isnan(shaking[61:65]).all()
+    arriving, dark, returning = mq.bursts(shaking, hidden)
+    assert arriving == pytest.approx(3, abs=0.3)
+    assert dark == pytest.approx(1, abs=0.1)
+    assert returning == pytest.approx(1, abs=0.1)
+    assert np.isnan(mq.ratio(shaking, np.zeros(720)))
+
+
+def test_crossing_finds_the_delay():
+    rate, rng = 100.0, np.random.default_rng(2)
+    wave = rng.normal(size=60_000)
+    late = np.roll(wave, 140) + rng.normal(size=60_000)
+    delay, match = mq.crossing([late, wave], rate)
+    assert delay[np.abs(match).argmax()] == pytest.approx(1.4, abs=0.02)

@@ -10,6 +10,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.dates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -151,6 +152,47 @@ def long_orbit(mode):
         ax.set_xticks([-2, 0, 2])
     axes[0].set_ylabel("Brightness change (%)", color=c["soft"])
     save(fig, "long-orbit", mode)
+
+
+def eclipse_shaking(mode):
+    c, table = THEMES[mode], pd.read_csv(DATA / "plots/eclipse_shaking.csv")
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), sharey=True, layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2, wspace=0.03)
+    for ax, station in zip(axes, (14, 15, 16)):
+        part = table[table.station == station]
+        shook, plain = part[part.total_eclipse], part[~part.total_eclipse]
+        shadow = shook.hours[shook.sun_hidden > 0.01]
+        ax.axvspan(shadow.min(), shadow.max(), color=c["grid"], alpha=0.45, lw=0)
+        ax.plot(plain.hours, plain.shaking, color=c["soft"], lw=2, label="Ordinary months")
+        ax.plot(shook.hours, shook.shaking, color=c["blue"], lw=2.4, label="Total eclipses")
+        style(ax, c, f"Apollo {station}", "Hours from mid-eclipse", "Shaking (1 = usual)" if station == 14 else "")
+        ax.set_xlim(-4.5, 4.5)
+        ax.set_ylim(0, 14)
+    axes[0].legend(frameon=False, loc="upper left", labelcolor=c["ink"])
+    axes[1].text(0, 13.2, "Site in shadow", ha="center", va="center", color=c["soft"])
+    save(fig, "eclipse-shaking", mode)
+
+
+def apollo17(mode):
+    c, table = THEMES[mode], pd.read_csv(DATA / "plots/apollo17_shaking.csv", parse_dates=["time_utc"])
+    fig, axes = plt.subplots(
+        2, 2, figsize=(12, 6), sharey="row", sharex="col", layout="constrained", height_ratios=[1, 2.4]
+    )
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.1, wspace=0.03)
+    for (top, bottom), (half, title) in zip(axes.T, ((0, "6 November 1976"), (1, "4 April 1977"))):
+        part = table.iloc[156 * half + 18 : 156 * half + 121]
+        top.fill_between(part.time_utc, 100 * part.sun_hidden, color=c["soft"], alpha=0.5, lw=0)
+        style(top, c, title, ylabel="" if half else "Sun hidden (%)")
+        top.set_ylim(0, 100)
+        for month in range(1, 7):
+            name = "Six other months" if month == 1 else None
+            bottom.plot(part.time_utc, part[f"month_{month}"], color=c["soft"], lw=1, alpha=0.5, label=name)
+        bottom.plot(part.time_utc, part.shaking, color=c["blue"], lw=2.4, label="Eclipse day")
+        style(bottom, c, "", "Time (UTC)", "" if half else "Shaking (1 = usual)")
+        bottom.set_ylim(0, 7)
+        bottom.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%H:%M"))
+    axes[1, 1].legend(frameon=False, loc="upper right", labelcolor=c["ink"])
+    save(fig, "apollo17-shaking", mode)
 
 
 def keck(mode):
@@ -388,7 +430,18 @@ def social():
 def main():
     OUT.mkdir(exist_ok=True)
     for mode in THEMES:
-        for draw in (gemini10, funnel, candidate, eclipses, long_orbit, keck, audit, pulsators):
+        for draw in (
+            gemini10,
+            funnel,
+            candidate,
+            eclipses,
+            long_orbit,
+            eclipse_shaking,
+            apollo17,
+            keck,
+            audit,
+            pulsators,
+        ):
             draw(mode)
     banner()
     social()

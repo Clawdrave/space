@@ -14,16 +14,33 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. No earlier report of eclipses found |
-| **2** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
-| **3** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **4** | The red dwarf pair **TIC 35349987** eclipses every **21.48 days**, not the 42.96 days listed. | Predicted an eclipse in unused 2026 data to within a minute |
-| **5** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
-| **6** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. 11 are already in studies of variable or pulsating stars. We found no such study for the other 41 |
+| **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. Possibly new: no earlier report found, but some older papers are unread |
+| **2** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. No earlier report of eclipses found |
+| **3** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
+| **4** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
+| **5** | The red dwarf pair **TIC 35349987** eclipses every **21.48 days**, not the 42.96 days listed. | Predicted an eclipse in unused 2026 data to within a minute |
+| **6** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
+| **7** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. 11 are already in studies of variable or pulsating stars. We found no such study for the other 41 |
 
 Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
-### 1. One star that looks like two
+### 1. The Moon shook during eclipses
+
+The Apollo astronauts left earthquake sensors on the Moon that ran until 1977. We checked what they felt each time the Earth blocked the Sun. In every total eclipse there were two bursts of shaking, one as the shadow arrived and one as sunlight came back.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/eclipse-shaking-dark.png">
+  <img src="assets/eclipse-shaking-light.png" alt="Shaking at Apollo 14, 15 and 16 during total eclipses. Each shows a burst as the shadow arrives, quiet in the dark, and a second burst as sunlight returns. Ordinary months are flat.">
+</picture>
+
+- **Only during eclipses.** The same hours in the months before and after stay flat.
+- **It follows the change, not the dark.** The shaking is strongest while the temperature should be changing fastest, and nearly stops in full shadow. Soil and rock shifting as they shrink and swell would do that.
+- **The ground really moves.** At Apollo 17, waves can be seen crossing from one sensor to the next at about 40 metres per second.
+- **Known and new.** Small moonquakes from daily heating and cooling have been known since the 1970s. We found no earlier report of these bursts during eclipses, but have not been able to read every old paper. Some of the signal could also be the instruments creaking.
+
+[Three-page write-up (PDF)](docs/moon-eclipse-shaking.pdf), and [how it was done](docs/eclipse-shaking.md).
+
+### 2. One star that looks like two
 
 HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, beside it. NASA's TESS telescope watched them for the first time in late 2026. Every 3.3 days the light drops by 0.16%, and the missing light is at the red dwarf.
 
@@ -40,7 +57,7 @@ HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, b
 
 Its speeds, measured from Earth, would confirm it and give the masses. [Two-page write-up (PDF)](docs/hd-31412-b.pdf), and [how it was done](docs/eclipses.md).
 
-### 2. Fresh marks on the Moon
+### 3. Fresh marks on the Moon
 
 NASA's Lunar Reconnaissance Orbiter has photographed the same ground many times since 2009. We compared old and new photos of about 265 km² where the Soviet probe Luna 13 landed in 1966. Something hit the ground there between 9 October 2020 and 1 May 2021. It left a bright point about 3 metres across with a dark halo.
 
@@ -56,7 +73,7 @@ No pit can be made out yet, so it is a probable crater, not a certain one. Aroun
 - **Few can be chance.** The same test on 2,160 random patches suggests about one false mark in the list.
 - **Possibly already known.** NASA's public list of new craters has nothing within 100 km. The camera team has counted many more since, but we found no list of where they are. [How it was done](docs/moon.md), and [the full list](data/moon/new_marks.csv).
 
-### 3. A planet candidate on the wrong orbit
+### 4. A planet candidate on the wrong orbit
 
 [Salinas et al. (2025)](https://doi.org/10.1093/mnras/staf347) list something crossing the Sun-like star TIC 4809705 every 4.461 days. Folding the starlight at that period shows nothing. Folding it at 1.4645 days shows a clean dip of about 0.3%.
 
@@ -72,7 +89,7 @@ No pit can be made out yet, so it is a probable crater, not a certain one. Aroun
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source. Gaia DR4 lists no orbit or eclipses for the main star.
 
-### 4. The eclipses in between
+### 5. The eclipses in between
 
 TIC 35349987 is a red dwarf 266 light-years away that loses up to a fifth of its light for about two hours at a time. The [TESS Eclipsing Binary Catalogue](https://tessebs.villanova.edu/) lists one eclipse every 42.96 days. There is another one in the middle, so the orbit takes 21.48 days.
 
@@ -87,7 +104,7 @@ TIC 35349987 is a red dwarf 266 light-years away that loses up to a fifth of its
 
 Gaia DR4 flags the star as a likely pair but gives no orbit. Two identical stars on an almost perfectly round 42.96-day orbit would look the same, though that is unlikely. [How it was done](docs/long-orbit.md).
 
-### 5. Dating a photo that never had a date
+### 6. Dating a photo that never had a date
 
 Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=121&frame=2332) shows the Tuamotu atolls. NASA's 1973 log and its database give no date. But the pattern of islands shows where the camera was, and two Skylab passes fit closely: 2 September and 20 August. Earlier frames on the same roll show the aftermath of an earthquake on 28 August and a storm that formed on 1 September. If the roll is in order, it was 2 September.
 
@@ -95,7 +112,7 @@ Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?missi
 
 *Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was first checked as a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo. [How it was worked out](docs/skylab.md).
 
-### 6. Fifty-two pulsating stars
+### 7. Fifty-two pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. SIMBAD does not list any as a confirmed pulsator, though it suspects one (HD 47061). For eight of them, Gaia DR4 independently puts the chance of a common pulsating type, delta Scuti, above half. Eleven already appear in studies of pulsating or variable stars, and the list names those papers. For the other 41, no paper linked in SIMBAD has a title about pulsation or variability that points to a detection, but we did not read them all. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -138,6 +155,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | To do this | Run this |
 | --- | --- |
 | See who was over which nuclear test, offline | `python scripts/cold_war_passes.py` |
+| Measure the shaking in a lunar eclipse (needs `pip install -e ".[moonquakes]"`) | `python scripts/eclipse_shaking.py` |
 | Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |
@@ -154,10 +172,10 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 <summary><b>What is in the repository</b></summary>
 
 ```text
-space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes, Moon photos
+space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes, Moon photos, moonquakes
 scripts/         command-line tools built on it
 data/            results, plus the small files behind each figure
-docs/            methods and weak points, the eclipsing star, the Moon marks, the Skylab photo, and smaller notes
+docs/            methods and weak points, the eclipse shaking, the eclipsing star, the Moon marks, the Skylab photo, and smaller notes
 tests/           offline tests on synthetic stars with known answers
 assets/          figures in light and dark versions
 ```
@@ -173,6 +191,8 @@ assets/          figures in light and dark versions
 
 ## Next
 
+- [ ] Ask a moonquake expert whether the eclipse shaking is already known
+- [ ] Compare the eclipse shaking with a model of the surface temperature
 - [ ] Get speeds for HD 31412 B and TIC 35349987, to weigh their stars
 - [ ] Compare more of the Moon
 - [ ] Look for a sharper photo of the new crater
@@ -196,6 +216,8 @@ Inspired by Ankit Panda's [investigation of an Apollo 8 photograph](https://pand
 Historical orbits come from [Jonathan McDowell's archive](https://planet4589.org/space/elements/), Gemini transcripts from [NASA](https://www.nasa.gov/history/mission-transcripts-mercury-gemini-and-apollo/), Gemini photographs from [March to the Moon](https://tothemoon.im-ldi.com/gallery/gemini), Skylab photographs from [NASA's astronaut photo archive](https://eol.jsc.nasa.gov/), coastlines from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), and test times from Wikipedia's lists of [French](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_France) and [Chinese](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_China) tests.
 
 The 2017 spectra come from the [Keck Observatory Archive](https://koa.ipac.caltech.edu/), operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute (NExScI) under contract with NASA. The observing program was led by M. Veyette.
+
+The Apollo 14, 15 and 16 seismic records come from [EarthScope](https://doi.org/10.7914/SN/XA_1969), in the archive restored by [Nunn and others (2022)](https://doi.org/10.3847/PSJ/ac87af). The Apollo 17 recordings come from [CaltechDATA](https://data.caltech.edu/records/d7mk4-f8t44), prepared by [Civilini and others (2023)](https://doi.org/10.1029/2022JE007704).
 
 Moon photographs come from the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University), found through the [Orbital Data Explorer](https://ode.rsl.wustl.edu/moon/).
 
