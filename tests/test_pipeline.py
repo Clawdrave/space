@@ -7,7 +7,7 @@ import pytest
 import requests
 from astropy.io import fits
 
-from space import archive, asteroids, search
+from space import archive, asteroids, catalogs, search
 from space import lightcurve as lc
 
 PERIOD, EPOCH, DEPTH = 3.217, 1.1, 4000e-6
@@ -111,3 +111,18 @@ def test_parse_cleans_and_rejects_negative_stars(level, points):
     curve = archive.parse(buffer.getvalue())
     assert len(curve.time) == points
     assert np.allclose(curve.flux, 1)
+
+
+@pytest.mark.parametrize(
+    "page, answer",
+    [
+        ("<p>TIC 1 is not in the catalog.</p>", "no"),
+        ("<th>Changes made to this signal</th><td>1</td><td>False</td>", "no"),
+        ("<th>Changes made to this signal</th><td>1</td><td>True</td><td>1604.25</td>", "yes"),
+        ("<b>staged for inclusion</b>", "staged"),
+    ],
+)
+def test_a_catalogue_page_is_not_a_catalogue_entry(monkeypatch, page, answer):
+    reply = type("Reply", (), {"text": page})
+    monkeypatch.setattr(catalogs.requests, "get", lambda *a, **k: reply)
+    assert catalogs.eclipsing_binary(1) == answer

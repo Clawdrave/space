@@ -17,8 +17,9 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | **1** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. No earlier report of eclipses found |
 | **2** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **3** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **4** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
-| **5** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. 11 are already in studies of variable or pulsating stars. We found no such study for the other 41 |
+| **4** | The red dwarf pair **TIC 35349987** eclipses every **21.48 days**, not the 42.96 days listed. | Predicted an eclipse in unused 2026 data to within a minute |
+| **5** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
+| **6** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. 11 are already in studies of variable or pulsating stars. We found no such study for the other 41 |
 
 Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
@@ -71,7 +72,22 @@ No pit can be made out yet, so it is a probable crater, not a certain one. Aroun
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source. Gaia DR4 lists no orbit or eclipses for the main star.
 
-### 4. Dating a photo that never had a date
+### 4. The eclipses in between
+
+TIC 35349987 is a red dwarf 266 light-years away that loses up to a fifth of its light for about two hours at a time. The [TESS Eclipsing Binary Catalogue](https://tessebs.villanova.edu/) lists one eclipse every 42.96 days. There is another one in the middle, so the orbit takes 21.48 days.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/long-orbit-dark.png">
+  <img src="assets/long-orbit-light.png" alt="Six eclipses from 2019 to 2026, all the same shape. The listed orbit accounts for the first three but not the last three.">
+</picture>
+
+- **Why it was missed.** The first eclipse in between fell in a gap in the data in 2019. Three later ones were seen.
+- **It passed a prediction.** Five eclipses set the orbit. A sixth, in 2026, came within a minute of the time they gave.
+- **Why it matters.** Few red dwarf pairs are known with orbits this long. Stars this far apart barely disturb each other, which makes them good for measuring how big red dwarfs really are.
+
+Gaia DR4 flags the star as a likely pair but gives no orbit. Two identical stars on an almost perfectly round 42.96-day orbit would look the same, though that is unlikely. [How it was done](docs/long-orbit.md).
+
+### 5. Dating a photo that never had a date
 
 Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=121&frame=2332) shows the Tuamotu atolls. NASA's 1973 log and its database give no date. But the pattern of islands shows where the camera was, and two Skylab passes fit closely: 2 September and 20 August. Earlier frames on the same roll show the aftermath of an earthquake on 28 August and a storm that formed on 1 September. If the roll is in order, it was 2 September.
 
@@ -79,7 +95,7 @@ Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?missi
 
 *Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was first checked as a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo. [How it was worked out](docs/skylab.md).
 
-### 5. Fifty-two pulsating stars
+### 6. Fifty-two pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. SIMBAD does not list any as a confirmed pulsator, though it suspects one (HD 47061). For eight of them, Gaia DR4 independently puts the chance of a common pulsating type, delta Scuti, above half. Eleven already appear in studies of pulsating or variable stars, and the list names those papers. For the other 41, no paper linked in SIMBAD has a title about pulsation or variability that points to a detection, but we did not read them all. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -125,6 +141,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |
+| Time the eclipses of TIC 35349987, and test the orbit | `python scripts/long_orbit.py` |
 | Compare the lines of HD 31412 B with other red dwarfs (downloads about 220 MB) | `python scripts/keck_lines.py` |
 | Find clicks in a day of Mars sound | `python scripts/mars_clicks.py 1916` |
 | Search a few hundred stars | `python scripts/search_sector.py --sector 110 --limit 200` |
@@ -156,7 +173,7 @@ assets/          figures in light and dark versions
 
 ## Next
 
-- [ ] Get speeds for HD 31412 B, to weigh its stars
+- [ ] Get speeds for HD 31412 B and TIC 35349987, to weigh their stars
 - [ ] Compare more of the Moon
 - [ ] Look for a sharper photo of the new crater
 - [ ] Look for other undated photos the same method can date

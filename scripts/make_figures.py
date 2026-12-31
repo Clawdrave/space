@@ -134,6 +134,25 @@ def eclipses(mode):
     save(fig, "eclipses", mode)
 
 
+def long_orbit(mode):
+    """TIC 35349987: six eclipses, half of them missing from the listed orbit."""
+    c = THEMES[mode]
+    table = pd.read_csv(DATA / "eclipses/tic35349987.csv")
+    points = pd.read_csv(DATA / "plots/tic35349987_eclipses.csv")
+    fig, axes = plt.subplots(1, len(table), figsize=(15, 4.1), sharey=True, layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.1, h_pad=0.2, wspace=0.02)
+    for ax, row in zip(axes, table.itertuples()):
+        part = points[points.orbit == row.orbit]
+        listed = row.listed_orbit_has_it
+        ax.plot(part.hours, part.change_percent, "o", ms=3.5, color=c["blue"] if listed else c["accent"])
+        day = pd.Timestamp("2014-12-08 12:00") + pd.Timedelta(days=row.time)
+        style(ax, c, f"{day.day} {day:%b %Y}", "Listed" if listed else "Not listed")
+        ax.set_xlim(-3.4, 3.4)
+        ax.set_xticks([-2, 0, 2])
+    axes[0].set_ylabel("Brightness change (%)", color=c["soft"])
+    save(fig, "long-orbit", mode)
+
+
 def keck(mode):
     """How wide the lines of HD 31412 B are next to an ordinary red dwarf's."""
     c, table = THEMES[mode], pd.read_csv(DATA / "eclipses/hd31412b_keck_curves.csv")
@@ -369,7 +388,7 @@ def social():
 def main():
     OUT.mkdir(exist_ok=True)
     for mode in THEMES:
-        for draw in (gemini10, funnel, candidate, eclipses, keck, audit, pulsators):
+        for draw in (gemini10, funnel, candidate, eclipses, long_orbit, keck, audit, pulsators):
             draw(mode)
     banner()
     social()

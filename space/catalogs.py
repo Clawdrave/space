@@ -60,8 +60,11 @@ def exofop(tic: int) -> dict:
 
 
 def eclipsing_binary(tic: int) -> str:
-    """'yes', 'no' or 'staged' (accepted for a coming release of the TESS EB catalogue)."""
+    """'yes', 'no' or 'staged' (accepted for a coming release of the TESS EB catalogue).
+
+    Stars that were looked at and turned down have a page too, marked "False".
+    """
     text = re.sub(r"<[^>]+>|\s+", " ", requests.get(TESS_EB.format(tic), timeout=30).text)
-    if "not in the catalog" in text:
+    if "not in the catalog" in text or re.search(r"Changes made to this signal\s+\d+\s+False\b", text):
         return "no"
     return "staged" if "staged for inclusion" in text else "yes"
