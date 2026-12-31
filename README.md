@@ -62,7 +62,7 @@ A telescope in Chile photographed the sky around Neptune for other projects, and
 - **Is it new?** It is not in the Minor Planet Center's list of distant objects or its file of unidentified sightings. The teams who took the pictures may already have seen it.
 - **Two more, seen early.** The same pictures show 2025 NV193 and 2025 NP562 years before they were discovered.
 
-Nobody else has checked it yet. [How it was done](docs/hogmanay.md), and [the positions](data/distant/hogmanay.csv).
+Nobody else has checked it yet. [Three-page write-up (PDF)](docs/hogmanay.pdf), [how it was done](docs/hogmanay.md), and [the positions](data/distant/hogmanay.csv).
 
 ### 3. One star that looks like two
 

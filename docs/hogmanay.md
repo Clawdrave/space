@@ -1,6 +1,6 @@
 # Hogmanay: a candidate world beyond Neptune
 
-**What it is.** A small, probably icy body that goes around the Sun about every 289 years. It is in the Kuiper Belt, the ring of leftovers from the birth of the planets that also holds Pluto. **Hogmanay is our nickname, not an official name.** It is the Scottish word for New Year's Eve, the day in 2026 when we found it on the fourth night and knew the orbit held. It has not been submitted to the Minor Planet Center, which keeps the official list, and nobody else has confirmed it.
+**What it is.** A small, probably icy body that goes around the Sun about every 289 years. It is in the Kuiper Belt, the ring of leftovers from the birth of the planets that also holds Pluto. **Hogmanay is our nickname, not an official name.** It is the Scottish word for New Year's Eve, the day in 2026 when we found it on the fourth night and knew the orbit held. It has not been submitted to the Minor Planet Center, which keeps the official list, and nobody else has confirmed it. There is also a [three-page write-up (PDF)](hogmanay.pdf).
 
 | | |
 | --- | --- |
