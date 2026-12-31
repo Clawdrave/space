@@ -31,7 +31,7 @@ If the roll is in time order, every August pass is too early. Of the passes left
 
 **Weak points.**
 
-- The date depends on the roll being in time order. That is assumed, not proven.
+- The date depends on the roll being in time order. That is assumed, not proven. One outside hint agrees: [a page on Skylab images](https://www.engr.colostate.edu/~hillger/Skylab-images.htm) dates a later frame on the roll, 2387, to "1973-09-03?".
 - The points were picked by eye. Three of 21 missed by more than 15 pixels and were dropped. With them in, 2 September and 20 August were almost tied (10.4 and 10.6 pixels).
 - The map position of each point was chosen using a fit close to the 2 September pass, which may favour that date slightly. When the points were chosen afresh for each pass, 20 August missed by 3.3 pixels.
 

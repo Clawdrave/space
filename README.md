@@ -14,7 +14,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | The nearby red dwarf **HD 31412 B** is really **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and backed by a Gaia flag. No earlier report of eclipses found |
+| **1** | The nearby red dwarf **HD 31412 B** is really **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and backed by Gaia and Keck. No earlier report of eclipses found |
 | **2** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **3** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
 | **4** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
@@ -34,6 +34,7 @@ HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, b
 - **Two stars, not a planet.** The dips alternate early and late, which one orbiting object cannot do. Two similar stars on a slightly oval orbit fit to within about a minute.
 - **It was too bright all along.** The red dwarf gives out nearly three times the light expected for its colour. A second star explains most of that.
 - **Gaia sees two as well.** The new Gaia DR4 catalogue flags the red dwarf as a likely pair, from two sets of lines in its light. Only 2% of similar stars get that flag. It gives no orbit.
+- **So does Keck.** Public spectra from 2017 show lines twice as wide as normal, as two stars moving 22 km/s apart would make. One star spinning very fast could do it too, but TESS sees no sign of that.
 - **That makes four.** The bright star already had a close companion, so this would be a system of four stars.
 
 Its speeds, measured from Earth, would confirm it and give the masses. [How it was done](docs/eclipses.md).
@@ -124,6 +125,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |
+| Compare the lines of HD 31412 B with other red dwarfs (downloads about 220 MB) | `python scripts/keck_lines.py` |
 | Find clicks in a day of Mars sound | `python scripts/mars_clicks.py 1916` |
 | Search a few hundred stars | `python scripts/search_sector.py --sector 110 --limit 200` |
 | Search a whole sector (streams about 21 GB) | `python scripts/search_sector.py --sector 110` |
@@ -171,6 +173,8 @@ assets/          figures in light and dark versions
 Inspired by Ankit Panda's [investigation of an Apollo 8 photograph](https://panda.substack.com/p/verifying-if-apollo-8s-crew-saw-chinas) and its [open code](https://github.com/ankitpanda/Apollo8CHIC8).
 
 Historical orbits come from [Jonathan McDowell's archive](https://planet4589.org/space/elements/), Gemini transcripts from [NASA](https://www.nasa.gov/history/mission-transcripts-mercury-gemini-and-apollo/), Gemini photographs from [March to the Moon](https://tothemoon.im-ldi.com/gallery/gemini), Skylab photographs from [NASA's astronaut photo archive](https://eol.jsc.nasa.gov/), coastlines from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), and test times from Wikipedia's lists of [French](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_France) and [Chinese](https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests_of_China) tests.
+
+The 2017 spectra come from the [Keck Observatory Archive](https://koa.ipac.caltech.edu/), operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute (NExScI) under contract with NASA. The observing program was led by M. Veyette.
 
 Moon photographs come from the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University), found through the [Orbital Data Explorer](https://ode.rsl.wustl.edu/moon/).
 

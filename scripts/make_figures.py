@@ -134,6 +134,27 @@ def eclipses(mode):
     save(fig, "eclipses", mode)
 
 
+def keck(mode):
+    """How wide the lines of HD 31412 B are next to an ordinary red dwarf's."""
+    c, table = THEMES[mode], pd.read_csv(DATA / "eclipses/hd31412b_keck_curves.csv")
+    fig, ax = plt.subplots(figsize=(9, 4.8), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2)
+    looks = (("HD 233153", c["accent"], "--", "An ordinary red dwarf"), ("HD 31412 B", c["blue"], "-", "HD 31412 B"))
+    for star, colour, dash, label in looks:
+        part = table[table.star == star]
+        ax.plot(part.km_s, part.match, dash, lw=2.4, color=colour, label=label)
+    ax.set_xlim(-60, 60)
+    style(
+        ax,
+        c,
+        "Its lines are twice as wide as normal",
+        "Speed from the middle (km/s)",
+        "Match with a normal star",
+    )
+    ax.legend(frameon=False, labelcolor=c["ink"], loc="upper right")
+    save(fig, "keck", mode)
+
+
 def audit(mode):
     c, table = THEMES[mode], pd.read_csv(DATA / "audit_salinas2025.csv")
     fig, ax = plt.subplots(figsize=(9, 6.6), layout="constrained")
@@ -329,7 +350,7 @@ def social():
 def main():
     OUT.mkdir(exist_ok=True)
     for mode in THEMES:
-        for draw in (gemini10, funnel, candidate, eclipses, audit, pulsators):
+        for draw in (gemini10, funnel, candidate, eclipses, keck, audit, pulsators):
             draw(mode)
     banner()
     social()
