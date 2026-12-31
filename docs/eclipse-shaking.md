@@ -1,6 +1,6 @@
 # The Moon shook during eclipses
 
-**In short.** When the Earth's shadow crossed the Apollo landing sites in the 1970s, the ground there shook more than usual. It shook as the shadow arrived and again as sunlight returned, and went almost quiet in between. There is also a [three-page write-up (PDF)](moon-eclipse-shaking.pdf).
+**In short.** When the Earth's shadow crossed the Apollo landing sites in the 1970s, the ground there shook more than usual. It shook as the shadow arrived and again as sunlight returned, and went almost quiet in between. Some of the same small quakes came back at one eclipse after another. There is also a [short write-up (PDF)](moon-eclipse-shaking.pdf).
 
 ## How it turned up
 
@@ -29,6 +29,32 @@ Shaking at 10 to 20 Hz in shadow, divided by shaking outside it on the same day:
 
 Every record is in [`data/moonquakes/eclipses.csv`](../data/moonquakes/eclipses.csv).
 
+## The same quakes come back
+
+Small moonquakes at one spot leave the same pattern of wiggles each time, like a fingerprint. We looked for patterns that turn up in more than one eclipse.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/repeating-quakes-dark.png">
+  <img src="../assets/repeating-quakes-light.png" alt="Left: seven recordings from 1971 to 1975 with nearly identical wiggles. Right: the times this quake struck in each eclipse, mostly as sunlight returned.">
+</picture>
+
+*One source near Apollo 14. In January 1972 it struck about every ten minutes as sunlight returned.*
+
+Each eclipse was matched only with fingerprints from other eclipses, over seven hours around full moon. A match means a correlation above 0.8 for ten seconds. Chance gives about as many upside-down matches as right-way ones, so the last column shows how many could be false.
+
+| Station | Repeats in total eclipses | Repeats at ordinary full moons | Upside-down, in eclipses |
+| --- | --- | --- | --- |
+| Apollo 14 | 111 in 7 | 6 in 24 | 10 |
+| Apollo 15 | 30 in 5 | 3 in 24 | 7 |
+| Apollo 16 | 17 in 5 | 1 in 20 | 9 |
+
+- **Strong at Apollo 14, good at Apollo 15, weak at Apollo 16**, where about half could be chance.
+- **The match goes on.** The 16 seconds after the part used to find each fingerprint also match. The typical correlation was between 0.3 and 0.9, depending on the fingerprint. Random stretches gave about 0.05.
+- **Not only in eclipses.** In a month of data from Apollo 15, its sources also struck on ordinary days between sunrise and noon.
+- **Several fingerprints may be one source.** The 28 fingerprints are not 28 separate places.
+
+Every match is in [`data/moonquakes/repeats.csv`](../data/moonquakes/repeats.csv).
+
 ## Apollo 17
 
 <picture>
@@ -42,12 +68,12 @@ Every record is in [`data/moonquakes/eclipses.csv`](../data/moonquakes/eclipses.
 
 ## What was already known
 
-Small moonquakes set off by heating and cooling have been known since the 1970s ([Duennebier and Sutton 1974](https://doi.org/10.1029/JB079i029p04351)). [Larose and others (2005)](https://doi.org/10.1029/2005GL023518) showed that the faint hum at Apollo 17 depends on sunlight, and found waves at a similar speed. What may be new is the shaking during eclipses, and its two bursts.
+Small moonquakes set off by heating and cooling have been known since the 1970s ([Duennebier and Sutton 1974](https://doi.org/10.1029/JB079i029p04351)). [Larose and others (2005)](https://doi.org/10.1029/2005GL023518) showed that the faint hum at Apollo 17 depends on sunlight, and found waves at a similar speed. The 1974 paper also found that these quakes repeat with nearly identical signals every lunar month: 48 kinds at Apollo 14 and 245 at Apollo 15. What may be new is the shaking during eclipses, its two bursts, and repeating quakes set off by eclipses.
 
 ## What is still open
 
 - **Is it new?** Seven related papers, read in full, do not mention eclipses. We could not read the full 1974 paper, Duennebier's 1976 papers or a 2017 re-analysis of the Apollo 17 data. An earlier report may exist.
-- **Ground or equipment?** The Apollo 14, 15 and 16 seismometers had thermal covers and cables that may creak as they warm and cool. The Apollo 17 geophones are the evidence that the ground moves too.
+- **Ground or equipment?** The Apollo 14, 15 and 16 seismometers had thermal covers and cables that may creak as they warm and cool. A creak at one fixed spot would also repeat exactly, so the repeating quakes do not settle this. The Apollo 17 geophones are the evidence that the ground moves too.
 - **Why?** Fast temperature change fits the timing best. We have not compared the shaking with a model of the surface temperature.
 - **Why is Apollo 16 so strong?** It could be the ground, the instrument, or both.
 
@@ -57,6 +83,7 @@ Small moonquakes set off by heating and cooling have been known since the 1970s 
 pip install -e ".[moonquakes]"
 python scripts/eclipse_shaking.py
 python scripts/eclipse_shaking.py --apollo17
+python scripts/repeating_quakes.py
 ```
 
-The first takes about a minute, the second one to two. Add `--all --out data` to the first to redo every eclipse, which can take half an hour because the archive is slow. The sunset table and the Apollo 17 chart were made with the same filters in separate working code that is not in this repo.
+The first and last take about a minute, the second one to two. Add `--all` to the last for the full test of repeats, about four minutes. Add `--all --out data` to the first to redo every eclipse, which can take half an hour because the archive is slow. The sunset table and the Apollo 17 chart were made with the same filters in separate working code that is not in this repo. So was the search that picked the 28 fingerprints, which are in [`fingerprints.npz`](../data/moonquakes/fingerprints.npz).

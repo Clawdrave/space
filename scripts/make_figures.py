@@ -14,9 +14,10 @@ import matplotlib.dates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from astropy import units as u
 from matplotlib.colors import LinearSegmentedColormap
 
-from space import passes
+from space import moonquakes, passes
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, OUT = ROOT / "data", ROOT / "assets"
@@ -193,6 +194,35 @@ def apollo17(mode):
         bottom.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%H:%M"))
     axes[1, 1].legend(frameon=False, loc="upper right", labelcolor=c["ink"])
     save(fig, "apollo17-shaking", mode)
+
+
+def repeating(mode):
+    c, waves = THEMES[mode], pd.read_csv(DATA / "plots/repeat_waves.csv")
+    times = pd.read_csv(DATA / "plots/repeat_times.csv")
+    fig, (left, right) = plt.subplots(1, 2, figsize=(13, 6), layout="constrained", width_ratios=[1.5, 1])
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2, wspace=0.03)
+    rows = np.arange(len(waves.columns))[::-1]
+    for row, day in zip(rows, waves):
+        left.plot(np.arange(len(waves)) / moonquakes.RATE, 0.47 * waves[day] + row, color=c["blue"], lw=1.1)
+        hours = np.arange(-3.5, 3.5, 1 / 60)
+        hidden = moonquakes.sun_hidden(14, moonquakes.full_moon(day) + hours * u.hour)
+        for level, alpha in ((0.001, 0.45), (0.99, 0.9)):
+            inside = hours[hidden >= level]
+            right.barh(row, np.ptp(inside), left=inside[0], height=0.62, color=c["grid"], alpha=alpha, lw=0)
+        struck = times[times.eclipse == day].hours_from_full_moon
+        right.plot(struck, np.full(len(struck), row), "o", ms=8, color=c["blue"], mec=c["bg"])
+    style(left, c, "The same quake in seven eclipses", "Seconds")
+    style(right, c, "When it struck", "Hours from full moon")
+    names = [f"{day:%d %b %Y}".lstrip("0") for day in pd.to_datetime(waves.columns)]
+    left.set_yticks(rows, names, color=c["ink"])
+    right.set_yticks([])
+    right.text(0, 6.4, "full shadow", ha="center", va="bottom", color=c["soft"], fontsize=11)
+    for ax in (left, right):
+        ax.grid(False)
+        ax.spines[["left", "bottom"]].set_visible(False)
+        ax.set_ylim(-0.6, 6.8)
+    right.set_xlim(-3.6, 3.6)
+    save(fig, "repeating-quakes", mode)
 
 
 def keck(mode):
@@ -438,6 +468,7 @@ def main():
             long_orbit,
             eclipse_shaking,
             apollo17,
+            repeating,
             keck,
             audit,
             pulsators,

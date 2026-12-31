@@ -45,3 +45,14 @@ def test_crossing_finds_the_delay():
     late = np.roll(wave, 140) + rng.normal(size=60_000)
     delay, match = mq.crossing([late, wave], rate)
     assert delay[np.abs(match).argmax()] == pytest.approx(1.4, abs=0.02)
+
+
+def test_repeats_finds_the_same_quake_and_marks_upside_down_ones():
+    rng = np.random.default_rng(3)
+    quake, signal = rng.normal(size=530), 0.2 * rng.normal(size=200_000)
+    for at, sign in ((20_000, 1), (90_000, 3), (150_000, -1)):
+        signal[at : at + 530] += sign * quake
+    found = mq.repeats(signal, [rng.normal(size=530), quake])
+    assert [at for at, _ in found] == [20_000, 90_000, 150_000]
+    assert [match > 0 for _, match in found] == [True, True, False]
+    assert mq.repeats(rng.normal(size=100_000), [quake]) == []

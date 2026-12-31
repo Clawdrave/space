@@ -12,6 +12,7 @@ from astropy import units as u
 from astropy.coordinates import get_body
 from astropy.time import Time
 from astropy.utils import iers
+from scipy.fft import irfft, next_fast_len, rfft
 from scipy.signal import butter, sosfiltfilt
 
 iers.conf.auto_download = False
@@ -22,6 +23,7 @@ MOON, EARTH, SUN = 1737.4, 6378.0, 696000.0  # radii in km
 POLE = np.array([0, -0.39777, 0.91748])  # the Moon's axis, close to the pole of Earth's orbit
 GEOPHONES = "https://data.caltech.edu/api/records/d7mk4-f8t44/files/LSPE_sac_hourly.zip/content"
 HOURS = 12
+RATE = 53  # samples a second at Apollo 14, 15 and 16
 
 
 def positions(times):
@@ -93,16 +95,15 @@ def vibration(signal, rate, offset=0.0, bands=BANDS):
     return out
 
 
-def record(station, start):
-    """Twelve hours of shaking at Apollo 14, 15 or 16, minute by minute."""
+def fetch(station, start, hours):
+    """Raw recordings from the archive in pieces of up to six hours: (seconds from start, samples, rate)."""
     from obspy import UTCDateTime
     from obspy.clients.fdsn import Client
     from obspy.clients.fdsn.header import FDSNException, FDSNNoDataException
 
     client, begin = Client("IRIS", timeout=90), UTCDateTime(start.isot)
-    out = np.full((HOURS * 60, len(BANDS)), np.nan)
-    for hour in range(0, HOURS, 6):
-        window = begin + 3600 * hour, begin + 3600 * (hour + 6)
+    for hour in range(0, hours, 6):
+        window = begin + 3600 * hour, begin + 3600 * min(hour + 6, hours)
         for attempt in range(4):
             try:
                 traces = client.get_waveforms("XA", f"S{station}", "*", "SHZ", *window)
@@ -115,9 +116,53 @@ def record(station, start):
                     raise
                 time.sleep(5 * (attempt + 1))
         for trace in traces:
-            part = vibration(trace.data, trace.stats.sampling_rate, trace.stats.starttime - begin)
-            out = np.where(np.isfinite(part), part, out)
+            yield trace.stats.starttime - begin, trace.data, trace.stats.sampling_rate
+
+
+def record(station, start):
+    """Twelve hours of shaking at Apollo 14, 15 or 16, minute by minute."""
+    out = np.full((HOURS * 60, len(BANDS)), np.nan)
+    for offset, samples, rate in fetch(station, start, HOURS):
+        part = vibration(samples, rate, offset)
+        out = np.where(np.isfinite(part), part, out)
     return out
+
+
+def waveform(station, start, hours):
+    """The recording itself, 53 samples a second, filtered to 3 to 16 Hz. None if too much is missing."""
+    signal = np.full(hours * 3600 * RATE, np.nan)
+    for offset, samples, _ in fetch(station, start, hours):
+        place = round(offset * RATE) + np.arange(len(samples))
+        good = (place >= 0) & (place < len(signal)) & (samples >= 0)
+        signal[place[good]] = samples[good]
+    lost, index = np.isnan(signal), np.arange(len(signal))
+    if lost.mean() > 0.4:
+        return None
+    signal = np.interp(index, index[~lost], signal[~lost])
+    return sosfiltfilt(butter(4, (3, 16), "band", fs=RATE, output="sos"), signal - np.median(signal))
+
+
+def repeats(signal, fingerprints, least=0.8, gap=20):
+    """Places where a signal matches any fingerprint: (sample, match). A negative match is upside down.
+
+    Chance makes as many upside-down matches as right-way ones, so they measure the false alarms.
+    """
+    length = len(fingerprints[0])
+    size = next_fast_len(len(signal) + length, real=True)
+    energy = np.r_[0, np.cumsum(signal**2)]
+    strength = np.sqrt(np.maximum(energy[length:] - energy[:-length], 0))
+    strength = np.maximum(strength, 0.3 * np.median(strength))  # ignore matches in near-silence
+    spectrum, best = rfft(signal, size), np.zeros(len(strength))
+    for fingerprint in fingerprints:
+        shape = fingerprint - fingerprint.mean()
+        match = irfft(spectrum * np.conj(rfft(shape / np.linalg.norm(shape), size)), size)[: len(best)] / strength
+        best = np.where(np.abs(match) > np.abs(best), match, best)
+    found, left = [], np.where(np.abs(best) > least)[0]
+    while len(left):
+        top = left[np.abs(best[left]).argmax()]
+        found.append((int(top), float(best[top])))
+        left = left[np.abs(left - top) > gap * RATE]
+    return sorted(found)
 
 
 def ratio(shaking, hidden):

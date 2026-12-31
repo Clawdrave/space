@@ -14,7 +14,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. Possibly new: no earlier report found, but some older papers are unread |
+| **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. Some of the same quakes came back at eclipse after eclipse. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. Possibly new: no earlier report found, but some older papers are unread |
 | **2** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. No earlier report of eclipses found |
 | **3** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **4** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
@@ -35,10 +35,16 @@ The Apollo astronauts left earthquake sensors on the Moon that ran until 1977. W
 
 - **Only during eclipses.** The same hours in the months before and after stay flat.
 - **It follows the change, not the dark.** The shaking is strongest while the temperature should be changing fastest, and nearly stops in full shadow. Soil and rock shifting as they shrink and swell would do that.
+- **The same quakes come back.** One source near Apollo 14 left the same wiggles in seven eclipses from 1971 to 1975. Repeats like this are common in eclipses there (111 in seven) and rare at ordinary full moons (6 in 24).
 - **The ground really moves.** At Apollo 17, waves can be seen crossing from one sensor to the next at about 40 metres per second.
-- **Known and new.** Small moonquakes from daily heating and cooling have been known since the 1970s. We found no earlier report of these bursts during eclipses, but have not been able to read every old paper. Some of the signal could also be the instruments creaking.
+- **Known and new.** Small moonquakes from daily heating and cooling, repeating every lunar month, have been known since the 1970s. We found no earlier report of them being set off by eclipses, but have not been able to read every old paper. Some of the signal could also be the instruments creaking.
 
-[Three-page write-up (PDF)](docs/moon-eclipse-shaking.pdf), and [how it was done](docs/eclipse-shaking.md).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/repeating-quakes-dark.png">
+  <img src="assets/repeating-quakes-light.png" alt="Left: seven recordings from 1971 to 1975 with nearly identical wiggles. Right: the times this quake struck in each eclipse, mostly as sunlight returned.">
+</picture>
+
+[Write-up (PDF)](docs/moon-eclipse-shaking.pdf), and [how it was done](docs/eclipse-shaking.md).
 
 ### 2. One star that looks like two
 
@@ -156,6 +162,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | --- | --- |
 | See who was over which nuclear test, offline | `python scripts/cold_war_passes.py` |
 | Measure the shaking in a lunar eclipse (needs `pip install -e ".[moonquakes]"`) | `python scripts/eclipse_shaking.py` |
+| Find the same moonquake in seven eclipses (same install) | `python scripts/repeating_quakes.py` |
 | Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |
