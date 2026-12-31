@@ -1,5 +1,7 @@
 # HD 31412 B: one red dwarf that is most likely two
 
+*Short version: [two-page write-up (PDF)](hd-31412-b.pdf).*
+
 This was found in NASA's TESS data from November 2026, the first month TESS could see the star. Earlier TESS pointings just missed it, by about 25 pixels. Eclipsing pairs are valuable because the eclipses, combined with the stars' speeds, give their sizes and masses directly.
 
 HD 31412 is a Sun-like star 117 light-years away, just bright enough for binoculars. It has a close faint companion, and a red dwarf, HD 31412 B, 22 arcseconds away. The red dwarf is listed as a single star in the [2025 CARMENES survey of multiple stars](https://arxiv.org/abs/2412.12264). The new data point to two. That would make HD 31412 a system of four stars.

@@ -37,7 +37,7 @@ HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, b
 - **So does Keck.** Public spectra from 2017 show lines twice as wide as normal, as two stars moving 22 km/s apart would make. One star spinning very fast could do it too, but TESS sees no sign of that.
 - **That makes four.** The bright star already had a close companion, so this would be a system of four stars.
 
-Its speeds, measured from Earth, would confirm it and give the masses. [How it was done](docs/eclipses.md).
+Its speeds, measured from Earth, would confirm it and give the masses. [Two-page write-up (PDF)](docs/hd-31412-b.pdf), and [how it was done](docs/eclipses.md).
 
 ### 2. Fresh marks on the Moon
 
