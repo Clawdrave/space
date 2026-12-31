@@ -56,3 +56,21 @@ def test_repeats_finds_the_same_quake_and_marks_upside_down_ones():
     assert [at for at, _ in found] == [20_000, 90_000, 150_000]
     assert [match > 0 for _, match in found] == [True, True, False]
     assert mq.repeats(rng.normal(size=100_000), [quake]) == []
+
+
+def test_delay_separates_ground_waves_from_a_creak():
+    rng, seconds = np.random.default_rng(4), np.arange(50 * mq.RATE) / mq.RATE - 25
+
+    def quake(step):
+        signal = 0.02 * rng.normal(size=len(seconds))
+        for row, (low, high) in enumerate(mq.PITCHES):
+            late = seconds - step * row
+            tone = rng.normal(size=(6, 2)) @ np.ones(2)
+            for hertz, size in zip(np.linspace(low + 0.4, high - 0.4, 6), tone):
+                signal += np.where(late > 0, size * np.exp(-np.maximum(late, 0) / 5), 0) * np.sin(6.283 * hertz * late)
+        return mq.loudness(signal)
+
+    crossed, creaked = (np.median([mq.delay(mq.starts(quake(s), seconds, 0.25)) for _ in range(9)]) for s in (0.4, 0))
+    assert crossed == pytest.approx(0.4, abs=0.12)
+    assert creaked == pytest.approx(0, abs=0.12)
+    assert np.isnan(mq.delay(np.array([0, np.nan, np.nan, 1])))

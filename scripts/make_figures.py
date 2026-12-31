@@ -225,6 +225,35 @@ def repeating(mode):
     save(fig, "repeating-quakes", mode)
 
 
+def arrival(mode):
+    c, shape = THEMES[mode], pd.read_csv(DATA / "plots/arrival_by_pitch.csv")
+    table = pd.read_csv(DATA / "moonquakes/arrival_by_pitch.csv")
+    fig, (left, right) = plt.subplots(1, 2, figsize=(13, 5.4), layout="constrained", width_ratios=[1.15, 1])
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2, wspace=0.05)
+    names = [f"{low:g} to {high:g} Hz" for low, high in moonquakes.PITCHES]
+    for row, (low, high) in enumerate(moonquakes.PITCHES):
+        creak, quake = (0.85 * shape[f"{kind}_{low}_{high}_hz"] + row for kind in ("creak", "quake"))
+        left.plot(shape.seconds, creak, color=c["soft"], lw=1.4, label=None if row else "Made-up creak")
+        left.plot(shape.seconds, quake, color=c["blue"], lw=2.2, label=None if row else "Real quake")
+    style(left, c, "One quake at Apollo 15, by pitch", "Seconds")
+    left.set_yticks(np.arange(4) + 0.1, names, color=c["ink"])
+    left.set_xlim(-1.5, 5)
+    left.set_ylim(-0.1, 4.75)
+    left.grid(False, axis="y")
+    left.legend(frameon=False, loc="upper left", labelcolor=c["ink"], ncols=2)
+    part = table[table.level == 0.25].sort_values(["station", "delay"], ascending=[False, True]).reset_index()
+    rows = part.index + 0.8 * (16 - part.station)
+    right.barh(rows, part.creak_high - part.creak_low, left=part.creak_low, height=0.5, color=c["grid"], lw=0)
+    right.plot(part.delay, rows, "o", ms=9, color=c["blue"], mec=c["bg"])
+    style(right, c, "Every quake that could be timed", "Delay per step up in pitch (seconds)")
+    middle = rows.groupby(part.station).mean()
+    right.set_yticks(middle, [f"Apollo {station}" for station in middle.index], color=c["ink"])
+    right.grid(False, axis="y")
+    right.text(part.creak_low.min(), rows.max() + 0.75, "Grey: made-up creaks", color=c["soft"], fontsize=11)
+    right.set_ylim(-0.7, rows.max() + 1.4)
+    save(fig, "arrival-by-pitch", mode)
+
+
 def keck(mode):
     """How wide the lines of HD 31412 B are next to an ordinary red dwarf's."""
     c, table = THEMES[mode], pd.read_csv(DATA / "eclipses/hd31412b_keck_curves.csv")
@@ -469,6 +498,7 @@ def main():
             eclipse_shaking,
             apollo17,
             repeating,
+            arrival,
             keck,
             audit,
             pulsators,

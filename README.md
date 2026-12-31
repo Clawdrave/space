@@ -37,7 +37,7 @@ The Apollo astronauts left earthquake sensors on the Moon that ran until 1977. W
 - **It follows the change, not the dark.** The shaking is strongest while the temperature should be changing fastest, and nearly stops in full shadow. Soil and rock shifting as they shrink and swell would do that.
 - **The same quakes come back.** One source near Apollo 14 left the same wiggles in seven eclipses from 1971 to 1975. Repeats like this are common in eclipses there (111 in seven) and rare at ordinary full moons (6 in 24).
 - **The ground really moves.** At Apollo 17, waves can be seen crossing from one sensor to the next at about 40 metres per second.
-- **Known and new.** Small moonquakes from daily heating and cooling, repeating every lunar month, have been known since the 1970s. We found no earlier report of them being set off by eclipses, but have not been able to read every old paper. Some of the signal could also be the instruments creaking.
+- **Known and new.** Small moonquakes from daily heating and cooling, repeating every lunar month, have been known since the 1970s. We found no earlier report of them being set off by eclipses, but have not been able to read every old paper. At Apollo 15, the repeating quakes arrive spread out by pitch, as waves crossing the ground would. At Apollo 14 and 16, creaking instruments are not ruled out.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/repeating-quakes-dark.png">
@@ -163,6 +163,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | See who was over which nuclear test, offline | `python scripts/cold_war_passes.py` |
 | Measure the shaking in a lunar eclipse (needs `pip install -e ".[moonquakes]"`) | `python scripts/eclipse_shaking.py` |
 | Find the same moonquake in seven eclipses (same install) | `python scripts/repeating_quakes.py` |
+| Test whether the quakes crossed the ground (same install) | `python scripts/ground_or_creak.py` |
 | Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |

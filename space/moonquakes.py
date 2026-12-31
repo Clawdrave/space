@@ -23,6 +23,7 @@ MOON, EARTH, SUN = 1737.4, 6378.0, 696000.0  # radii in km
 POLE = np.array([0, -0.39777, 0.91748])  # the Moon's axis, close to the pole of Earth's orbit
 GEOPHONES = "https://data.caltech.edu/api/records/d7mk4-f8t44/files/LSPE_sac_hourly.zip/content"
 HOURS = 12
+PITCHES = ((3, 5.5), (5.5, 8), (8, 10.5), (10.5, 13))  # Hz, equally wide so filtering smears them equally
 RATE = 53  # samples a second at Apollo 14, 15 and 16
 
 
@@ -128,8 +129,8 @@ def record(station, start):
     return out
 
 
-def waveform(station, start, hours):
-    """The recording itself, 53 samples a second, filtered to 3 to 16 Hz. None if too much is missing."""
+def waveform(station, start, hours, band=(3, 16)):
+    """The recording itself, 53 samples a second, filtered to a band in Hz. None if too much is missing."""
     signal = np.full(hours * 3600 * RATE, np.nan)
     for offset, samples, _ in fetch(station, start, hours):
         place = round(offset * RATE) + np.arange(len(samples))
@@ -139,7 +140,7 @@ def waveform(station, start, hours):
     if lost.mean() > 0.4:
         return None
     signal = np.interp(index, index[~lost], signal[~lost])
-    return sosfiltfilt(butter(4, (3, 16), "band", fs=RATE, output="sos"), signal - np.median(signal))
+    return sosfiltfilt(butter(4, band, "band", fs=RATE, output="sos"), signal - np.median(signal))
 
 
 def repeats(signal, fingerprints, least=0.8, gap=20):
@@ -180,6 +181,48 @@ def bursts(shaking, hidden):
     parts = (first - 45, first + 15), (last - 40, last), (last + 15, last + 75)
     usual = np.nanmedian(shaking[hidden <= 0])
     return tuple(np.nanmedian(shaking[(minute >= a) & (minute < b)]) / usual for a, b in parts)
+
+
+def loudness(signal):
+    """How loud a signal is over time in each of the PITCHES, one row per pitch, smoothed over 0.3 seconds."""
+    window = np.ones(int(0.3 * RATE)) / int(0.3 * RATE)
+    waves = [sosfiltfilt(butter(3, band, "band", fs=RATE, output="sos"), signal) for band in PITCHES]
+    return np.sqrt([np.convolve(wave**2, window, "same") for wave in waves])
+
+
+def starts(loud, seconds, level):
+    """When each pitch first rises above `level` times its peak, or four times the noise. NaN if too faint."""
+    before, near = (seconds > -20) & (seconds < -3), np.where((seconds > -2.5) & (seconds < 8))[0]
+    noise, peak = loud[:, before].mean(1), loud[:, near].max(1)
+    out = np.full(len(loud), np.nan)
+    for row in range(len(loud)):
+        above = loud[row, near] > max(4 * noise[row], level * peak[row])
+        if peak[row] > 7 * noise[row] and not above[0]:
+            out[row] = seconds[near[above.argmax()]]
+    return out
+
+
+def delay(times):
+    """Seconds later per step up in pitch. NaN with fewer than three pitches."""
+    good = np.isfinite(times)
+    return np.polyfit(np.where(good)[0], times[good], 1)[0] if good.sum() > 2 else np.nan
+
+
+def creak(loud, seconds, rng):
+    """A made-up creak as loud as a real quake at every pitch, fading as fast, but starting everywhere at once."""
+    signal, after = np.zeros(len(seconds)), (seconds > 0) & (seconds < 8)
+    fading, before = (seconds > 3) & (seconds < 18), (seconds > -20) & (seconds < -3)
+    frequency = np.fft.rfftfreq(len(seconds), 1 / RATE)
+    for band, row in zip(PITCHES, loud):
+        fade = -1 / min(np.polyfit(seconds[fading], np.log(row[fading]), 1)[0], -0.025)
+        burst = np.where(seconds > 0, np.exp(-np.maximum(seconds, 0) / fade), 0) * rng.normal(size=len(seconds))
+        shape = np.exp(-0.5 * ((frequency - np.mean(band)) / 1.1) ** 2)
+        burst = np.where(seconds > 0, np.fft.irfft(np.fft.rfft(burst) * shape, len(seconds)), 0)
+        sos = butter(3, band, "band", fs=RATE, output="sos")
+        signal += burst * row[after].mean() / np.sqrt((sosfiltfilt(sos, burst)[after] ** 2).mean())
+        hum = sosfiltfilt(sos, rng.normal(size=len(seconds)))
+        signal += hum * row[before].mean() / hum.std()
+    return signal
 
 
 class RemoteFile(io.RawIOBase):

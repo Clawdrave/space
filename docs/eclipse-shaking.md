@@ -55,6 +55,22 @@ Each eclipse was matched only with fingerprints from other eclipses, over seven 
 
 Every match is in [`data/moonquakes/repeats.csv`](../data/moonquakes/repeats.csv).
 
+## Ground or creak?
+
+A creak right at the sensor should start at every pitch at once. Waves that cross loose, layered ground spread out, so some pitches arrive later. We added up the repeats of each quake, timed when four pitches first rose, and did the same with 300 made-up creaks for each one.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/arrival-by-pitch-dark.png">
+  <img src="../assets/arrival-by-pitch-light.png" alt="Left: a quake at Apollo 15 starts later at higher pitches, while a made-up creak starts at every pitch at once. Right: all seven Apollo 15 quakes have longer delays than the made-up creaks. Apollo 14 and 16 are mixed.">
+</picture>
+
+- **Apollo 15: through the ground.** In all seven fingerprints that could be timed, low pitches came first. The delay was longer than in at least 97% of the made-up creaks, whether a start was set at 15, 25 or 40% of the peak.
+- **Apollo 14 and 16: unclear.** Some show the delay at some settings, but none at all three. The source in the chart above is from Apollo 14.
+- **It does not clear the landers.** The quakes could start at the old lander or other gear nearby and then cross the ground. A [2023 study](https://doi.org/10.1029/2022JE007704) traced regular morning quakes at Apollo 17 to its lander.
+- **The slower sensors did not help.** Adding up as many as 59 repeats showed nothing on them, so there is no direction. They are probably not sensitive enough at these pitches.
+
+Some of the seven may share a source. The made-up creaks are simple, and a cover that rattled for a second could look different. Every delay is in [`data/moonquakes/arrival_by_pitch.csv`](../data/moonquakes/arrival_by_pitch.csv).
+
 ## Apollo 17
 
 <picture>
@@ -73,7 +89,7 @@ Small moonquakes set off by heating and cooling have been known since the 1970s 
 ## What is still open
 
 - **Is it new?** Seven related papers, read in full, do not mention eclipses. We could not read the full 1974 paper, Duennebier's 1976 papers or a 2017 re-analysis of the Apollo 17 data. An earlier report may exist.
-- **Ground or equipment?** The Apollo 14, 15 and 16 seismometers had thermal covers and cables that may creak as they warm and cool. A creak at one fixed spot would also repeat exactly, so the repeating quakes do not settle this. The Apollo 17 geophones are the evidence that the ground moves too.
+- **Ground or equipment?** The Apollo 14, 15 and 16 seismometers had thermal covers and cables that may creak as they warm and cool. A creak at one fixed spot would also repeat exactly. The test above makes that unlikely at Apollo 15, but not at Apollo 14 or 16. The Apollo 17 geophones are the evidence that the ground moves too.
 - **Why?** Fast temperature change fits the timing best. We have not compared the shaking with a model of the surface temperature.
 - **Why is Apollo 16 so strong?** It could be the ground, the instrument, or both.
 
@@ -84,6 +100,7 @@ pip install -e ".[moonquakes]"
 python scripts/eclipse_shaking.py
 python scripts/eclipse_shaking.py --apollo17
 python scripts/repeating_quakes.py
+python scripts/ground_or_creak.py
 ```
 
-The first and last take about a minute, the second one to two. Add `--all` to the last for the full test of repeats, about four minutes. Add `--all --out data` to the first to redo every eclipse, which can take half an hour because the archive is slow. The sunset table and the Apollo 17 chart were made with the same filters in separate working code that is not in this repo. So was the search that picked the 28 fingerprints, which are in [`fingerprints.npz`](../data/moonquakes/fingerprints.npz).
+The first and third take about a minute, the others about two. Add `--all` to the third for the full test of repeats, about four minutes. Add `--all --out data` to the first to redo every eclipse, which can take half an hour because the archive is slow. The sunset table and the Apollo 17 chart were made with the same filters in separate working code that is not in this repo. The check of the slower sensors is not here either, nor is the search that picked the 28 fingerprints. The fingerprints are in [`fingerprints.npz`](../data/moonquakes/fingerprints.npz).
