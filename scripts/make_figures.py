@@ -246,7 +246,7 @@ def gemini10(mode):
     save(fig, "gemini10", mode)
 
 
-def globe(cx, cy, r, lat0=-8.0, lon0=-145.0):
+def globe(cx, cy, r, lat0=-8.0, lon0=-145.0, large=False):
     """Skylab's real path when it took the dated photo, on a plain globe, in front of the real stars searched."""
 
     def project(lat, lon, scale=1.0):
@@ -274,6 +274,17 @@ def globe(cx, cy, r, lat0=-8.0, lon0=-145.0):
     atolls = pd.read_csv(DATA / "coldwar/skylab_2332_points.csv")
     path = line(np.array([t["lat"] for t in track]), np.array([t["lon"] for t in track]), 1.12)
     sx, sy, _ = project(np.array([atolls.lat.mean()]), np.array([atolls.lon.mean()]))
+    if large:
+        px, py, _ = project(np.array([track[48]["lat"]]), np.array([track[48]["lon"]]), 1.12)
+        return (
+            f'<circle cx="{cx}" cy="{cy}" r="{r * 1.28:.0f}" fill="url(#air)"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#ball)"/>'
+            f'<path d="{grid}" fill="none" stroke="#8ab8f0" stroke-opacity="0.2" stroke-width="1.5"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#rim)" stroke-width="3"/>'
+            f'<path d="{path}" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>'
+            f'<circle cx="{px[0]:.1f}" cy="{py[0]:.1f}" r="34" fill="#f2cc60" opacity="0.2"/>'
+            f'<circle cx="{px[0]:.1f}" cy="{py[0]:.1f}" r="13" fill="#ffffff" stroke="#f2cc60" stroke-width="6"/>'
+        )
     return (
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#0d1117" stroke="#30363d"/>'
         f'<path d="{grid}" fill="none" stroke="#30363d" stroke-width="1"/>'
@@ -334,14 +345,29 @@ def social():
     """GitHub's link preview must be a PNG, so this one is drawn as SVG and converted."""
     import resvg_py
 
+    cx, cy, r = 960, 320, 248
+    shades = (
+        '<defs><radialGradient id="ball" cx="0.32" cy="0.26" r="0.85"><stop offset="0" stop-color="#23467a"/>'
+        '<stop offset="0.5" stop-color="#132440"/><stop offset="1" stop-color="#0a0f1a"/></radialGradient>'
+        '<radialGradient id="air"><stop offset="0.74" stop-color="#58a6ff" stop-opacity="0.34"/>'
+        '<stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5d0ff"/>'
+        '<stop offset="0.6" stop-color="#58a6ff" stop-opacity="0.15"/></linearGradient>'
+        f'<linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="{cx - 0.8 * r}" y1="{cy + 0.9 * r}" '
+        f'x2="{cx + 0.8 * r}" y2="{cy - 0.9 * r}"><stop offset="0.06" stop-color="#f2cc60" stop-opacity="0"/>'
+        '<stop offset="0.3" stop-color="#f2cc60"/><stop offset="0.7" stop-color="#f2cc60"/>'
+        '<stop offset="0.94" stop-color="#f2cc60" stop-opacity="0"/></linearGradient>'
+        '<linearGradient id="fade"><stop offset="0.1" stop-color="#000"/><stop offset="0.5" stop-color="#fff"/>'
+        '</linearGradient><mask id="quiet"><rect width="1280" height="640" fill="url(#fade)"/></mask></defs>'
+    )
     art = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">'
-        f'{DEFS}<rect width="1280" height="640" fill="url(#g)"/><circle cx="960" cy="320" r="340" fill="url(#glow)"/>'
-        + stars(690, 40, 550, 560)
-        + globe(965, 320, 200)
-        + words(80, 300, 132, "space", "#e6edf3", "Segoe UI", 'font-weight="700" letter-spacing="-4"')
-        + words(86, 366, 30, "Discovering things in", "#8b949e", "Segoe UI")
-        + words(86, 408, 30, "public space data", "#8b949e", "Segoe UI")
+        f'{DEFS}{shades}<rect width="1280" height="640" fill="url(#g)"/>'
+        + f'<g mask="url(#quiet)">{stars(-20, -20, 1320, 680)}</g>'
+        + globe(cx, cy, r, large=True)
+        + words(76, 306, 184, "space", "#ffffff", "Segoe UI", 'font-weight="700" letter-spacing="-6"')
+        + words(84, 412, 42, "Discovering things in", "#c9d1d9", "Segoe UI")
+        + words(84, 466, 42, "public space data", "#c9d1d9", "Segoe UI")
         + "</svg>"
     )
     (OUT / "social-preview.png").write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=art)))
