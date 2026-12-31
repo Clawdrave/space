@@ -18,7 +18,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | **2** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **3** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
 | **4** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
-| **5** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. SIMBAD and Gaia DR4 checked, other papers still to do |
+| **5** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. 11 are already in studies of variable or pulsating stars. We found no such study for the other 41 |
 
 Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
@@ -81,7 +81,7 @@ Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?missi
 
 ### 5. Fifty-two pulsating stars
 
-These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. SIMBAD does not list any as a confirmed pulsator, though it suspects one (HD 47061). For eight of them, Gaia DR4 independently puts the chance of a common pulsating type, delta Scuti, above half. Some may already appear in other papers. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
+These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. SIMBAD does not list any as a confirmed pulsator, though it suspects one (HD 47061). For eight of them, Gaia DR4 independently puts the chance of a common pulsating type, delta Scuti, above half. Eleven already appear in studies of pulsating or variable stars, and the list names those papers. For the other 41, no paper linked in SIMBAD has a title about pulsation or variability that points to a detection, but we did not read them all. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pulsators-dark.png">
@@ -150,7 +150,7 @@ assets/          figures in light and dark versions
 ## Limits
 
 - **Shallow dips are often missed.** In a test with fake planets, the search found 37 of 40 deep dips (0.3–1%), 29 of 40 medium ones (0.1–0.3%) and only 16 of 40 shallow ones (0.03–0.1%).
-- **"Not in a catalogue" is not "new".** The pulsating stars were checked against VSX, SIMBAD and Gaia DR4, but not against every published paper.
+- **"Not in a catalogue" is not "new".** The pulsating stars were checked against VSX, SIMBAD and Gaia DR4, and against the titles of 578 papers, but not the text of each one.
 - **TESS pixels are large.** Each covers 21 arcseconds, so a signal can come from a neighbouring star.
 - **The analysis was written with an AI assistant.** Check anything here before relying on it.
 
@@ -165,8 +165,8 @@ assets/          figures in light and dark versions
 - [ ] Work out whether TIC 4809705 is a planet candidate or an eclipsing binary
 - [ ] Share the orbit correction with the authors and ExoFOP
 - [ ] Review the 18 unmatched candidates one at a time
-- [ ] Check the 52 pulsating stars against the literature, then submit any new ones to AAVSO
-- [ ] Search Gaia DR4
+- [ ] Read the papers on the 41 pulsating stars with no known study, then submit any new ones to AAVSO
+- [ ] Search Gaia DR4 for new stars
 
 ## Credits
 
