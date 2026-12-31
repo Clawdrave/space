@@ -14,7 +14,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | The nearby red dwarf **HD 31412 B** is really **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and backed by Gaia and Keck. No earlier report of eclipses found |
+| **1** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. No earlier report of eclipses found |
 | **2** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **3** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
 | **4** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
@@ -22,7 +22,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
-### 1. A star that turned out to be two
+### 1. One star that looks like two
 
 HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, beside it. NASA's TESS telescope watched them for the first time in late 2026. Every 3.3 days the light drops by 0.16%, and the missing light is at the red dwarf.
 
