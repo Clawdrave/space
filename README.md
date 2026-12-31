@@ -14,7 +14,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 
 | | Result | Status |
 | --- | --- | --- |
-| **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. Some of the same quakes came back at eclipse after eclipse. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. Possibly new: no earlier report found, but some older papers are unread |
+| **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. Some of the same quakes came back at eclipse after eclipse. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. [Frederick Duennebier reported it in 1976](https://ui.adsabs.harvard.edu/abs/1976LPSC....7.1073D/abstract) for one eclipse at Apollo 17. The pattern across many eclipses and sites, and the returning quakes, may be new |
 | **2** | **Hogmanay** (our nickname), a candidate icy world beyond Neptune that is on no list we checked. It takes about 289 years to go around the Sun. | Seen on four nights from 2019 to 2022, the last one predicted in advance. Not officially confirmed, and has no official name |
 | **3** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. No earlier report of eclipses found |
 | **4** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
@@ -35,10 +35,10 @@ The Apollo astronauts left earthquake sensors on the Moon that ran until 1977. W
 </picture>
 
 - **Only during eclipses.** The same hours in the months before and after stay flat.
-- **It follows the change, not the dark.** The shaking is strongest while the temperature should be changing fastest, and nearly stops in full shadow. Soil and rock shifting as they shrink and swell would do that.
+- **It follows the change, not the dark.** In all 18 records, the shaking follows how fast the surface cools or warms, and not how dark or cold it is. Apollo 15's own thermometers show the same in two eclipses. Soil and rock shifting as they shrink and swell would do that.
 - **The same quakes come back.** One source near Apollo 14 left the same wiggles in seven eclipses from 1971 to 1975. Repeats like this are common in eclipses there (111 in seven) and rare at ordinary full moons (6 in 24).
 - **The ground really moves.** At Apollo 17, waves can be seen crossing from one sensor to the next at about 40 metres per second.
-- **Known and new.** Small moonquakes from daily heating and cooling, repeating every lunar month, have been known since the 1970s. We found no earlier report of them being set off by eclipses, but have not been able to read every old paper. At Apollo 15, the repeating quakes arrive spread out by pitch, as waves crossing the ground would. At Apollo 14 and 16, creaking instruments are not ruled out.
+- **Known and new.** Small moonquakes from daily heating and cooling, repeating every lunar month, have been known since the 1970s. In 1976, [Duennebier](https://ui.adsabs.harvard.edu/abs/1976LPSC....7.1073D/abstract) reported extra moonquakes at Apollo 17 during one eclipse. What we add is the same thing in 18 records from three other sites, the two bursts, quakes that return from one eclipse to the next, and the match with temperature. We found no earlier report of those, but some older papers are unread. At Apollo 15, the repeating quakes arrive spread out by pitch, as waves crossing the ground would. At Apollo 14 and 16, creaking instruments are not ruled out.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/repeating-quakes-dark.png">
@@ -180,6 +180,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | --- | --- |
 | See who was over which nuclear test, offline | `python scripts/cold_war_passes.py` |
 | Measure the shaking in a lunar eclipse (needs `pip install -e ".[moonquakes]"`) | `python scripts/eclipse_shaking.py` |
+| Compare the shaking with the ground temperature (same install) | `python scripts/shaking_and_temperature.py` |
 | Find the same moonquake in seven eclipses (same install) | `python scripts/repeating_quakes.py` |
 | Test whether the quakes crossed the ground (same install) | `python scripts/ground_or_creak.py` |
 | Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
@@ -218,8 +219,7 @@ assets/          figures in light and dark versions
 
 ## Next
 
-- [ ] Ask a moonquake expert whether the eclipse shaking is already known
-- [ ] Compare the eclipse shaking with a model of the surface temperature
+- [ ] Ask a moonquake expert which parts of the eclipse shaking are new
 - [ ] Get Hogmanay seen again by a large telescope
 - [ ] Search the other 49 chips of the Neptune pictures
 - [ ] Get speeds for HD 31412 B and TIC 35349987, to weigh their stars

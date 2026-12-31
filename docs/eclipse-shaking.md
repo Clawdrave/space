@@ -29,6 +29,24 @@ Shaking at 10 to 20 Hz in shadow, divided by shaking outside it on the same day:
 
 Every record is in [`data/moonquakes/eclipses.csv`](../data/moonquakes/eclipses.csv).
 
+## Dark, cold or change?
+
+The shaking could follow the dark, the cold, or how fast the ground changes temperature. We worked out the surface temperature in every minute from the sunlight and how heat moves through Moon soil ([Hayne and others 2017](https://doi.org/10.1002/2017JE005387)). Then we compared each idea with the shaking, using only the hours in shadow and the half hour after. A score of 1 is a perfect match in rank order, and 0 is none.
+
+| Station | Speed of change | Dark | Cold |
+| --- | --- | --- | --- |
+| Apollo 14 (8 eclipses) | **0.62** | −0.22 | −0.35 |
+| Apollo 15 (5) | **0.77** | 0.00 | −0.18 |
+| Apollo 16 (5) | **0.74** | −0.17 | −0.30 |
+
+- **Change wins in all 18 records.**
+- **Real thermometers agree.** Two sensors lying on the ground at Apollo 15 were read about 100 times around each of two eclipses in 1974 ([data](https://pds-geosciences.wustl.edu/missions/apollo/a15_17_hfe_concatenated.htm)). They fell by more than 200 °C. Their speed of change scores 0.80 to 0.87. Dark and cold score between −0.14 and 0.11.
+- **The shaking runs a little late.** Its middle comes about 10 minutes after the middle of the cooling, and about 18 minutes after the middle of the warming.
+- **Cooling shakes more.** The first burst is the stronger in 16 of 18 records, although the ground warms faster than it cools.
+- **It does not tell ground from equipment.** A thin sheet, such as the cover on the sensor, would change temperature at nearly the same times and fits about as well.
+
+Every score is in [`data/moonquakes/shaking_and_temperature.csv`](../data/moonquakes/shaking_and_temperature.csv).
+
 ## The same quakes come back
 
 Small moonquakes at one spot leave the same pattern of wiggles each time, like a fingerprint. We looked for patterns that turn up in more than one eclipse.
@@ -84,13 +102,17 @@ Some of the seven may share a source. The made-up creaks are simple, and a cover
 
 ## What was already known
 
-Small moonquakes set off by heating and cooling have been known since the 1970s ([Duennebier and Sutton 1974](https://doi.org/10.1029/JB079i029p04351)). [Larose and others (2005)](https://doi.org/10.1029/2005GL023518) showed that the faint hum at Apollo 17 depends on sunlight, and found waves at a similar speed. The 1974 paper also found that these quakes repeat with nearly identical signals every lunar month: 48 kinds at Apollo 14 and 245 at Apollo 15. What may be new is the shaking during eclipses, its two bursts, and repeating quakes set off by eclipses.
+Small moonquakes set off by heating and cooling have been known since the 1970s ([Duennebier and Sutton 1974](https://doi.org/10.1029/JB079i029p04351)). [Larose and others (2005)](https://doi.org/10.1029/2005GL023518) showed that the faint hum at Apollo 17 depends on sunlight, and found waves at a similar speed. The 1974 paper also found that these quakes repeat with nearly identical signals every lunar month: 48 kinds at Apollo 14 and 245 at Apollo 15.
+
+**Eclipses were known to set off moonquakes.** [Duennebier (1976)](https://ui.adsabs.harvard.edu/abs/1976LPSC....7.1073D/abstract) recorded six hours around one eclipse with the Apollo 17 geophones. He found about 25 fairly large moonquakes an hour as the ground cooled, then mostly small ones as sunlight returned, still far more than normal. He took it as confirmation that heat is the cause. The paper gives no date, but the times fit the eclipse of 25 May 1975. We read his paper only after measuring the shaking ourselves.
+
+What may be new is the same shaking in 18 records from three other sites, its two bursts, the match with temperature, and quakes that return from one eclipse to the next.
 
 ## What is still open
 
-- **Is it new?** Seven related papers, read in full, do not mention eclipses. We could not read the full 1974 paper, Duennebier's 1976 papers or a 2017 re-analysis of the Apollo 17 data. An earlier report may exist.
+- **Is the rest new?** Seven other related papers, read in full, do not mention eclipses. We could not read the full 1974 paper, Duennebier's 1972 thesis, a 1975 paper by Cooper and Kovach, or a 2017 re-analysis of the Apollo 17 data. They may report more.
 - **Ground or equipment?** The Apollo 14, 15 and 16 seismometers had thermal covers and cables that may creak as they warm and cool. A creak at one fixed spot would also repeat exactly. The test above makes that unlikely at Apollo 15, but not at Apollo 14 or 16. The Apollo 17 geophones are the evidence that the ground moves too.
-- **Why?** Fast temperature change fits the timing best. We have not compared the shaking with a model of the surface temperature.
+- **What moves?** Fast temperature change fits the timing. Whether soil slides, rocks crack or equipment creaks is not settled.
 - **Why is Apollo 16 so strong?** It could be the ground, the instrument, or both.
 
 ## Repeat it
@@ -99,8 +121,10 @@ Small moonquakes set off by heating and cooling have been known since the 1970s 
 pip install -e ".[moonquakes]"
 python scripts/eclipse_shaking.py
 python scripts/eclipse_shaking.py --apollo17
+python scripts/shaking_and_temperature.py
+python scripts/shaking_and_temperature.py --measured
 python scripts/repeating_quakes.py
 python scripts/ground_or_creak.py
 ```
 
-The first and third take about a minute, the others about two. Add `--all` to the third for the full test of repeats, about four minutes. Add `--all --out data` to the first to redo every eclipse, which can take half an hour because the archive is slow. The sunset table and the Apollo 17 chart were made with the same filters in separate working code that is not in this repo. The check of the slower sensors is not here either, nor is the search that picked the 28 fingerprints. The fingerprints are in [`fingerprints.npz`](../data/moonquakes/fingerprints.npz).
+The first, third, fourth and fifth take about a minute, the others about two. Add `--all` to the fifth for the full test of repeats, about four minutes. Add `--all --out data` to the first to redo every eclipse, which can take half an hour because the archive is slow. The sunset table and the Apollo 17 chart were made with the same filters in separate working code that is not in this repo. The 10 and 18 minute delays, the thin sheet and the check of the slower sensors are not here either, nor is the search that picked the 28 fingerprints. The fingerprints are in [`fingerprints.npz`](../data/moonquakes/fingerprints.npz).
