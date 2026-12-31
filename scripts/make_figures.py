@@ -246,8 +246,8 @@ def gemini10(mode):
     save(fig, "gemini10", mode)
 
 
-def globe(cx, cy, r, lat0=-8.0, lon0=-145.0, large=False):
-    """Skylab's real path when it took the dated photo, on a plain globe, in front of the real stars searched."""
+def globe(cx, cy, r, lat0=-8.0, lon0=-145.0):
+    """Skylab's real path when it took the dated photo, on a globe, with a dot where it was at that moment."""
 
     def project(lat, lon, scale=1.0):
         a, b, a0 = np.radians(lat), np.radians(np.asarray(lon) - lon0), np.radians(lat0)
@@ -271,26 +271,16 @@ def globe(cx, cy, r, lat0=-8.0, lon0=-145.0, large=False):
     orbits = pd.read_csv(DATA / "coldwar/skylab_orbits.csv").itertuples(index=False)
     sat = passes.load_orbit(*min(orbits, key=lambda o: abs(passes.epoch(o.line1) - when)))
     track = [passes.look(sat, when + timedelta(seconds=30 * k), 0, 0) for k in range(-48, 48)]
-    atolls = pd.read_csv(DATA / "coldwar/skylab_2332_points.csv")
     path = line(np.array([t["lat"] for t in track]), np.array([t["lon"] for t in track]), 1.12)
-    sx, sy, _ = project(np.array([atolls.lat.mean()]), np.array([atolls.lon.mean()]))
-    if large:
-        px, py, _ = project(np.array([track[48]["lat"]]), np.array([track[48]["lon"]]), 1.12)
-        return (
-            f'<circle cx="{cx}" cy="{cy}" r="{r * 1.28:.0f}" fill="url(#air)"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#ball)"/>'
-            f'<path d="{grid}" fill="none" stroke="#8ab8f0" stroke-opacity="0.2" stroke-width="1.5"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#rim)" stroke-width="3"/>'
-            f'<path d="{path}" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>'
-            f'<circle cx="{px[0]:.1f}" cy="{py[0]:.1f}" r="34" fill="#f2cc60" opacity="0.2"/>'
-            f'<circle cx="{px[0]:.1f}" cy="{py[0]:.1f}" r="13" fill="#ffffff" stroke="#f2cc60" stroke-width="6"/>'
-        )
+    px, py, _ = project(np.array([track[48]["lat"]]), np.array([track[48]["lon"]]), 1.12)
     return (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#0d1117" stroke="#30363d"/>'
-        f'<path d="{grid}" fill="none" stroke="#30363d" stroke-width="1"/>'
-        f'<path d="{path}" fill="none" stroke="#f2cc60" stroke-width="2.5" stroke-linecap="round"/>'
-        f'<circle cx="{sx[0]:.1f}" cy="{sy[0]:.1f}" r="16" fill="#ff7b72" opacity="0.18"/>'
-        f'<circle cx="{sx[0]:.1f}" cy="{sy[0]:.1f}" r="5" fill="#ff7b72"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r * 1.28:.0f}" fill="url(#air)"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#ball)"/>'
+        f'<path d="{grid}" fill="none" stroke="#8ab8f0" stroke-opacity="0.2" stroke-width="{max(1, r / 165):.1f}"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#rim)" stroke-width="{r / 83:.1f}"/>'
+        f'<path d="{path}" fill="none" stroke="url(#trail)" stroke-width="{r / 50:.1f}" stroke-linecap="round"/>'
+        f'<circle cx="{px[0]:.1f}" cy="{py[0]:.1f}" r="{r / 7.3:.1f}" fill="#f2cc60" opacity="0.2"/>'
+        f'<circle cx="{px[0]:.1f}" cy="{py[0]:.1f}" r="{r / 19:.1f}" fill="#ffffff" stroke="#f2cc60" stroke-width="{r / 41:.1f}"/>'
     )
 
 
@@ -310,7 +300,6 @@ def stars(x0, y0, w, h, limit=11.2):
 
 
 SANS = "ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, monospace"
 LABEL = "space: discovering things in public space data"
 DEFS = (
     '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/>'
@@ -323,30 +312,9 @@ def words(x, y, size, text, fill, font=SANS, extra=""):
     return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{fill}" {extra}>{text}</text>'
 
 
-def banner():
-    """Same layout and colours as the math repo's banner, so the two sit together."""
-    art = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="{LABEL}">'
-        f'<title>{LABEL}</title>{DEFS}<rect width="1280" height="360" rx="20" fill="url(#g)"/>'
-        '<circle cx="1055" cy="169" r="202" fill="url(#glow)"/>'
-        '<rect x="910" y="24" width="290" height="290" rx="10" fill="none" stroke="#30363d"/>'
-        + stars(918, 32, 274, 274)
-        + globe(1055, 169, 100)
-        + words(80, 178, 96, "space", "#e6edf3", extra='font-weight="700" letter-spacing="-3"')
-        + words(84, 230, 26, "Discovering things in public space data,", "#8b949e")
-        + words(84, 266, 26, "from Cold War missions to distant stars.", "#8b949e")
-        + words(1055, 340, 13, "Skylab over the Tuamotu atolls, 1973", "#8b949e", MONO, 'text-anchor="middle"')
-        + "</svg>\n"
-    )
-    (OUT / "banner.svg").write_text(art, encoding="utf-8", newline="\n")
-
-
-def social():
-    """GitHub's link preview must be a PNG, so this one is drawn as SVG and converted."""
-    import resvg_py
-
-    cx, cy, r = 960, 320, 248
-    shades = (
+def shades(cx, cy, r):
+    """Light on the globe, a fading orbit, and stars that thin out behind the words."""
+    return (
         '<defs><radialGradient id="ball" cx="0.32" cy="0.26" r="0.85"><stop offset="0" stop-color="#23467a"/>'
         '<stop offset="0.5" stop-color="#132440"/><stop offset="1" stop-color="#0a0f1a"/></radialGradient>'
         '<radialGradient id="air"><stop offset="0.74" stop-color="#58a6ff" stop-opacity="0.34"/>'
@@ -358,13 +326,38 @@ def social():
         '<stop offset="0.3" stop-color="#f2cc60"/><stop offset="0.7" stop-color="#f2cc60"/>'
         '<stop offset="0.94" stop-color="#f2cc60" stop-opacity="0"/></linearGradient>'
         '<linearGradient id="fade"><stop offset="0.1" stop-color="#000"/><stop offset="0.5" stop-color="#fff"/>'
-        '</linearGradient><mask id="quiet"><rect width="1280" height="640" fill="url(#fade)"/></mask></defs>'
+        '</linearGradient><mask id="quiet"><rect width="1280" height="640" fill="url(#fade)"/></mask>'
+        '<clipPath id="card"><rect width="1280" height="360" rx="20"/></clipPath></defs>'
     )
+
+
+def banner():
+    """The picture at the top of the README, in the same style as the link preview."""
+    cx, cy, r = 1040, 180, 138
+    art = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="{LABEL}">'
+        f'<title>{LABEL}</title>{DEFS}{shades(cx, cy, r)}<g clip-path="url(#card)">'
+        '<rect width="1280" height="360" fill="url(#g)"/>'
+        + f'<g mask="url(#quiet)">{stars(-20, -140, 1320, 640)}</g>'
+        + globe(cx, cy, r)
+        + words(76, 180, 124, "space", "#ffffff", extra='font-weight="700" letter-spacing="-4"')
+        + words(82, 250, 29, "Discovering things in public space data,", "#c9d1d9")
+        + words(82, 288, 29, "from Cold War missions to distant stars.", "#c9d1d9")
+        + "</g></svg>\n"
+    )
+    (OUT / "banner.svg").write_text(art, encoding="utf-8", newline="\n")
+
+
+def social():
+    """GitHub's link preview must be a PNG, so this one is drawn as SVG and converted."""
+    import resvg_py
+
+    cx, cy, r = 960, 320, 248
     art = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">'
-        f'{DEFS}{shades}<rect width="1280" height="640" fill="url(#g)"/>'
+        f'{DEFS}{shades(cx, cy, r)}<rect width="1280" height="640" fill="url(#g)"/>'
         + f'<g mask="url(#quiet)">{stars(-20, -20, 1320, 680)}</g>'
-        + globe(cx, cy, r, large=True)
+        + globe(cx, cy, r)
         + words(76, 306, 184, "space", "#ffffff", "Segoe UI", 'font-weight="700" letter-spacing="-6"')
         + words(84, 412, 42, "Discovering things in", "#c9d1d9", "Segoe UI")
         + words(84, 466, 42, "public space data", "#c9d1d9", "Segoe UI")
