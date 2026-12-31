@@ -15,9 +15,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from astropy import units as u
+from astropy.coordinates import get_body_barycentric
+from astropy.time import Time
 from matplotlib.colors import LinearSegmentedColormap
 
-from space import moonquakes, passes
+from space import distant, moonquakes, passes
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, OUT = ROOT / "data", ROOT / "assets"
@@ -153,6 +155,65 @@ def long_orbit(mode):
         ax.set_xticks([-2, 0, 2])
     axes[0].set_ylabel("Brightness change (%)", color=c["soft"])
     save(fig, "long-orbit", mode)
+
+
+def hogmanay(mode):
+    c, table = THEMES[mode], pd.read_csv(DATA / "distant/hogmanay.csv")
+    error = (table.ra_error_arcsec + table.dec_error_arcsec) / 2
+    orbit = distant.fit(table.mjd_utc, table.ra_deg, table.dec_deg, error)
+    tilt = np.radians(23.4392911)
+    level = np.array([[1, 0, 0], [0, np.cos(tilt), np.sin(tilt)], [0, -np.sin(tilt), np.cos(tilt)]])
+    x, v = (level @ part for part in orbit.state())
+    gm = distant.GM_SUN * sum(distant.MASSES.values())
+    size, shape, _ = orbit.elements()
+    near = np.cross(v, np.cross(x, v)) / gm - x / np.linalg.norm(x)
+    near /= np.linalg.norm(near)
+    side = np.cross(np.cross(x, v), near)
+    side /= np.linalg.norm(side)
+    turn = np.linspace(0, 2 * np.pi, 400)[:, None]
+    path = size * ((np.cos(turn) - shape) * near + np.sqrt(1 - shape**2) * np.sin(turn) * side)
+    planet = Time(orbit.epoch, format="mjd", scale="tdb")
+    neptune = level @ get_body_barycentric("neptune", planet).xyz.to_value(u.au)
+
+    fig = plt.figure(figsize=(12, 5.4), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.15, h_pad=0.12)
+    left, right = fig.subfigures(1, 2, width_ratios=(1, 1.02))
+    for part in (fig, left, right):
+        part.set_facecolor(c["bg"])
+    ax = left.subplots()
+    style(ax, c, "Its orbit from above, in September 2020")
+    ax.grid(False)
+    ax.plot(30.07 * np.cos(turn), 30.07 * np.sin(turn), color=c["blue"], lw=1.6)
+    ax.plot(path[:, 0], path[:, 1], color=c["accent"], lw=2.2)
+    ax.scatter(0, 0, s=60, color=c["ink"])
+    ax.scatter(*neptune[:2], s=70, color=c["blue"], zorder=3)
+    ax.scatter(*x[:2], s=70, color=c["accent"], zorder=3)
+    ax.annotate("Sun", (0, 0), (0, 9), textcoords="offset points", ha="center", color=c["ink"])
+    ax.annotate("Neptune", neptune[:2], (-12, 8), textcoords="offset points", ha="right", color=c["blue"])
+    ax.annotate("Hogmanay", x[:2], (12, 4), textcoords="offset points", color=c["accent"], weight="semibold")
+    ax.text(0, -22, "Neptune's orbit", ha="center", color=c["blue"])
+    ax.set_aspect("equal")
+    ax.set_xlim(-56, 66)
+    ax.set_ylim(-56, 56)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+    right.suptitle("Hogmanay on four nights", color=c["ink"], weight="semibold", fontsize=14)
+    nights = ("1 Sep 2019", "2 Sep 2019", "10 Sep 2021", "28 Aug 2022")
+    with np.load(DATA / "plots/hogmanay.npz") as spots:
+        for ax, name, night in zip(right.subplots(2, 2).flat, spots.files, nights):
+            spot = spots[name]
+            top = spot.max()
+            ax.imshow(spot, cmap="gray", vmin=-0.08 * top, vmax=0.95 * top, origin="lower", interpolation="nearest")
+            ax.set_title(night, color=c["ink"], fontsize=12)
+            ax.set_xlabel(f"{top:.0f} times the noise", color=c["soft"])
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for spine in ax.spines.values():
+                spine.set_color(c["grid"])
+    save(fig, "hogmanay", mode)
 
 
 def eclipse_shaking(mode):
@@ -495,6 +556,7 @@ def main():
             candidate,
             eclipses,
             long_orbit,
+            hogmanay,
             eclipse_shaking,
             apollo17,
             repeating,
