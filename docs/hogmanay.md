@@ -37,14 +37,19 @@ On 31 December 2026 it matched nothing in:
 
 The teams who took the pictures may have seen it and not said so yet.
 
-## Two known worlds, seen years earlier
+## Five known worlds, seen years earlier
 
-The same pictures also show two objects that were only discovered in 2025. They pin down their orbits much better.
+The same pictures also show five objects that were only discovered in 2025. They pin down their orbits much better.
 
 | Object | Seen here | Track before | Track now |
 | --- | --- | --- | --- |
 | 2025 NV193 | 1 and 2 September 2019, 28 August 2022 | 72 days | 2,205 days |
 | 2025 NP562 | 10 September 2021 | 75 days | 1,465 days |
+| 2025 NU562 | 1 and 2 September 2019 | 58 days | 2,188 days |
+| 2025 OK697 | 1 and 2 September 2019 | 41 days | 2,189 days |
+| 2025 NB563 | 1 and 2 September 2019 | 59 days | 2,189 days |
+
+**2025 OK697 changes the most.** Its short official track allowed a huge, stretched orbit averaging 286 au from the Sun. With the 2019 nights it is an ordinary Kuiper Belt orbit averaging about 43 au, tilted 32°. For the last three objects there is nothing yet between 2019 and 2025. The place, direction and speed all match, so we are confident, but a sighting from the years between would settle it.
 
 Positions are in [`earlier_sightings.csv`](../data/distant/earlier_sightings.csv).
 
@@ -52,7 +57,7 @@ Positions are in [`earlier_sightings.csv`](../data/distant/earlier_sightings.csv
 
 - **Nobody else has checked it.** A big telescope could. On 15 September 2027 it should be at RA 359.790°, Dec -0.985°, to within about 7 arcseconds.
 - **Its size is a guess.** It depends on how much light the surface reflects, which is not known.
-- **There may be more.** Twelve other moving dots match nothing on the list either, but each was seen on only two nights. That is too short to work out an orbit, so they are not claimed here.
+- **There are more.** We have since searched the rest of the camera and followed up [five more candidates](five-worlds.md).
 
 ## Repeat it
 

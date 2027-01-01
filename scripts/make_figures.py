@@ -216,6 +216,34 @@ def hogmanay(mode):
     save(fig, "hogmanay", mode)
 
 
+def five_worlds(mode):
+    c, table = THEMES[mode], pd.read_csv(DATA / "distant/five_worlds.csv")
+    nights = ("1 Sep 2019", "2 Sep 2019", "10 Sep 2021", "Aug 2022")
+    fig, axes = plt.subplots(4, 5, figsize=(11, 9.6), layout="constrained")
+    fig.set_facecolor(c["bg"])
+    fig.get_layout_engine().set(w_pad=0.08, h_pad=0.08)
+    with np.load(DATA / "plots/five_worlds.npz") as spots:
+        for column, (world, part) in zip(axes.T, table.groupby("world")):
+            orbit = distant.fit(part.mjd_utc, part.ra_deg, part.dec_deg, part.error_arcsec)
+            years = orbit.elements()[0] ** 1.5
+            column[0].set_title(f"{distant.NICKNAMES[world]}\n", color=c["ink"], fontsize=14, weight="semibold")
+            column[0].text(
+                0.5, 1.05, f"{years:.0f}-year orbit", ha="center", color=c["soft"], transform=column[0].transAxes
+            )
+            for row, (ax, night) in enumerate(zip(column, nights)):
+                spot = spots[f"w{world}_{row}"]
+                top = spot[7:12, 7:12].max()
+                ax.imshow(spot, cmap="gray", vmin=-0.08 * top, vmax=0.95 * top, origin="lower", interpolation="nearest")
+                ax.set_xlabel(f"{top:.0f} times the noise", color=c["soft"])
+                if world == 2:
+                    ax.set_ylabel(night, color=c["ink"], fontsize=12)
+                ax.set_xticks([])
+                ax.set_yticks([])
+                for spine in ax.spines.values():
+                    spine.set_color(c["grid"])
+    save(fig, "five-worlds", mode)
+
+
 def eclipse_shaking(mode):
     c, table = THEMES[mode], pd.read_csv(DATA / "plots/eclipse_shaking.csv")
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), sharey=True, layout="constrained")
@@ -557,6 +585,7 @@ def main():
             eclipses,
             long_orbit,
             hogmanay,
+            five_worlds,
             eclipse_shaking,
             apollo17,
             repeating,

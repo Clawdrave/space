@@ -64,3 +64,38 @@ def test_stacking_finds_a_faint_mover_and_ignores_a_star():
     assert np.hypot(x - 60, y - 60) < 2
     assert forwards.max() > 8
     assert backwards[50:71, 50:71].max() < 5
+
+
+FIVE = pd.read_csv(DATA / "five_worlds.csv")
+
+
+@pytest.mark.parametrize(
+    "world, size, shape, tilt",
+    [
+        (2, 43.61, 0.049, 7.455),
+        (3, 43.91, 0.051, 1.711),
+        (4, 42.99, 0.075, 3.652),
+        (5, 43.73, 0.066, 4.380),
+        (6, 43.55, 0.150, 3.359),
+    ],
+)
+def test_each_of_the_five_follows_one_orbit_that_predicts_2022(world, size, shape, tilt):
+    table = FIVE[FIVE.world == world]
+    nights = table.mjd_utc.astype(int)
+    assert nights.nunique() == 4
+    orbit = distant.fit(table.mjd_utc, table.ra_deg, table.dec_deg, table.error_arcsec)
+    assert orbit.elements() == pytest.approx([size, shape, tilt], abs=0.02)
+    assert orbit.chi2 < 1.5 * (2 * len(table) - 6)
+    known, hidden = table[table.mjd_utc < 59500], table[table.mjd_utc > 59500]
+    early = distant.fit(known.mjd_utc, known.ra_deg, known.dec_deg, known.error_arcsec)
+    gaps = [distant.miss(early, r.mjd_utc, r.ra_deg, r.dec_deg) for r in hidden.itertuples()]
+    (across, along), (narrow, long) = np.mean([gap for gap, _ in gaps], axis=0), gaps[0][1]
+    assert abs(across) < 2 * np.hypot(narrow, 0.06)
+    assert abs(along) < 2 * long
+
+
+def test_early_sightings_come_before_the_official_discoveries():
+    table = pd.read_csv(DATA / "earlier_sightings.csv")
+    assert table.name.nunique() == 5
+    assert (table.date_utc < "2025").all()
+    assert (table.times_noise > 30).all()

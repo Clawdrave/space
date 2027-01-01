@@ -28,6 +28,7 @@ MASSES = {
     "neptune": 1 / 19412.24,
 }
 CERRO_TOLOLO = EarthLocation.from_geodetic(-70.80628 * u.deg, -30.16606 * u.deg, 2215 * u.m)
+NICKNAMES = {2: "Silvester", 3: "Callie", 4: "Samhain", 5: "Reveillon", 6: "Omisoka"}  # ours, not official
 SCALE = np.array([1e-6, 1e-6, 1e-8, 1e-8, 0.1, 1e-5])
 
 
