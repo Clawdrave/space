@@ -1,0 +1,47 @@
+{
+ "gds-grizli-v7.2 | gds-sw-grizli-v7.0": {
+  "n": 300,
+  "right": 299,
+  "corr": [
+   0.998,
+   0.531,
+   0.531
+  ]
+ },
+ "primer-uds-north-grizli-v7.2 | primer-uds-south-grizli-v7.2": {
+  "n": 300,
+  "right": 299,
+  "corr": [
+   0.999,
+   0.388,
+   0.398
+  ]
+ },
+ "primer-cosmos-east-grizli-v7.0 | primer-cosmos-west-grizli-v7.0": {
+  "n": 300,
+  "right": 299,
+  "corr": [
+   1.0,
+   0.454,
+   0.474
+  ]
+ },
+ "primer-cosmos-east-grizli-v7.0 | cosmos-web": {
+  "n": 300,
+  "right": 284,
+  "corr": [
+   0.826,
+   0.505,
+   0.54
+  ]
+ },
+ "primer-cosmos-west-grizli-v7.0 | cosmos-web": {
+  "n": 300,
+  "right": 271,
+  "corr": [
+   0.83,
+   0.542,
+   0.53
+  ]
+ }
+}

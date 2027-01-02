@@ -1,0 +1,42 @@
+{
+ "longest arm|own threshold": {
+  "listed": 0.6332046332046332,
+  "other": 0.5447891251307075,
+  "agree": 127,
+  "n": 166
+ },
+ "all arms together|own threshold": {
+  "listed": 0.6254826254826255,
+  "other": 0.4308121296619031,
+  "agree": 141,
+  "n": 162
+ },
+ "3 to 1|own threshold": {
+  "listed": 0.5019305019305019,
+  "other": 0.4217497385848728,
+  "agree": 112,
+  "n": 130
+ },
+ "longest arm|field threshold": {
+  "listed": 0.6177606177606177,
+  "other": 0.5447891251307075,
+  "agree": 116,
+  "n": 157
+ },
+ "all arms together|field threshold": {
+  "listed": 0.583011583011583,
+  "other": 0.44684559079818753,
+  "agree": 135,
+  "n": 153
+ },
+ "3 to 1|field threshold": {
+  "listed": 0.44787644787644787,
+  "other": 0.41686998954339494,
+  "agree": 102,
+  "n": 117
+ },
+ "main": [
+  "all arms together",
+  "own threshold"
+ ]
+}

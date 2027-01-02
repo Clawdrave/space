@@ -1,0 +1,23 @@
+import json, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+from common import *; from dipole import *
+INK,SEC,GRID,BASE='#191919','#666666','#e7e7e7','#c2c2c2'; BL,OR,AQ,RED='#257de0','#f47230','#00b894','#ec4647'
+plt.rcParams.update({'font.family':'Segoe UI','font.size':10,'text.color':INK,'axes.labelcolor':SEC,'xtick.color':SEC,'ytick.color':SEC,'axes.edgecolor':BASE,'figure.facecolor':'white','axes.spines.top':False,'axes.spines.right':False})
+J=json.load(open(R('results.json'))); rows={r['name']:r for r in J['rows']}; P=next(r for r in J['rows'] if r['group']=='primary'); d=pd.read_parquet(R('labelled_spirals.parquet'))
+# 1 sky map: significance of the CW excess in 15-degree-radius discs
+import astropy.units as u; hp=HEALPix(nside=32,order='ring'); th,ph=hp.healpix_to_lonlat(np.arange(hp.npix)); L,B=th.deg,ph.deg; gv=vec(L,B); n=vec(d.l.values,d.b.values)
+p=hp.lonlat_to_healpix(d.l.values*u.deg,d.b.values*u.deg); N=np.bincount(p,minlength=hp.npix).astype(float); S=np.bincount(p,d.s.values,minlength=hp.npix); K=(gv@gv.T)>np.cos(np.radians(12)); Ns,Ss=K@N,K@S; z=np.where(N+K@(N>0)*0>-1,Ss/np.sqrt(np.maximum(Ns,1)),np.nan); seen=(((gv@gv.T)>np.cos(np.radians(2.5)))@N)>0; z[~seen]=np.nan
+fig=plt.figure(figsize=(9.5,5.6)); ax=fig.add_subplot(111,projection='mollweide'); gx=np.linspace(-180,180,721); gy=np.linspace(-90,90,361); GX,GY=np.meshgrid(gx,gy); q=hp.lonlat_to_healpix(((-GX)%360)*u.deg,GY*u.deg); cm=LinearSegmentedColormap.from_list('d',['#8f1f20',RED,'#f6b3b3','#efefef','#9dc8f7',BL,'#0e3d7e'])
+im=ax.pcolormesh(np.radians(gx),np.radians(gy),z[q],cmap=cm,vmin=-4,vmax=4,shading='nearest',rasterized=True); ax.grid(color=GRID,lw=.5); ax.set_xticks(np.radians([-120,-60,0,60,120])); ax.set_xticklabels(['120°','60°','l = 0°','300°','240°'],fontsize=8); ax.tick_params(axis='y',labelsize=8)
+def pt(l,b,t,mk='o',fc='white',dx=7,dy=5,ha='left'): x=-((l+180)%360-180); ax.plot(np.radians(x),np.radians(b),mk,ms=8,mfc=fc,mec=INK,mew=1.3); ax.annotate(t,(np.radians(x),np.radians(b)),xytext=(dx,dy),textcoords='offset points',fontsize=8,ha=ha,bbox=dict(boxstyle='round,pad=.15',fc='white',ec='none',alpha=.8))
+P['pA']<=.0027 and pt(P['l'],P['b'],'best-fit axis (this work)','*',OR); pt(264,48,'CMB dipole'); pt(250,60,'CMB quad–octupole',dy=9); pt(52,68.5,'Longo 2011'); sl,sb=gal(63,-39); pt(float(sl),float(sb),'Shamir 2022'); jl,jb=gal(53.1,-27.8); pt(float(jl),float(jb),'JADES field','s',dy=-13)
+cb=fig.colorbar(im,orientation='horizontal',fraction=.05,pad=.07,aspect=45); cb.set_label('Clockwise excess within 12°, in standard deviations  (red: counterclockwise, blue: clockwise)',fontsize=9); cb.outline.set_visible(False)
+fig.suptitle(f'Spin direction of {P["N"]:,} spiral galaxies: no dipole (p = {P["pA"]:.2f})',x=.06,ha='left',fontsize=13,fontweight='semibold'); fig.text(.06,.925,'Galactic coordinates. Coin-toss spins give patches just like these. Markers: axes claimed or tested.',fontsize=9,color=SEC); fig.savefig(F('sky_map.png'),dpi=170,bbox_inches='tight'); plt.close(fig)
+# 2 amplitudes by subset vs the noise-only expectation
+order=[r for g in ('primary','redshift','volume','region','replication') for r in J['rows'] if r['group']==g]; fig,ax=plt.subplots(figsize=(9.5,.36*len(order)+1.9)); rg=np.random.default_rng(0); y=np.arange(len(order))[::-1]; hi=[]
+lab={'primary':'All galaxies (primary)','z > 0.20':'z > 0.20'}
+for yy,r in zip(y,order):
+    lo,h=r['A_lo'],r['A_hi']; ax.plot([lo,h],[yy,yy],color='#d9d9d9',lw=9,solid_capstyle='round',zorder=1); ax.plot(r['A'],yy,'o',ms=8,color=BL,mec='white',mew=1.5,zorder=3); hi.append(h); ax.text(1.01,yy,f"{r['N']:,}",transform=ax.get_yaxis_transform(),va='center',fontsize=9,color=SEC); ax.text(1.12,yy,f"{r['pA']:.3f}" if r['pA']>.001 else f"{r['pA']:.0e}",transform=ax.get_yaxis_transform(),va='center',fontsize=9,color=SEC); ax.text(1.20,yy,f"{r['A95']:.4f}",transform=ax.get_yaxis_transform(),va='center',fontsize=9,color=SEC)
+ax.set_yticks(y); ax.set_yticklabels([lab.get(r['group'],r['name']) if r['group']=='primary' else r['name'] for r in order],color=INK); ax.set_xlim(0,max(max(hi),max(r['A'] for r in order))*1.05); ax.xaxis.grid(color=GRID,lw=.7); ax.set_axisbelow(True); ax.tick_params(length=0); ax.spines['left'].set_visible(False); ax.set_xlabel('Dipole amplitude A')
+for x,t in ((1.01,'galaxies'),(1.12,'p'),(1.20,'95% limit')): ax.text(x,len(order)-.35,t,transform=ax.get_yaxis_transform(),fontsize=8.5,color=SEC)
+ax.set_title('Measured dipole amplitude (blue) against what pure chance gives (grey: 95% range)',loc='left',fontsize=12,fontweight='semibold',pad=22); fig.savefig(F('amplitudes.png'),dpi=170,bbox_inches='tight'); plt.close(fig)

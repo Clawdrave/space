@@ -1,0 +1,40 @@
+{
+ "cand": 311702,
+ "acc": 164375,
+ "vs Jia CE-ResNet on Legacy images (p>0.7)": [
+  0.9996397261919059,
+  33308
+ ],
+ "vs Jia CE-ResNet, any probability": [
+  0.9913430989999786,
+  46899
+ ],
+ "   any probability, r 0-16.5": [
+  0.993167652229503,
+  25028
+ ],
+ "   any probability, r 16.5-17.5": [
+  0.9888422384540174,
+  17387
+ ],
+ "   any probability, r 17.5-18.2": [
+  0.9905833115354433,
+  3823
+ ],
+ "   any probability, r 18.2-19": [
+  0.9924357034795764,
+  661
+ ],
+ "vs Jia CE-ResNet on SDSS images (p>0.7)": [
+  0.9999568965517242,
+  23200
+ ],
+ "vs Galaxy Zoo 1 human majority (>0.8)": [
+  0.9999459576307825,
+  18504
+ ],
+ "vs Galaxy Zoo 1 human majority (any)": [
+  0.997090519749552,
+  42963
+ ]
+}

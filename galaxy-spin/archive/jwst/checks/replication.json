@@ -1,0 +1,72 @@
+{
+ "paper, all 263": [
+  158,
+  105
+ ],
+ "paper, the ones our network labels confidently": [
+  110,
+  80
+ ],
+ "OUR NETWORK on those same galaxies": [
+  110,
+  80
+ ],
+ "paper, the ones our network will not label": [
+  48,
+  25
+ ],
+ "paper vs network (263)": {
+  "N": 190,
+  "agree": 190,
+  "ccw_to_cw": 0,
+  "cw_to_ccw": 0
+ },
+ "paper vs network (82 hand-classified)": {
+  "N": 23,
+  "agree": 21,
+  "ccw_to_cw": 0,
+  "cw_to_ccw": 2
+ },
+ "network on the 82 left out": [
+  13,
+  10
+ ],
+ "paper on the 82 left out": [
+  53,
+  29
+ ],
+ "paper vs network, confidence 0.2": {
+  "N": 192,
+  "agree": 192,
+  "ccw_to_cw": 0,
+  "cw_to_ccw": 0
+ },
+ "paper vs network, confidence 0.45": {
+  "N": 177,
+  "agree": 177,
+  "ccw_to_cw": 0,
+  "cw_to_ccw": 0
+ },
+ "eye_shown": 72,
+ "eye_judged": 31,
+ "eye, judgeable ones": [
+  17,
+  14
+ ],
+ "paper, same galaxies": [
+  17,
+  14
+ ],
+ "eye vs network": {
+  "N": 26,
+  "agree": 26,
+  "ccw_to_cw": 0,
+  "cw_to_ccw": 0
+ },
+ "eye vs paper": {
+  "N": 31,
+  "agree": 31,
+  "ccw_to_cw": 0,
+  "cw_to_ccw": 0
+ }
+}

@@ -14,13 +14,14 @@ dependencies = ["astropy>=6", "matplotlib>=3.8", "numpy>=1.26", "pandas>=2", "re
 [project.optional-dependencies]
 moon = ["imagecodecs>=2023.1", "opencv-python-headless>=4.8", "tifffile>=2023.1"]
 moonquakes = ["obspy>=1.4"]
-dev = ["pytest>=8", "resvg-py>=0.1", "ruff>=0.5"]
+dev = ["astropy-healpix>=1", "pytest>=8", "resvg-py>=0.1", "ruff>=0.5"]
 
 [tool.setuptools]
 packages = ["space"]
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["galaxy-spin/archive"]  # frozen files, kept as they were
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -245,6 +245,34 @@ def other_worlds(mode):
     save(fig, "other-worlds", mode)
 
 
+def galaxy_spin(mode):
+    """Share of spirals turning clockwise in seven deep Webb fields, beside the 2025 claim."""
+    c, table = THEMES[mode], pd.read_csv(ROOT / "galaxy-spin/tables/deep_fields.csv")
+    fig, ax = plt.subplots(figsize=(11, 4.9), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2)
+    share, n = 158 / 263, 263
+    rows = [("2025 study, GOODS-S", 100 * share, 100 * np.sqrt(share * (1 - share) / n), n)]
+    names = {"GOODS-S": "GOODS-S, every clear spiral"}
+    rows += [(names.get(r.field, r.field), r.clockwise_percent, r.error, r.spirals) for r in table.itertuples()]
+    y = np.r_[len(rows) + 0.6, np.arange(len(rows) - 1, 1, -1), 0.4]
+    ax.axvline(50, color=c["soft"], lw=1.4)
+    for yy, (name, value, error, count) in zip(y, rows):
+        color = c["accent"] if name.startswith("2025") else c["blue"]
+        ax.errorbar(value, yy, xerr=error, fmt="D" if name.startswith("2025") else "o", ms=8, color=color, lw=2.4)
+        ax.text(65.2, yy, f"{value:.1f} ± {error:.1f}%", va="center", color=c["ink"], weight="semibold")
+        ax.text(70.6, yy, f"{count:,}", va="center", ha="right", color=c["soft"])
+    ax.text(70.6, y[0] + 0.95, "galaxies", ha="right", va="center", color=c["soft"], fontsize=10.5)
+    style(ax, c, "Spiral galaxies turning clockwise, in deep James Webb images", "Share turning clockwise (%)")
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    ax.set_yticks(y, [r[0] for r in rows])
+    ax.tick_params(axis="y", labelcolor=c["ink"])
+    ax.set_xlim(44, 71)
+    ax.set_xticks([45, 50, 55, 60])
+    ax.set_ylim(-0.3, y[0] + 1.3)
+    save(fig, "galaxy-spin", mode)
+
+
 def eclipse_shaking(mode):
     c, table = THEMES[mode], pd.read_csv(DATA / "plots/eclipse_shaking.csv")
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), sharey=True, layout="constrained")
@@ -587,6 +615,7 @@ def main():
             long_orbit,
             hogmanay,
             other_worlds,
+            galaxy_spin,
             eclipse_shaking,
             apollo17,
             repeating,

@@ -1,0 +1,62 @@
+[
+ {
+  "footprint": "SDSS / Galaxy Zoo 1 footprint",
+  "bias": 0,
+  "A_dipole_only": 0.007964262476617957,
+  "sig_dipole_only": 0.8149265605833719,
+  "A_joint": 0.009746952675861599,
+  "sig_joint": 0.8194406610413568,
+  "ra": 96.86203275399002,
+  "dec": 0.7314960003759268
+ },
+ {
+  "footprint": "SDSS / Galaxy Zoo 1 footprint",
+  "bias": 0.01,
+  "A_dipole_only": 0.01497916100991473,
+  "sig_dipole_only": 3.3283700799912372,
+  "A_joint": 0.009733233533334924,
+  "sig_joint": 0.8532577870635273,
+  "ra": 189.2027945639512,
+  "dec": 63.9513264524048
+ },
+ {
+  "footprint": "SDSS / Galaxy Zoo 1 footprint",
+  "bias": 0.016,
+  "A_dipole_only": 0.02262032948955655,
+  "sig_dipole_only": 5.639095812121835,
+  "A_joint": 0.009779914340672012,
+  "sig_joint": 0.8623521744812439,
+  "ra": 189.59930432735817,
+  "dec": 67.49892019072585
+ },
+ {
+  "footprint": "Full Legacy footprint (this work)",
+  "bias": 0,
+  "A_dipole_only": 0.007335265706646771,
+  "sig_dipole_only": 0.8310181739328925,
+  "A_joint": 0.007396197667595956,
+  "sig_joint": 0.8269954399838948,
+  "ra": 126.53755668022825,
+  "dec": 45.497568907801906
+ },
+ {
+  "footprint": "Full Legacy footprint (this work)",
+  "bias": 0.01,
+  "A_dipole_only": 0.0088700207555109,
+  "sig_dipole_only": 1.105873545537336,
+  "A_joint": 0.007339223059545195,
+  "sig_joint": 0.8111381011261298,
+  "ra": 65.61962630255644,
+  "dec": 37.55677321700616
+ },
+ {
+  "footprint": "Full Legacy footprint (this work)",
+  "bias": 0.016,
+  "A_dipole_only": 0.012185925211253919,
+  "sig_dipole_only": 1.7446676190997137,
+  "A_joint": 0.007763212712850281,
+  "sig_joint": 0.9166440432618163,
+  "ra": 61.949679247804475,
+  "dec": 37.091071895609225
+ }
+]

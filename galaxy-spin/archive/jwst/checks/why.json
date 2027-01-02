@@ -1,0 +1,67 @@
+{
+ "tightened cut | whole field": {
+  "table": {
+   "CCW": {
+    "263": 66,
+    "hand": 9,
+    "none": 93
+   },
+   "CW": {
+    "263": 87,
+    "hand": 5,
+    "none": 64
+   }
+  },
+  "p263": 0.0037445318732613614,
+  "pall": 0.010717859213535123
+ },
+ "tightened cut | only within 1' of listed galaxies": {
+  "table": {
+   "CCW": {
+    "263": 66,
+    "hand": 9,
+    "none": 70
+   },
+   "CW": {
+    "263": 87,
+    "hand": 5,
+    "none": 50
+   }
+  },
+  "p263": 0.00919764074002461,
+  "pall": 0.031103611250809217
+ },
+ "cut from the plan | whole field": {
+  "table": {
+   "CCW": {
+    "263": 77,
+    "hand": 14,
+    "none": 158
+   },
+   "CW": {
+    "263": 109,
+    "hand": 13,
+    "none": 126
+   }
+  },
+  "p263": 0.0030162401279260394,
+  "pall": 0.0049595216857039725
+ },
+ "cut from the plan | only within 1' of listed galaxies": {
+  "table": {
+   "CCW": {
+    "263": 77,
+    "hand": 14,
+    "none": 123
+   },
+   "CW": {
+    "263": 109,
+    "hand": 13,
+    "none": 107
+   }
+  },
+  "p263": 0.01597353858491764,
+  "pall": 0.02855883487452807
+ },
+ "mag<22": 0.0028922210417341256
+}

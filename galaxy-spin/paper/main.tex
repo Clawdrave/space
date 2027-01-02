@@ -1,0 +1,147 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath}
+\input{numbers.tex}
+\newcommand{\cw}{\ensuremath{P_{\rm CW}}}
+\newcommand{\pts}{\,points}
+\shorttitle{No preferred spin direction in spiral galaxies}
+\shortauthors{Clawdrave}
+\hypersetup{pdftitle={No preferred spin direction in 168,000 spiral galaxies, nearby and in seven deep JWST fields},pdfauthor={Clawdrave}}
+\begin{document}
+\nolinenumbers
+\title{No preferred spin direction in 168,000 spiral galaxies,\\ nearby and in seven deep JWST fields}
+\author{Clawdrave}
+\affiliation{Independent researcher; \url{https://github.com/Clawdrave/space}}
+
+\begin{abstract}
+In 2025 a study of one deep JWST field, GOODS-S, reported 158 spiral galaxies turning clockwise and 105 counterclockwise ($\claimShare\pm\claimErr\%$), and the result was widely linked to the idea that we live inside a black hole. We show that the excess does not replicate. We measured spin directions in \Ndeep\ clear spirals from seven deep JWST fields, \NdeepFar\ of them beyond redshift 1, with a classifier that is mirror-symmetric by construction. The cuts and the main test were fixed before any direction was seen. The clockwise share is $\deepShare\pm\deepErr\%$ overall and $\gsShare\pm\gsErr\%$ in GOODS-S itself. Galaxies that are not on the 2025 list predict a clockwise excess of $\mainE\pm\mainErr$ percentage points toward GOODS-S. By the decision rule we had fixed in advance, the claim collapses: a 10-point excess is excluded at $\mainFixed\sigma$, and the result differs from the published value by $\mainBoth\sigma$ when that value's own sampling error is included. In \Nnear\ nearby spirals over both hemispheres, mostly at $z<0.25$, there is no dipole either: $A=\nearA\pm\nearErr$, with $A<\nearLimit$ at 95\% confidence. The published directions are correct for all \pubNet\ listed galaxies that we can classify. The imbalance lies in which galaxies were listed: clear spirals missing from the list lean counterclockwise, and with them included the field is even. The public version of the software has a small clockwise lean, which we trace to one line, but it is too small to produce the excess.
+\end{abstract}
+\keywords{Spiral galaxies (1560) --- Galaxy rotation (618) --- Large-scale structure of the universe (902) --- Cosmology (343) --- High-redshift galaxies (734)}
+
+\section{Introduction} \label{sec:intro}
+If the universe has no preferred direction, a large sample of spiral galaxies should contain equal numbers turning clockwise and counterclockwise on the sky. Several studies have reported otherwise. \citet{longo} found a dipole in 15,158 galaxies from the Sloan Digital Sky Survey (SDSS). Later papers reported asymmetries in other surveys \citep[e.g.][]{shamir21,shamir22}. Others found none once human bias and repeated objects were dealt with \citep{land,slosar,hayes,tadaki,iye,jia}. \citet{patel} reanalysed the earlier catalogues and found no evidence for anisotropy, and \citet{shamirreply} disputes that conclusion.
+
+JWST raised the stakes. \citet{shamir24} reported 24 clockwise and 10 counterclockwise galaxies in a small deep image. \citet{shamir25} then reported 158 and 105 in the JWST Advanced Deep Extragalactic Survey \citep[JADES;][]{jades,rieke} image of GOODS-S, a share of $\claimShare\pm\claimErr\%$. One of several explanations discussed there is that the universe inherited a rotation axis from a parent black hole \citep{pop10,pop19}, an idea that drew wide public attention. \citet{ronak} checked the arithmetic of the published counts. We know of no earlier repeat of the JWST measurement on other fields.
+
+We make two measurements. The first asks whether the GOODS-S excess appears in galaxies that were not used to claim it, in the same field and in six others (Section~\ref{sec:deep}). The second asks whether nearby galaxies over most of the sky show a dipole (Section~\ref{sec:near}). Section~\ref{sec:list} compares the published list with the other spirals in the same field. That part was done after the directions were opened, and we keep it separate.
+
+\section{Method} \label{sec:method}
+\subsection{Convention and model}
+Clockwise (CW) means arms shaped like the letter Z, as seen on the sky with north up and east left. This matches the 2025 list. We model the chance that a galaxy in direction $\hat n$ is clockwise as
+\begin{equation}
+\cw(\hat n)=\tfrac12+M+\boldsymbol{d}\cdot\hat n ,
+\end{equation}
+where $M$ is a lean shared by the whole sky and $\boldsymbol d$ is a dipole of amplitude $A=|\boldsymbol d|$. $M$ and $\boldsymbol d$ are always fitted together (Section~\ref{sec:human} shows why).
+
+\subsection{A mirror-symmetric classifier}
+Each image is redrawn on a grid of position angle and log radius, where a mirror image is an exact reversal of the columns. A small residual network scores the image and its mirror with the same weights, and the counterclockwise score of an image is defined as the clockwise score of its mirror. No choice of weights can therefore favour one direction. The network learned from Galaxy Zoo 1 votes \citep{gz1}. In the nearby sample, each galaxy is scored only by a model that never saw its part of the sky. For JWST, three networks were trained on single-band images with added blur, clumps and noise, to imitate distant galaxies. None was trained on JWST data.
+
+\subsection{Deep fields}
+We use public mosaics from the DAWN JWST Archive \citep{dja} of GOODS-S, GOODS-N, EGS \citep{ceers}, COSMOS and UDS (PRIMER, programme 1837), Abell 2744 \citep{uncover} and the North Ecliptic Pole (NEXUS, \citealt{nexus}, and the Spitzer Dark Field), and COSMOS-Web images \citep{cosmosweb,franco} with positions and redshifts from COSMOS2020 \citep{cosmos2020}. Candidates are brighter than 24.5~mag ($K_s<23.7$ in COSMOS-Web), have half-light radii of $0\farcs2$ to $2''$ and axis ratios above 0.45, and are chosen without any spin information. We removed double detections, and background galaxies near the core of Abell 2744, where strong lensing can mirror an image.
+
+Two bands are scored separately. A galaxy is kept if both bands give the same direction and both are confident. \Nspec\ of the \Ndeep\ accepted spirals have measured redshifts, \Nnoz\ have none, and the rest are estimated from colours. Only \NzThree\ lie beyond $z=3$.
+
+\subsection{Nearby sample}
+Candidates come from Galaxy Zoo DESI \citep{gzdesi}, which covers the DESI Legacy Imaging Surveys \citep{dey}. From 311,702 featured, face-on candidates, \Nnear\ spirals pass the same kind of cut, 76,702 of them south of the celestial equator. Spins are averaged in HEALPix cells \citep[$N_{\rm side}=16$;][]{healpix} weighted by the number of galaxies. Errors come from a jackknife over cells of about 215 square degrees.
+
+\subsection{Blinding} \label{sec:blind}
+Both plans were written and hashed before the directions were opened, and are in the repository with a log of changes. The hashes were recorded locally and not in a public registry, so their timing rests on our word. Each study had to pass checks with the directions sealed: image orientation against independent images, mirror symmetry, agreement between bands, a sample with half its images mirrored at random, recovery of planted signals, and no dependence on brightness, size, shape or observing conditions.
+
+One deep-field check failed at first. In a blind visual test of 48 accepted galaxies, only 21 could be judged by eye, below the 60\% we had required, although 20 of the 21 agreed with the network. As the plan demanded, we tightened the confidence cut before opening any direction. A fresh set of 48 then gave 37 that could be judged, with 36 in agreement. We report the original cut as well. The visual checks were made by the same AI system that wrote the code, on randomly mirrored images with the key hidden. They are not independent human classifications.
+
+The main deep-field statistic is
+\begin{equation}
+E=M+\boldsymbol d\cdot\hat n_{\rm GOODS\mbox{-}S},
+\end{equation}
+the clockwise excess toward GOODS-S predicted by galaxies that are \emph{not} on the 2025 list. The claim corresponds to $E=+0.10$ and no effect to $E=0$. The plan calls the claim \emph{collapsed} if $E=+0.10$ is excluded by more than $3\sigma$ and $E$ is within $2\sigma$ of zero. Listed galaxies are left out because, if their directions are right, they lean by the same amount again whatever the cause. Errors come from a bootstrap over $2'$ squares of sky within each field, and chance levels from 10,000 skies with random spins.
+
+\section{Results: seven deep fields} \label{sec:deep}
+\begin{figure*}
+\centering\includegraphics[width=0.96\textwidth]{../figures/deep_fields.pdf}
+\caption{(a) Share of clear spirals turning clockwise in each field, with $1\sigma$ errors and sample sizes. The diamond and the dashed line are the 2025 result. (b) Clockwise excess toward GOODS-S predicted by galaxies that are not on the 2025 list. \label{fig:deep}}
+\end{figure*}
+
+\begin{deluxetable}{lrrrr}
+\tablecaption{Clockwise (CW) and counterclockwise (CCW) spirals by field \label{tab:fields}}
+\tablehead{\colhead{Field} & \colhead{Angle\tablenotemark{a}} & \colhead{CW} & \colhead{CCW} & \colhead{CW share (\%)}}
+\startdata
+\input{fields_rows.tex}
+\enddata
+\tablenotetext{a}{Distance on the sky from GOODS-S, in degrees.}
+\end{deluxetable}
+
+Table~\ref{tab:fields} and Figure~\ref{fig:deep} give the result. Of \Ndeep\ clear spirals, $\deepShare\pm\deepErr\%$ turn clockwise. Beyond $z=1$ the share is $\farShare\pm\farErr\%$ of \NdeepFar. GOODS-S gives \gsCW\ clockwise and \gsCCW\ counterclockwise, or $\gsShare\pm\gsErr\%$. This is $\gsDirectSigma\sigma$ below the published $\claimShare\%$ if the two samples are treated as independent. They overlap, so this number is only a guide.
+
+The main test uses \Nmain\ galaxies that are not on the 2025 list. It gives $E=\mainE\pm\mainErr$\pts\ (percentage points). If the claim is taken to be exactly $+10$\pts, it is excluded at $\mainFixed\sigma$. Under the frozen rule the claim collapses. The published excess has its own sampling error of \claimErr\pts. Including it, the two measurements differ by $\mainBoth\sigma$, and this is the fairer number to quote. The overall lean is $M=\mainM\pm\mainMErr$\pts. The dipole amplitude, \mainA\pts, is smaller than chance usually gives (median \mainAnoise; $p=\mainAp$).
+
+The result does not rest on one field, one distance or one cut. Without GOODS-S, the other six fields give $E=\sixE\pm\sixErr$\pts. By redshift, $E$ is $\zAE\pm\zAErr$ ($z<0.5$), $\zBE\pm\zBErr$ ($0.5$--$1.5$) and $\zCE\pm\zCErr$\pts\ ($1.5$--$3$). The looser cut in our original plan gives \Nloose\ spirals, $\looseShare\pm\looseErr\%$ clockwise, and $E=\looseE\pm\looseEErr$\pts. The three southern fields minus the three northern ones (EGS, GOODS-N, North Ecliptic Pole) differ by $\snD\pm\snErr$\pts. Along the Galactic pole, the axis suggested in the 2025 paper, the southward dipole is $\poleD\pm\poleErr$\pts; this last test was not planned.
+
+\subsection{A check without a network}
+After opening the directions we measured them again with a fixed formula and no training. A logarithmic spiral becomes a slanted line on a grid of angle and log radius, and we compare the Fourier power of the two slants. Where this score is clear ($|s|>0.4$; \plCN\ galaxies) it agrees with the network on \plCAgree\% of galaxies and gives $\plCShare\pm\plCShareErr\%$ clockwise. Choosing galaxies by this formula alone gives \ownN\ objects, $\ownShare\pm\ownErr\%$ clockwise, and $\ownGS\pm\ownGSErr\%$ for the \ownGSN\ in GOODS-S.
+
+Its version of the main test is weaker, and depends on the threshold: $E=\plAE\pm\plAErr$, $\plBE\pm\plBErr$, $\plCE\pm\plCErr$ and $\plDE\pm\plDErr$\pts\ for $|s|>0.2$, 0.3, 0.4 and 0.5. All are consistent with zero to within $2\sigma$, but the strictest cut, with the fewest galaxies, is only $\plDFixed\sigma$ from $+10$\pts. The formula supports the network but is less precise.
+
+\section{Results: the nearby sky} \label{sec:near}
+\begin{figure*}
+\centering\includegraphics[width=0.94\textwidth]{../figures/nearby_sky.pdf}
+\caption{(a) Nearby spirals. Colour shows the surplus of clockwise or counterclockwise galaxies within $12.5^\circ$ of each point, in units of the coin-toss error. Right ascension $180^\circ$ is at the centre and east is to the left. Neighbouring points share galaxies. (b) Dipole amplitude by redshift, in percentage points. \label{fig:near}}
+\end{figure*}
+
+\begin{deluxetable}{lrccc}
+\tablecaption{Dipole amplitude $A$ in the nearby sample \label{tab:near}}
+\tablehead{\colhead{Sample} & \colhead{Spirals} & \colhead{$A$} & \colhead{$p$} & \colhead{95\% limit}}
+\startdata
+All & \Nnear & $\nearA\pm\nearErr$ & \nearP & \nearLimit \\
+$z<0.05$ & \nAN & $\nAA\pm\nAErr$ & \nAP & \nAL \\
+$0.05$--$0.10$ & \nBN & $\nBA\pm\nBErr$ & \nBP & \nBL \\
+$0.10$--$0.20$ & \nCN & $\nCA\pm\nCErr$ & \nCP & \nCL \\
+$z>0.20$ & \nDN & $\nDA\pm\nDErr$ & \nDP & \nDL \\
+\enddata
+\tablecomments{$A$ cannot be negative, so noise alone gives a positive value. The $p$-value is the share of random skies with a larger $A$.}
+\end{deluxetable}
+
+The full sample gives $A=\nearA\pm\nearErr$ (Table~\ref{tab:near}, Figure~\ref{fig:near}). Random spins at the same positions typically give \nearNoise, and \nearPpc\% of them exceed the measured value. The 95\% upper limit is $A<\nearLimit$, so the clockwise share varies by no more than about $\pm\nearLimitPts$\pts\ across the sky. The nearest bin has $p=\nAP$, which is not significant among four bins.
+
+With no dipole there is no axis to interpret. Projected on axes from the literature, $A$ is $\axCMB\pm\axCMBErr$ (cosmic microwave background dipole), $\axQO\pm\axQOErr$ (its quadrupole and octupole), $\axLongo\pm\axLongoErr$ \citep[][]{longo}, $\axDEC\pm\axDECErr$ \citep{shamir21} and $\axDESI\pm\axDESIErr$ \citep{shamir22}.
+
+Longo's asymmetry corresponds to $-0.020\pm0.006$ on that axis in our units. At the same depth ($z<0.085$) we find $\longoD\pm\longoErr$, a difference of $\longoSigBoth\sigma$ with both errors. Within $10^\circ$ of GOODS-S, $\nearGS\pm\nearGSErr\%$ of \nearGSN\ nearby spirals are clockwise.
+
+One claim is out of reach. The hemisphere counts of \citet{shamir22}, from about 1.3 million galaxies, differ by $\hemSD\pm\hemSErr$\pts\ between south and north. We find $\hemD\pm\hemErr$\pts. This sample cannot tell that from zero.
+
+\subsection{How human bias can look like a dipole} \label{sec:human}
+Galaxy Zoo volunteers called only \votShare\% of \votN\ confident SDSS spirals clockwise. The bias is well known \citep{land,hayes}. SDSS covers part of the sky, so a uniform lean leaks into a fit that allows only a dipole. That fit gives $A=\votA$ at $\votS\sigma$ for the human votes. Fitting $M$ as well gives $A=\votJA$ at $\votJS\sigma$. For directions from the network of \citet{jia} on SDSS images, the dipole-only fit gives $\netA$ at $\netS\sigma$. A fitted constant, a mirror-symmetric classifier and wide sky coverage each reduce this problem.
+
+\section{The published list (after unblinding)} \label{sec:list}
+\begin{figure*}
+\centering\includegraphics[width=0.96\textwidth]{../figures/list_and_code.pdf}
+\caption{(a) Clear GOODS-S spirals inside the area with three-colour coverage, split by whether they are on the 2025 list. (b) Clockwise share that the public Ganalyzer code would report for a perfectly even sky, with 95\% ranges. ``One line changed'' is described in Section~\ref{sec:list}. \label{fig:list}}
+\end{figure*}
+This section was worked out after the directions were opened. It is exploratory and does not affect the results above.
+
+\emph{The published directions are right.} Our network classifies \pubNet\ of the 263 listed galaxies and agrees on \pubNetSame. Blind visual calls agree on \pubVisSame\ of \pubVis.
+
+\emph{The list leaves out many clear spirals.} Of \areaN\ clear spirals in the area with the three-colour coverage used in the 2025 paper, \lisCW\ clockwise and \lisCCW\ counterclockwise galaxies are listed, while \misCW\ and \misCCW\ are missing (Figure~\ref{fig:list}a). That is \lisRateCW\% of the clockwise spirals but \lisRateCCW\% of the counterclockwise ones (Fisher's exact test, $p=\areaP$). The odds ratio is \oddsA, and \oddsB\ after allowing for brightness, size, axis ratio and redshift. Listed and missing together are close to even.
+
+\emph{The public code has a small clockwise lean, too small to explain this.} The 2025 program is not public. We compiled the archived public source of Ganalyzer \citep{ganalyzer} and adjusted it to match output printed in the paper. The rebuilt version agrees with the published direction for 141 of the 162 listed galaxies it classifies (87\%). That is below the 95\% we had asked for, so what follows describes the public code and not the 2025 program. We showed it each galaxy in four orientations and their mirror images. For a perfectly even sky it would report $\codeA\%$ clockwise (95\% range \codeALo--\codeAHi) for the \Ndeep\ clear spirals and $\codeC\%$ (\codeCLo--\codeCHi) for 3,385 objects in the JADES mosaic \citep{jadesdr2}. It counts \mosReal\ in favour of clockwise in the real mosaic and \mosMirror, again clockwise, in the mirrored one.
+
+The lean comes from one line in the routine that links bright peaks into arms. A ring with no peak is stored as $-1$, and the next search reads that value as an angle of $-1^\circ$. It can then attach a peak from another arm, and it does so differently in a mirror image. Skipping the empty rings brings the two shares to $\codeB\%$ and $\codeD\%$. The 2025 paper reports that its mirrored field gave exactly inverse results, so its version may not share this fault.
+
+\emph{The cause is unknown.} A lean of 1 to 2.4\pts\ does not produce a 10-point excess. Chance is possible, at about 1 in 150. So is a selection step that the paper does not describe. The 2025 code and its raw output would settle it.
+
+\section{Discussion and limits} \label{sec:limits}
+Distant spirals turn both ways equally often, as nearby ones do. The 2025 excess belongs to the list and not to the sky: it vanishes in the same field once the unlisted spirals are counted, and it is absent from six other fields. These are the limits of that statement.
+\begin{enumerate}
+\item We exclude the reported 10-point effect, not every effect. Toward GOODS-S an excess of up to about 3\pts\ is allowed at 95\% confidence. Seven fields constrain some directions poorly, and none lies toward the Galactic centre.
+\item COSMOS supplies over half of the deep sample, and most redshifts are estimates. With \NzThree\ clear spirals beyond $z=3$, nothing can be said there.
+\item Both the classifier and the comparison of \citet{jia} learned from Galaxy Zoo votes. Mirror symmetry removes a handedness bias, but not other shared errors. The fixed formula of Section~\ref{sec:deep} does not use the votes.
+\item A rotating parent black hole is one proposed cause of a spin asymmetry. The GOODS-S excess can no longer be used as evidence for it, and models that predict a large dipole are excluded. Models with a small dipole or none are not tested.
+\item The same system designed the analysis, wrote the code and made the visual checks. No independent group has repeated it, and this paper has not been peer reviewed.
+\end{enumerate}
+
+\section{Data and code}
+Every spin direction used here, both frozen plans, the log of changes, the code and a script that recomputes every number, table and figure in under a minute are at \url{https://github.com/Clawdrave/space/tree/main/galaxy-spin}. Two follow-up scripts were edited after their hashes were recorded; the repository says what changed.
+
+\section*{Acknowledgments}
+The analysis was carried out with an AI assistant (Claude, Anthropic), directed by Clawdrave. It uses public data from the NASA/ESA/CSA James Webb Space Telescope, the DAWN JWST Archive, JADES, CEERS, PRIMER, COSMOS-Web, UNCOVER and NEXUS, the DESI Legacy Imaging Surveys, SDSS, Galaxy Zoo and its volunteers. We thank L.~Shamir for publishing the positions and directions of all listed galaxies, which made this comparison possible.
+\software{astropy \citep{astropy}, astropy-healpix, NumPy, SciPy, pandas, matplotlib, PyTorch, Ganalyzer \citep{ganalyzer}}
+\input{refs.tex}
+\end{document}

@@ -1,0 +1,21 @@
+9e30ee6759243a15bb9fc61b44c9f49bf3df77df423b99822df3e67596c13a65 *FOLLOWUP_PLAN.md
+781f8d20deb60ee66d3102360f90c184354141e4e053b1569264856400912f84 *src/gan.py
+3e0561cd4f90af572152d94c102cc0acc9e49fc5489adb3946f7133b486de310 *src/ganalyzer/driver.cpp
+36b87515ed381fe9527bc8a04b66490ad19c8235964a445708c0168c432dc04f *src/ganalyzer/shim.h
+Sat Jan  2 04:47:30 EST 2027
+after adding the original isobject() check and the code-variant switch, still before any real galaxy:
+9e30ee6759243a15bb9fc61b44c9f49bf3df77df423b99822df3e67596c13a65 *FOLLOWUP_PLAN.md
+02af9cd6a7852d5072a7050150139d10a417a238a018dfbc859a8db5a0fd09a0 *src/gan.py
+52923da1da0724e5f0bbad2e8c0868c4af922340aca3f4c92b57ad145fd26e0b *src/ganalyzer/driver.cpp
+36b87515ed381fe9527bc8a04b66490ad19c8235964a445708c0168c432dc04f *src/ganalyzer/shim.h
+0f22d581b132a0931663eff1d5b9c7dbfada1799f2fe49fe8963f1ad6e3b26c8 *src/ganalyzer/variants.py
+Sat Jan  2 04:49:37 EST 2027
+Change after test 1 and before tests 2-4: the brightness plots and peak maps printed in the paper's Figure 3 showed that the 2025 program uses one ring (0.1 to 1.0), light smoothing and a 5x5 median. That version ("v2025") was rebuilt from the same source and becomes the main one. The 2011 version is still reported.
+250eadd4f0ec75bdffc1a5780635691267c7fc581791c690d0e0080a9ca5d5fe *leads/jwst-spin/src/gan.py
+9fcd22c7c7de65dbc065f3dfc1a714c7d5846c7c24374175066cde8757b9b544 *leads/jwst-spin/src/15_gan_tests.py
+8ecbd35995fdc7535a6e049ba26461f50284093639ed421d29d1858db6f9e0c4 *leads/jwst-spin/src/16_gan_mosaic.py
+1ee2c12c817f4e29aecb1c00e9bf702e41f23bf145420f1d923da52e5e0ad7dd *leads/jwst-spin/src/17_listed_vs_missing.py
+ff260265f1c4c268e8617380603405946d12e31a5d7a6b6c4cb46b8fd10a420e *leads/jwst-spin/src/ganalyzer/driver.cpp
+ff98fe14eff330808a483271a64a6c24c04d3758ab9fbcdf4664c0e7c8793117 *leads/jwst-spin/src/ganalyzer/build.py
+0674ea5218c1d87a7e703fe0f56533a1a390b30fc526cab0d713d88bfb7b0d6d *leads/jwst-spin/src/ganalyzer/variants.py
+73186c569f435d6c2b5f6f5237f8bd4c596abdd267da67f5e2d260ebad4b1664 *leads/jwst-spin/results/followup_rule_v2025.json

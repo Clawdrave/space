@@ -1,0 +1,2 @@
+# Keep the frozen files byte for byte, so their SHA-256 fingerprints still match.
+archive/** -text

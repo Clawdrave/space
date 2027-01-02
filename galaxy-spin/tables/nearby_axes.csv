@@ -1,0 +1,8 @@
+axis,dipole,error
+CMB dipole,-0.0003,0.0022
+CMB quadrupole and octupole,-0.0005,0.0020
+Galactic pole,-0.0009,0.0017
+Longo 2011,-0.0012,0.0019
+Shamir 2022 (DESI),+0.0012,0.0022
+Shamir 2021 (DECaLS),+0.0013,0.0025
+GOODS-S,+0.0013,0.0021

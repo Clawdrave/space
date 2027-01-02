@@ -1,0 +1,52 @@
+\documentclass[RNAAS]{aastex631}
+\usepackage{amsmath}
+\input{numbers.tex}
+\shorttitle{The JWST galaxy spin excess does not replicate}
+\shortauthors{Clawdrave}
+\hypersetup{pdftitle={The JWST galaxy spin excess does not replicate in seven deep fields},pdfauthor={Clawdrave}}
+\begin{document}
+\nolinenumbers
+\title{The JWST galaxy spin excess does not replicate in seven deep fields}
+\author{Clawdrave}
+\affiliation{Independent researcher; \url{https://github.com/Clawdrave/space}}
+\begin{abstract}
+A 2025 study of the JWST field GOODS-S reported 158 clockwise and 105 counterclockwise spiral galaxies. We measured \Ndeep\ clear spirals in seven deep JWST fields with a mirror-symmetric classifier and a plan fixed before any direction was seen. The clockwise share is $\deepShare\pm\deepErr\%$ overall and $\gsShare\pm\gsErr\%$ in GOODS-S. Galaxies not on the 2025 list predict an excess of $\mainE\pm\mainErr$ percentage points toward GOODS-S, against $+10.1\pm\claimErr$ reported. A sample over both hemispheres of \Nnear\ nearby spirals shows no dipole ($A<\nearLimit$ at 95\% confidence). The excess does not replicate.
+\end{abstract}
+\keywords{Spiral galaxies (1560) --- Galaxy rotation (618) --- Cosmology (343)}
+
+\section{The claim}
+\citet{shamir25} reported that $\claimShare\%$ of 263 galaxies in the JADES image of GOODS-S turn clockwise. One explanation discussed there is a rotation axis inherited from a parent black hole \citep{pop10}. An earlier paper reported 24 clockwise and 10 counterclockwise galaxies in a smaller image \citep{shamir24}. If the excess is a property of the sky, it should appear in galaxies that were not used to claim it, and the clockwise share should change with direction.
+
+\section{Method}
+We collected clear spirals from public mosaics of GOODS-S, GOODS-N, EGS, COSMOS, UDS, Abell 2744 and the North Ecliptic Pole \citep{dja,cosmosweb}. \NdeepFar\ of the \Ndeep\ lie beyond redshift 1. The classifier was trained on Galaxy Zoo 1 votes \citep{gz1}. It defines the counterclockwise score of an image as the clockwise score of its mirror, so it cannot prefer a direction. Two bands are scored separately and must agree. The cuts, the main test and the verdict rules were written and hashed before any direction was opened. A first blind visual check failed its pass mark, so the cut was tightened, as planned, before unblinding. The original cut gives the same answer.
+
+We fit $P_{\rm CW}=\frac12+M+\boldsymbol d\cdot\hat n$ to the \Nmain\ galaxies that are not on the 2025 list, and use the fit to predict the clockwise excess toward GOODS-S, $E=M+\boldsymbol d\cdot\hat n_{\rm GOODS\mbox{-}S}$. The same model is fitted to \Nnear\ spirals, mostly at $z<0.25$, from the DESI Legacy Imaging Surveys \citep{dey,gzdesi}.
+
+\section{Result}
+\begin{figure*}
+\centering\includegraphics[width=\textwidth]{../figures/summary.pdf}
+\caption{(a) Share of clear spirals turning clockwise in each field. The diamond and the dashed line show the 2025 result. (b) Clockwise excess toward GOODS-S predicted by galaxies that are not on the 2025 list. (c) Dipole amplitude in the nearby sample. Error bars are $1\sigma$. \label{fig:summary}}
+\end{figure*}
+Figure~\ref{fig:summary} shows the outcome. No field shows the excess. GOODS-S itself has \gsCW\ clockwise and \gsCCW\ counterclockwise spirals. The main test gives $E=\mainE\pm\mainErr$ points. That excludes exactly $+10$ points at $\mainFixed\sigma$, which our frozen rule calls a collapse of the claim, and differs from the published value by $\mainBoth\sigma$ once its own sampling error is included. The six fields other than GOODS-S give $E=\sixE\pm\sixErr$. A fixed Fourier formula that uses no training gives $\plAE\pm\plAErr$ to $\plDE\pm\plDErr$ points depending on its threshold, which is less precise but consistent with zero. The nearby sample gives $A=\nearA\pm\nearErr$, in line with \citet{patel}.
+
+The published directions are right: we agree on all \pubNet\ listed galaxies that we can classify. The imbalance is in which galaxies were listed. Of \areaN\ clear spirals in the area the 2025 paper could use, the list contains \lisRateCW\% of the clockwise ones and \lisRateCCW\% of the counterclockwise ones ($p=\areaP$). Together they are even, \the\numexpr\lisCW+\misCW\relax\ to \the\numexpr\lisCCW+\misCCW\relax. This comparison was made after unblinding, and we do not know its cause. The public version of the software \citep{ganalyzer} has a clockwise lean of 1 to 2.4 points, traced to one line, which is too small to explain it. The 2025 version is not public.
+
+\pagebreak
+\section{Limits}
+Toward GOODS-S an excess below about 3 points is still allowed. Only \NzThree\ clear spirals lie beyond $z=3$. The result removes the GOODS-S excess as evidence for an inherited axis. It does not test black-hole models that predict a small dipole or none. All spin directions, plans and code are at \url{https://github.com/Clawdrave/space/tree/main/galaxy-spin}.
+
+\section*{Acknowledgments}
+The analysis was carried out with an AI assistant (Claude, Anthropic), directed by Clawdrave. It uses public data from JWST, the DAWN JWST Archive, the DESI Legacy Imaging Surveys and Galaxy Zoo.
+\begin{thebibliography}{}
+\bibitem[{{Casey} {et~al.}(2023)}]{cosmosweb} {Casey}, C.~M., {Kartaltepe}, J.~S., {Drakos}, N.~E., {et~al.} 2023, \apj, 954, 31, \doi{10.3847/1538-4357/acc2bc}
+\bibitem[{{Dey} {et~al.}(2019)}]{dey} {Dey}, A., {Schlegel}, D.~J., {Lang}, D., {et~al.} 2019, \aj, 157, 168, \doi{10.3847/1538-3881/ab089d}
+\bibitem[{{Lintott} {et~al.}(2011)}]{gz1} {Lintott}, C., {Schawinski}, K., {Bamford}, S., {et~al.} 2011, \mnras, 410, 166, \doi{10.1111/j.1365-2966.2010.17432.x}
+\bibitem[{{Patel} \& {Desmond}(2024)}]{patel} {Patel}, D., \& {Desmond}, H. 2024, \mnras, 534, 1553, \doi{10.1093/mnras/stae2158}
+\bibitem[{{Pop{\l}awski}(2010)}]{pop10} {Pop{\l}awski}, N.~J. 2010, PhLB, 694, 181, \doi{10.1016/j.physletb.2010.09.056}
+\bibitem[{{Shamir}(2011)}]{ganalyzer} {Shamir}, L. 2011, \apj, 736, 141, \doi{10.1088/0004-637X/736/2/141}
+\bibitem[{{Shamir}(2024)}]{shamir24} {Shamir}, L. 2024, \pasa, 41, e038, \doi{10.1017/pasa.2024.20}
+\bibitem[{{Shamir}(2025)}]{shamir25} {Shamir}, L. 2025, \mnras, 538, 76, \doi{10.1093/mnras/staf292}
+\bibitem[{{Valentino} {et~al.}(2023)}]{dja} {Valentino}, F., {Brammer}, G., {Gould}, K.~M.~L., {et~al.} 2023, \apj, 947, 20, \doi{10.3847/1538-4357/acbefa}
+\bibitem[{{Walmsley} {et~al.}(2023)}]{gzdesi} {Walmsley}, M., {G{\'e}ron}, T., {Kruk}, S., {et~al.} 2023, \mnras, 526, 4768, \doi{10.1093/mnras/stad2919}
+\end{thebibliography}
+\end{document}
