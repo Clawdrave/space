@@ -15,7 +15,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | | Result | Status |
 | --- | --- | --- |
 | **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. Some of the same quakes came back at eclipse after eclipse. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. [Frederick Duennebier reported it in 1976](https://ui.adsabs.harvard.edu/abs/1976LPSC....7.1073D/abstract) for one eclipse at Apollo 17. The pattern across many eclipses and sites, and the returning quakes, may be new |
-| **2** | **Ten candidate icy worlds beyond Neptune** that are on no list we checked. We call them **Hogmanay, Silvester, Callie, Samhain, Reveillon, Omisoka, Capodanno, Nochevieja, Seollal and Hatsuyume**. Each takes about 280 to 300 years to go around the Sun. | Each seen on at least four nights from 2019 to 2022, and one orbit fits them all. Hide one year, and the other two predict it. Not officially confirmed, and they have no official names |
+| **2** | **Seven candidate icy worlds beyond Neptune** that were on no list we checked when we posted them. We call them **Hogmanay, Silvester, Callie, Samhain, Omisoka, Capodanno and Seollal**. Each takes about 280 to 300 years to go around the Sun. | Each seen on at least four nights from 2019 to 2022, and one orbit fits them all. Hide one year, and the other two predict it. Not officially confirmed, and they have no official names |
 | **3** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. [Toukir Dosani](https://doi.org/10.5281/zenodo.25687887) reported the eclipses first, three days before us. We found them independently |
 | **4** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **5** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
@@ -47,7 +47,7 @@ The Apollo astronauts left earthquake sensors on the Moon that ran until 1977. W
 
 [Write-up (PDF)](docs/moon-eclipse-shaking.pdf), and [how it was done](docs/eclipse-shaking.md).
 
-### 2. Ten candidate worlds beyond Neptune
+### 2. Seven candidate worlds beyond Neptune
 
 A telescope in Chile photographed the sky around Neptune for other projects, and the pictures are public. We added hundreds of them together, sliding each one to follow anything that moves. One faint dot showed up that matches no known object. We call it Hogmanay, the Scottish word for New Year's Eve, because that is the day we found it on a fourth night. That is a nickname, not an official name.
 
@@ -61,28 +61,18 @@ A telescope in Chile photographed the sky around Neptune for other projects, and
 - **It looks like a Kuiper Belt object.** It is reddish, roughly 50 to 100 km across, and stays between 37 and 50 times as far from the Sun as we are.
 - **Is it new?** It is not in the Minor Planet Center's list of distant objects or its file of unidentified sightings. The teams who took the pictures may already have seen it.
 
-**Then five more.** We searched the rest of the camera and went back over the dots we already had. Five more each follow one orbit from 2019 to 2022. Their nicknames are about the New Year too: Silvester, Callie, Samhain, Reveillon and Omisoka.
+**Then six more.** We searched the rest of the camera and went back over the dots we already had. Six more each follow one orbit from 2019 to 2022. Their nicknames are about the New Year too: Silvester, Callie, Samhain, Omisoka, Capodanno and Seollal.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/five-worlds-dark.png">
-  <img src="assets/five-worlds-light.png" alt="Twenty small pictures: each of the five worlds as a dot on four nights, 1 and 2 September 2019, 10 September 2021 and August 2022.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/other-worlds-dark.png">
+  <img src="assets/other-worlds-light.png" alt="Eighteen small pictures: each of the six worlds as a dot in September 2019, September 2021 and August 2022.">
 </picture>
 
-- **All five look like ordinary Kuiper Belt objects.** They average 43 to 44 times as far from the Sun as we are, and are very roughly 40 to 110 km across.
-- **2022 landed where it should.** Using only 2019 and 2021, each was within 0.2 arcseconds of the predicted line.
-- **Known worlds, seen early.** The same pictures show [five objects](docs/hogmanay.md#five-known-worlds-seen-years-earlier) four to six years before their official discovery in 2025. One of them, 2025 OK697, turns out to have a much smaller orbit than listed.
+- **All six look like ordinary Kuiper Belt objects.** They average 43 to 45 times as far from the Sun as we are. Seollal is the brightest we have found, very roughly 80 to 200 km across. The others are very roughly 40 to 110 km.
+- **The hidden year landed where it should.** Leave one year out, and the other two predict it to within 0.2 arcseconds of a line.
+- **Known worlds, seen early.** The same pictures show [two objects](docs/hogmanay.md#two-known-worlds-seen-years-earlier) four and six years before their official discovery in 2025.
 
-**And another four.** The first search needed a dot to show on both 2019 nights. Working backwards from 2021 and 2022 turned up three it had missed, brighter than all the others, and a fainter one came from the first search. Their nicknames are Capodanno, Nochevieja, Seollal and Hatsuyume.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/four-worlds-dark.png">
-  <img src="assets/four-worlds-light.png" alt="Twelve small pictures: each of the four worlds as a dot in September 2019, September 2021 and August 2022.">
-</picture>
-
-- **The three bright ones are our clearest yet.** They stand 27 to 62 times above the noise, and are very roughly 80 to 200 km across.
-- **2019 was where it should be.** Using only 2021 and 2022, each of those three was within 0.2 arcseconds of the predicted line.
-
-Nobody else has checked any of the ten yet. **The four:** [how it was done](docs/four-worlds.md), and [the positions](data/distant/four_worlds.csv). **The five:** [how it was done](docs/five-worlds.md), and [the positions](data/distant/five_worlds.csv). **Hogmanay:** [three-page write-up (PDF)](docs/hogmanay.pdf), [how it was done](docs/hogmanay.md), and [the positions](data/distant/hogmanay.csv).
+None of the seven is officially confirmed yet. **The six:** [how it was done](docs/other-worlds.md), and [the positions](data/distant/other_worlds.csv). **Hogmanay:** [three-page write-up (PDF)](docs/hogmanay.pdf), [how it was done](docs/hogmanay.md), and [the positions](data/distant/hogmanay.csv).
 
 ### 3. One star that looks like two
 
@@ -207,7 +197,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | Follow one spot on the Moon since 2009 (needs `pip install -e ".[moon]"`) | `python scripts/moon_spot.py 19.2329 297.7258 --reference M107285914RC` |
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Fit the orbit of Hogmanay and test its prediction, offline (`--stack` adds up the 2021 pictures, about 330 MB) | `python scripts/distant_world.py` |
-| Fit the orbits of the other nine candidates, offline | `python scripts/worlds.py` |
+| Fit the orbits of the other six candidates, offline | `python scripts/worlds.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |
 | Time the eclipses of TIC 35349987, and test the orbit | `python scripts/long_orbit.py` |
 | Compare the lines of HD 31412 B with other red dwarfs (downloads about 220 MB) | `python scripts/keck_lines.py` |
@@ -242,7 +232,7 @@ assets/          figures in light and dark versions
 ## Next
 
 - [ ] Ask a moonquake expert which parts of the eclipse shaking are new
-- [ ] Get the ten candidate worlds seen again by a large telescope
+- [ ] Get the seven candidate worlds seen again by a large telescope
 - [ ] Follow up about 40 more moving dots seen on only two nights
 - [ ] Get speeds for HD 31412 B and TIC 35349987, to weigh their stars
 - [ ] Compare more of the Moon
@@ -270,7 +260,7 @@ The 2017 spectra come from the [Keck Observatory Archive](https://koa.ipac.calte
 
 The Apollo 14, 15 and 16 seismic records come from [EarthScope](https://doi.org/10.7914/SN/XA_1969), in the archive restored by [Nunn and others (2022)](https://doi.org/10.3847/PSJ/ac87af). The Apollo 17 recordings come from [CaltechDATA](https://data.caltech.edu/records/d7mk4-f8t44), prepared by [Civilini and others (2023)](https://doi.org/10.1029/2022JE007704).
 
-The pictures of Hogmanay and the other nine candidates come from the [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/), taken with the Dark Energy Camera on the Víctor M. Blanco 4-metre Telescope for programmes led by J. Peña (2019B-1010) and D. Trilling (2019A-0337). They were checked against lists from the [Minor Planet Center](https://minorplanetcenter.net/), and measured with stars from Gaia and Pan-STARRS.
+The pictures of Hogmanay and the other six candidates come from the [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/), taken with the Dark Energy Camera on the Víctor M. Blanco 4-metre Telescope for programmes led by J. Peña (2019B-1010) and D. Trilling (2019A-0337). They were checked against lists from the [Minor Planet Center](https://minorplanetcenter.net/), and measured with stars from Gaia and Pan-STARRS.
 
 Moon photographs come from the Lunar Reconnaissance Orbiter Camera (NASA/GSFC/Arizona State University), found through the [Orbital Data Explorer](https://ode.rsl.wustl.edu/moon/).
 

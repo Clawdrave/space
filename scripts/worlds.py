@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Fit the orbits of Worlds 2 to 10 beyond Neptune, then hide one year and see how well the other two predict it.
+"""Fit the orbits of Worlds 2 to 7 beyond Neptune, then hide one year and see how well the other two predict it.
 
-Works offline from the measured positions in data/distant/five_worlds.csv and four_worlds.csv.
+Works offline from the measured positions in data/distant/other_worlds.csv.
 
 python scripts/worlds.py
-python scripts/worlds.py Capodanno Hatsuyume
+python scripts/worlds.py Capodanno Seollal
 """
 
 import sys
@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT))
 
 from space import distant
 
-# Worlds 2 to 7 turned up in 2019 and 2021, so 2022 was the test. These turned up in 2021 and 2022, so 2019 was.
-FOUND_LATER = (8, 9, 10)
+# The others turned up in 2019 and 2021, so 2022 was the test. Seollal turned up in 2021 and 2022, so 2019 was.
+SEOLLAL = 7
 
 
 def fit(table):
@@ -28,7 +28,7 @@ def fit(table):
 
 
 def main() -> None:
-    everything = pd.concat([pd.read_csv(ROOT / f"data/distant/{name}_worlds.csv") for name in ("five", "four")])
+    everything = pd.read_csv(ROOT / "data/distant/other_worlds.csv")
     when = Time("2027-09-15T00:00", scale="utc").mjd
     wanted = {name.lower() for name in sys.argv[1:]}
     if unknown := wanted - {name.lower() for name in distant.NICKNAMES.values()}:
@@ -47,7 +47,7 @@ def main() -> None:
             f"  typical miss        {np.sqrt((orbit.residuals**2).mean()):.2f} arcsec "
             f"(chi2 {orbit.chi2:.1f} for {2 * len(table) - 6})"
         )
-        year = "2019" if world in FOUND_LATER else "2022"
+        year = "2019" if world == SEOLLAL else "2022"
         hidden = table.time_utc.str.startswith(year)
         rest = fit(table[~hidden])
         gaps = [distant.miss(rest, r.mjd_utc, r.ra_deg, r.dec_deg) for r in table[hidden].itertuples()]

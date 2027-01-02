@@ -32,12 +32,9 @@ NICKNAMES = {  # ours, not official
     2: "Silvester",
     3: "Callie",
     4: "Samhain",
-    5: "Reveillon",
-    6: "Omisoka",
-    7: "Capodanno",
-    8: "Nochevieja",
-    9: "Seollal",
-    10: "Hatsuyume",
+    5: "Omisoka",
+    6: "Capodanno",
+    7: "Seollal",
 }
 SCALE = np.array([1e-6, 1e-6, 1e-8, 1e-8, 0.1, 1e-5])
 

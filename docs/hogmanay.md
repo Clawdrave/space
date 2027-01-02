@@ -1,6 +1,6 @@
 # Hogmanay: a candidate world beyond Neptune
 
-**What it is.** A small, probably icy body that goes around the Sun about every 289 years. It is in the Kuiper Belt, the ring of leftovers from the birth of the planets that also holds Pluto. **Hogmanay is our nickname, not an official name.** It is the Scottish word for New Year's Eve, the day in 2026 when we found it on the fourth night and knew the orbit held. It has not been submitted to the Minor Planet Center, which keeps the official list, and nobody else has confirmed it. There is also a [three-page write-up (PDF)](hogmanay.pdf).
+**What it is.** A small, probably icy body that goes around the Sun about every 289 years. It is in the Kuiper Belt, the ring of leftovers from the birth of the planets that also holds Pluto. **Hogmanay is our nickname, not an official name.** It is the Scottish word for New Year's Eve, the day in 2026 when we found it on the fourth night and knew the orbit held. It has not been submitted to the Minor Planet Center, which keeps the official list, and it is not officially confirmed. There is also a [three-page write-up (PDF)](hogmanay.pdf).
 
 | | |
 | --- | --- |
@@ -37,27 +37,26 @@ On 31 December 2026 it matched nothing in:
 
 The teams who took the pictures may have seen it and not said so yet.
 
-## Five known worlds, seen years earlier
+**We posted it first, and someone else has now posted it too.** This page went public on 31 December 2026 at 17:06 UTC. About 18 hours later, Frank Liao posted the same object as [DSO0192](https://github.com/dexes-org/skydex/blob/main/findings/dso0192-tno-36-56-au-2019.md), from the two 2019 nights. Two separate searches landing on the same dot is a good sign that it is real.
 
-The same pictures also show five objects that were only discovered in 2025. They pin down their orbits much better.
+## Two known worlds, seen years earlier
+
+The same pictures also show two objects that were only discovered in 2025. They pin down their orbits much better.
 
 | Object | Seen here | Track before | Track now |
 | --- | --- | --- | --- |
-| 2025 NV193 | 1 and 2 September 2019, 28 August 2022 | 72 days | 2,205 days |
 | 2025 NP562 | 10 September 2021 | 75 days | 1,465 days |
 | 2025 NU562 | 1 and 2 September 2019 | 58 days | 2,188 days |
-| 2025 OK697 | 1 and 2 September 2019 | 41 days | 2,189 days |
-| 2025 NB563 | 1 and 2 September 2019 | 59 days | 2,189 days |
 
-**2025 OK697 changes the most.** Its short official track allowed a huge, stretched orbit averaging 286 au from the Sun. With the 2019 nights it is an ordinary Kuiper Belt orbit averaging about 43 au, tilted 32°. For the last three objects there is nothing yet between 2019 and 2025. The place, direction and speed all match, so we are confident, but a sighting from the years between would settle it.
+For 2025 NU562 there is nothing yet between 2019 and 2025. The place, direction and speed all match, so we are confident, but a sighting from the years between would settle it. Three more objects were listed here until 2 January 2027. Others had already posted early sightings of them.
 
 Positions are in [`earlier_sightings.csv`](../data/distant/earlier_sightings.csv).
 
 ## What is still open
 
-- **Nobody else has checked it.** A big telescope could. On 15 September 2027 it should be at RA 359.790°, Dec -0.985°, to within about 7 arcseconds.
+- **Nobody has checked the full orbit.** A big telescope could. On 15 September 2027 it should be at RA 359.790°, Dec -0.985°, to within about 7 arcseconds.
 - **Its size is a guess.** It depends on how much light the surface reflects, which is not known.
-- **There are more.** We have since searched the rest of the camera and found [five more candidates](five-worlds.md), then [another four](four-worlds.md).
+- **There are more.** We have since searched the rest of the camera and found [six more candidates](other-worlds.md).
 
 ## Repeat it
 

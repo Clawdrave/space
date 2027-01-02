@@ -216,13 +216,14 @@ def hogmanay(mode):
     save(fig, "hogmanay", mode)
 
 
-def worlds(mode, name, nights, size):
-    """One column for each world, one row for each night: the sum of a night's pictures, following the world."""
-    c, table = THEMES[mode], pd.read_csv(DATA / f"distant/{name}_worlds.csv")
-    fig, axes = plt.subplots(len(nights), table.world.nunique(), figsize=size, layout="constrained")
+def other_worlds(mode):
+    """One column for each world, one row for each year: a night's pictures added up, following the world."""
+    c, table = THEMES[mode], pd.read_csv(DATA / "distant/other_worlds.csv")
+    nights = ("Sep 2019", "Sep 2021", "Aug 2022")
+    fig, axes = plt.subplots(len(nights), table.world.nunique(), figsize=(13, 7.4), layout="constrained")
     fig.set_facecolor(c["bg"])
     fig.get_layout_engine().set(w_pad=0.08, h_pad=0.08)
-    with np.load(DATA / f"plots/{name}_worlds.npz") as spots:
+    with np.load(DATA / "plots/other_worlds.npz") as spots:
         for column, (world, part) in zip(axes.T, table.groupby("world")):
             orbit = distant.fit(part.mjd_utc, part.ra_deg, part.dec_deg, part.error_arcsec)
             years = orbit.elements()[0] ** 1.5
@@ -241,15 +242,7 @@ def worlds(mode, name, nights, size):
                 ax.set_yticks([])
                 for spine in ax.spines.values():
                     spine.set_color(c["grid"])
-    save(fig, f"{name}-worlds", mode)
-
-
-def five_worlds(mode):
-    worlds(mode, "five", ("1 Sep 2019", "2 Sep 2019", "10 Sep 2021", "Aug 2022"), (11, 9.6))
-
-
-def four_worlds(mode):
-    worlds(mode, "four", ("Sep 2019", "Sep 2021", "Aug 2022"), (11, 9))
+    save(fig, "other-worlds", mode)
 
 
 def eclipse_shaking(mode):
@@ -593,8 +586,7 @@ def main():
             eclipses,
             long_orbit,
             hogmanay,
-            five_worlds,
-            four_worlds,
+            other_worlds,
             eclipse_shaking,
             apollo17,
             repeating,
