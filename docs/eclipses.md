@@ -4,6 +4,8 @@
 
 This was found in NASA's TESS data from November 2026, the first month TESS could see the star. Earlier TESS pointings just missed it, by about 25 pixels. Eclipsing pairs are valuable because the eclipses, combined with the stars' speeds, give their sizes and masses directly.
 
+**Found twice.** [Toukir Dosani](https://doi.org/10.5281/zenodo.25687887) published a note on the same eclipses on 27 December 2026, three days before this page. We found them independently and learned of that note on 1 January 2027. The two agree: 6.639 days there and 6.6385 here, with every second dip 28 minutes early there and 26 here. Both use the same TESS data, so this checks the analysis, not the data. That note also says a 2022 table marks the star as "Binary", without a period.
+
 HD 31412 is a Sun-like star 117 light-years away, just bright enough for binoculars. It has a close faint companion, and a red dwarf, HD 31412 B, 22 arcseconds away. The red dwarf is listed as a single star in the [2025 CARMENES survey of multiple stars](https://arxiv.org/abs/2412.12264). The new data point to two. That would make HD 31412 a system of four stars.
 
 <picture>
@@ -53,7 +55,7 @@ One of the seven dips (number 3) is cut short by a jump in the data, so it is le
 - **Speeds.** Spectra of HD 31412 B through one orbit would confirm it and give the masses. The best nights are halfway between eclipses, when the two stars should be about 110 km/s apart if each weighs about 0.45 Suns.
 - **An eclipse from the ground.** A telescope that separates the two stars should see the red dwarf dim by about 4%.
 - **More eclipses.** One month of data fixes the period, but not how the orbit changes.
-- **A fuller search for earlier reports.** As of 30 December 2026 the star is not listed as eclipsing in the AAVSO variable star index, the TESS eclipsing binary catalogue or the queue for its next release, ExoFOP, or the main variable star lists in VizieR. The double-star and eclipse tables of Gaia DR4, new this month, have no orbit or eclipses for it. It is not in the lists of [occulta](https://zenodo.org/records/24440416), a large independent search, but those stop before the star was seen. The papers listed for it in SIMBAD do not mention eclipses in their titles; we read the most relevant ones, not all.
+- **A fuller search for earlier reports.** Our first search missed Dosani's note, so there may be others. As of 30 December 2026 the star is not listed as eclipsing in the AAVSO variable star index, the TESS eclipsing binary catalogue or the queue for its next release, ExoFOP, or the main variable star lists in VizieR. The double-star and eclipse tables of Gaia DR4, new this month, have no orbit or eclipses for it. It is not in the lists of [occulta](https://zenodo.org/records/24440416), a large independent search, but those stop before the star was seen. The papers listed for it in SIMBAD do not mention eclipses in their titles; we read the most relevant ones, not all.
 
 ## Repeat it
 

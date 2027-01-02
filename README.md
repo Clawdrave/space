@@ -16,7 +16,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | --- | --- | --- |
 | **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. Some of the same quakes came back at eclipse after eclipse. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. [Frederick Duennebier reported it in 1976](https://ui.adsabs.harvard.edu/abs/1976LPSC....7.1073D/abstract) for one eclipse at Apollo 17. The pattern across many eclipses and sites, and the returning quakes, may be new |
 | **2** | **Six candidate icy worlds beyond Neptune** that are on no list we checked. We call them **Hogmanay, Silvester, Callie, Samhain, Reveillon and Omisoka**. Each takes 280 to 290 years to go around the Sun. | Each seen on four nights from 2019 to 2022, and one orbit fits all four. 2022 matched what the earlier nights predicted. Not officially confirmed, and they have no official names |
-| **3** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. No earlier report of eclipses found |
+| **3** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. [Toukir Dosani](https://doi.org/10.5281/zenodo.25687887) reported the eclipses first, three days before us. We found them independently |
 | **4** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **5** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
 | **6** | The red dwarf pair **TIC 35349987** eclipses every **21.48 days**, not the 42.96 days listed. | Predicted an eclipse in unused 2026 data to within a minute |
@@ -88,6 +88,7 @@ HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, b
 - **Gaia sees two as well.** The new Gaia DR4 catalogue flags the red dwarf as a likely pair, from two sets of lines in its light. Only 2% of similar stars get that flag. It gives no orbit.
 - **So does Keck.** Public spectra from 2017 show lines twice as wide as normal, as two stars moving 22 km/s apart would make. One star spinning very fast could do it too, but TESS sees no sign of that.
 - **That makes four.** The bright star already had a close companion, so this would be a system of four stars.
+- **Found twice.** [Toukir Dosani](https://doi.org/10.5281/zenodo.25687887) published the same eclipses on 27 December 2026, three days before us. We had not seen that note, and both got 6.64 days. The Keck evidence above is our addition.
 
 Its speeds, measured from Earth, would confirm it and give the masses. [Two-page write-up (PDF)](docs/hd-31412-b.pdf), and [how it was done](docs/eclipses.md).
 
