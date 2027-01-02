@@ -17,12 +17,13 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. Some of the same quakes came back at eclipse after eclipse. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. [Frederick Duennebier reported it in 1976](https://ui.adsabs.harvard.edu/abs/1976LPSC....7.1073D/abstract) for one eclipse at Apollo 17. The pattern across many eclipses and sites, and the returning quakes, may be new |
 | **2** | **Seven candidate icy worlds beyond Neptune** that were on no list we checked when we posted them. We call them **Hogmanay, Silvester, Callie, Samhain, Omisoka, Capodanno and Seollal**. Each takes about 280 to 300 years to go around the Sun. | Each seen on at least four nights from 2019 to 2022, and one orbit fits them all. Hide one year, and the other two predict it. Not officially confirmed, and they have no official names |
 | **3** | **Galaxies spin both ways equally.** A 2025 study of one deep Webb image found 60% of its spirals turning clockwise, and made headlines about living inside a black hole. We measured 3,917 spirals in seven deep Webb fields. The split is **50.9% to 49.1%**, and the excess is gone from the original field too. | The cuts and the rule for the verdict were fixed before any direction was seen. A 10-point excess is ruled out at 5.5 sigma, or 3.0 sigma counting the claim's own uncertainty. 164,375 nearby spirals are even as well. The black hole idea itself is not tested |
-| **4** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. [Toukir Dosani](https://doi.org/10.5281/zenodo.25687887) reported the eclipses first, three days before us. We found them independently |
-| **5** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
-| **6** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
-| **7** | The red dwarf pair **TIC 35349987** eclipses every **21.48 days**, not the 42.96 days listed. | Predicted an eclipse in unused 2026 data to within a minute |
-| **8** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
-| **9** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. 11 are already in studies of variable or pulsating stars. We found no such study for the other 41 |
+| **4** | **Three asteroids are being pushed sideways by something unseen**, and a fourth may be. Gravity, sunlight and heat do not explain it. Objects like this are called dark comets. NASA lists a sideways push for only eight asteroids this small. They are **2021 ER, 2007 EG and 2019 XN3**, plus 2003 BM4 as a candidate. | The three stand at 14, 11 and 8 sigma, and NASA's own orbit calculator agrees. For 2021 ER, the push predicted where two other telescopes saw it, to about half an arcsecond. No gas has been seen, so the cause is open |
+| **5** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. [Toukir Dosani](https://doi.org/10.5281/zenodo.25687887) reported the eclipses first, three days before us. We found them independently |
+| **6** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
+| **7** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
+| **8** | The red dwarf pair **TIC 35349987** eclipses every **21.48 days**, not the 42.96 days listed. | Predicted an eclipse in unused 2026 data to within a minute |
+| **9** | An undated **Skylab** photo of Pacific atolls was most likely taken on **2 September 1973, about 22:27 UTC**. | Orbit match, plus the order of photos on the roll |
+| **10** | **52** fast-pulsating stars have no entry in the AAVSO variable star index. | Candidates. 11 are already in studies of variable or pulsating stars. We found no such study for the other 41 |
 
 Smaller things found along the way are in [`docs/notes`](docs/notes/README.md).
 
@@ -92,7 +93,25 @@ If the universe has no favourite direction, as many spiral galaxies should turn 
 
 [Full story, data and code](galaxy-spin/README.md), [paper (PDF)](galaxy-spin/paper/main.pdf), and a [two-page note (PDF)](galaxy-spin/paper/rnaas.pdf).
 
-### 4. One star that looks like two
+### 4. Asteroids pushed sideways
+
+Sunlight and heat can push a small asteroid, but only within the flat plane of its orbit. We checked 6,803 near-Earth asteroids, most of them small, for a push out of that plane. Three that were on no list have one. The best-known explanation is gas leaking from hidden ice, too thin to see.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sideways-blind-dark.png">
+  <img src="assets/sideways-blind-light.png" alt="2021 ER in photos from Texas and Tenerife. The orbit with a sideways push lands on it, 0.4 and 0.6 arcseconds off. The best orbit without one misses by 3.3 and 3.8 arcseconds.">
+</picture>
+
+- **It passed a prediction.** These photos of 2021 ER are public, but no positions from them were in the official record. The orbit with a push, worked out without them, lands on the asteroid. The best orbit without one misses, by more than 10 sigma.
+- **It takes very little.** 2021 ER weighs very roughly 2,000 tonnes, and the force on it is about the weight of a paperclip. Losing a gram of gas every minute and a half would do it.
+- **Others rarely do this.** We ran the same test on 867 other asteroids. Ten scored above 5 sigma, and eight of those collapsed when one night or observatory was removed. 2007 EG and 2019 XN3 did not.
+- **The weak point.** 2021 ER leans on one observatory, Mount Lemmon in Arizona. We checked that telescope's clock against 19 other fast asteroids, and it is good to about half a second. To fake the push it would have to be off by 10 to 18.
+- **Why it matters.** Nobody is sure what drives dark comets, and few are known. In 2026 one of them turned out to have [a faint tail](https://phys.org/news/2026-07-asteroid-unexplained-orbital-shift-dark.html), and a study of another found it [too warm for ice](https://doi.org/10.1016/j.icarus.2026.117361).
+- **The next test.** On 10 March 2028, 2007 EG should be 0.8 arcseconds east of NASA's current prediction.
+
+[Full story, with the weak points](docs/dark-comets.md), and [the data](data/sideways).
+
+### 5. One star that looks like two
 
 HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, beside it. NASA's TESS telescope watched them for the first time in late 2026. Every 3.3 days the light drops by 0.16%, and the missing light is at the red dwarf.
 
@@ -110,7 +129,7 @@ HD 31412 is a Sun-like star 117 light-years away with a red dwarf, HD 31412 B, b
 
 Its speeds, measured from Earth, would confirm it and give the masses. [Two-page write-up (PDF)](docs/hd-31412-b.pdf), and [how it was done](docs/eclipses.md).
 
-### 5. Fresh marks on the Moon
+### 6. Fresh marks on the Moon
 
 NASA's Lunar Reconnaissance Orbiter has photographed the same ground many times since 2009. We compared old and new photos of about 265 km² where the Soviet probe Luna 13 landed in 1966. Something hit the ground there between 9 October 2020 and 1 May 2021. It left a bright point about 3 metres across with a dark halo.
 
@@ -126,7 +145,7 @@ No pit can be made out yet, so it is a probable crater, not a certain one. Aroun
 - **Few can be chance.** The same test on 2,160 random patches suggests about one false mark in the list.
 - **Possibly already known.** NASA's public list of new craters has nothing within 100 km. The camera team has counted many more since, but we found no list of where they are. [How it was done](docs/moon.md), and [the full list](data/moon/new_marks.csv).
 
-### 6. A planet candidate on the wrong orbit
+### 7. A planet candidate on the wrong orbit
 
 [Salinas et al. (2025)](https://doi.org/10.1093/mnras/staf347) list something crossing the Sun-like star TIC 4809705 every 4.461 days. Folding the starlight at that period shows nothing. Folding it at 1.4645 days shows a clean dip of about 0.3%.
 
@@ -142,7 +161,7 @@ No pit can be made out yet, so it is a probable crater, not a certain one. Aroun
 
 **What is it?** Still open. The dip is V-shaped, and alternate dips may differ in depth (about 3σ). Both would fit two stars eclipsing each other better than a planet. A faint star 3.6 arcseconds away could also be the source. Gaia DR4 lists no orbit or eclipses for the main star.
 
-### 7. The eclipses in between
+### 8. The eclipses in between
 
 TIC 35349987 is a red dwarf 266 light-years away that loses up to a fifth of its light for about two hours at a time. The [TESS Eclipsing Binary Catalogue](https://tessebs.villanova.edu/) lists one eclipse every 42.96 days. There is another one in the middle, so the orbit takes 21.48 days.
 
@@ -157,7 +176,7 @@ TIC 35349987 is a red dwarf 266 light-years away that loses up to a fifth of its
 
 Gaia DR4 flags the star as a likely pair but gives no orbit. Two identical stars on an almost perfectly round 42.96-day orbit would look the same, though that is unlikely. [How it was done](docs/long-orbit.md).
 
-### 8. Dating a photo that never had a date
+### 9. Dating a photo that never had a date
 
 Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=SL3&roll=121&frame=2332) shows the Tuamotu atolls. NASA's 1973 log and its database give no date. But the pattern of islands shows where the camera was, and two Skylab passes fit closely: 2 September and 20 August. Earlier frames on the same roll show the aftermath of an earthquake on 28 August and a storm that formed on 1 September. If the roll is in order, it was 2 September.
 
@@ -165,7 +184,7 @@ Skylab photo [SL3-121-2332](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?missi
 
 *Left, the photo. Right, today's coastlines drawn on it from the calculated position.* It was first checked as a lead for a nuclear test seen from orbit, because Skylab passed 794 km from the *Pallas* test 22 minutes after it. That pass does not fit the photo. [How it was worked out](docs/skylab.md).
 
-### 9. Fifty-two pulsating stars
+### 10. Fifty-two pulsating stars
 
 These stars brighten and dim every 27 minutes to 5 hours. None is listed in the [AAVSO International Variable Star Index](https://vsx.aavso.org/) within about 2 arcminutes. SIMBAD does not list any as a confirmed pulsator, though it suspects one (HD 47061). For eight of them, Gaia DR4 independently puts the chance of a common pulsating type, delta Scuti, above half. Eleven already appear in studies of pulsating or variable stars, and the list names those papers. For the other 41, no paper linked in SIMBAD has a title about pulsation or variability that points to a detection, but we did not read them all. The list is in [`data/pulsator_candidates.csv`](data/pulsator_candidates.csv).
 
@@ -216,6 +235,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Fit the orbit of Hogmanay and test its prediction, offline (`--stack` adds up the 2021 pictures, about 330 MB) | `python scripts/distant_world.py` |
 | Fit the orbits of the other six candidates, offline | `python scripts/worlds.py` |
+| Measure the sideways push on four asteroids, offline (`--nasa` asks NASA's Horizons for every position) | `python scripts/sideways_push.py` |
 | Recompute every galaxy spin result, offline (needs `pip install -r galaxy-spin/requirements.txt`) | `python galaxy-spin/reproduce.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |
 | Time the eclipses of TIC 35349987, and test the orbit | `python scripts/long_orbit.py` |
@@ -231,10 +251,10 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 <summary><b>What is in the repository</b></summary>
 
 ```text
-space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes, Moon photos, moonquakes, distant worlds
+space/           the library: archives, light curves, search, catalogues, asteroids, spacecraft passes, Moon photos, moonquakes, distant worlds, sideways pushes
 scripts/         command-line tools built on it
 data/            results, plus the small files behind each figure
-docs/            methods and weak points, the eclipse shaking, the worlds beyond Neptune, the eclipsing star, the Moon marks, the Skylab photo, and smaller notes
+docs/            methods and weak points, the eclipse shaking, the worlds beyond Neptune, the dark comets, the eclipsing star, the Moon marks, the Skylab photo, and smaller notes
 galaxy-spin/     the galaxy spin study: paper, every spin direction, code and frozen plans
 tests/           offline tests on synthetic stars with known answers
 assets/          figures in light and dark versions
@@ -254,6 +274,7 @@ assets/          figures in light and dark versions
 - [ ] Ask a moonquake expert which parts of the eclipse shaking are new
 - [ ] Get the seven candidate worlds seen again by a large telescope
 - [ ] Follow up about 40 more moving dots seen on only two nights
+- [ ] Get 2007 EG seen in March 2028, and check 2013 KS1 and 2015 WN1 for a sideways push
 - [ ] Get speeds for HD 31412 B and TIC 35349987, to weigh their stars
 - [ ] Ask for the 2025 galaxy list's selection steps, to learn why it is lopsided
 - [ ] Compare more of the Moon
@@ -282,6 +303,8 @@ The 2017 spectra come from the [Keck Observatory Archive](https://koa.ipac.calte
 The Apollo 14, 15 and 16 seismic records come from [EarthScope](https://doi.org/10.7914/SN/XA_1969), in the archive restored by [Nunn and others (2022)](https://doi.org/10.3847/PSJ/ac87af). The Apollo 17 recordings come from [CaltechDATA](https://data.caltech.edu/records/d7mk4-f8t44), prepared by [Civilini and others (2023)](https://doi.org/10.1029/2022JE007704).
 
 The pictures of Hogmanay and the other six candidates come from the [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/), taken with the Dark Energy Camera on the Víctor M. Blanco 4-metre Telescope for programmes led by J. Peña (2019B-1010) and D. Trilling (2019A-0337). They were checked against lists from the [Minor Planet Center](https://minorplanetcenter.net/), and measured with stars from Gaia and Pan-STARRS.
+
+The sightings of the four asteroids come from the [Minor Planet Center](https://minorplanetcenter.net/), and the orbits from [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The photos come from the [ESA NEO Coordination Centre](https://neo.ssa.esa.int/), which took them with its Optical Ground Station and with [Las Cumbres Observatory](https://archive.lco.global/) (proposal TSO2026A-020), and from the [Zwicky Transient Facility](https://www.ztf.caltech.edu/).
 
 The galaxy images come from the James Webb Space Telescope (NASA/ESA/CSA), through the [DAWN JWST Archive](https://dawn-cph.github.io/dja/) and [COSMOS-Web](https://cosmos.astro.caltech.edu/), and from the [DESI Legacy Imaging Surveys](https://www.legacysurvey.org/). The classifier learned from the volunteers of [Galaxy Zoo](https://www.galaxyzoo.org/). The [paper](galaxy-spin/paper/main.pdf) credits each survey.
 

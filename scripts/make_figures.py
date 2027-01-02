@@ -273,6 +273,158 @@ def galaxy_spin(mode):
     save(fig, "galaxy-spin", mode)
 
 
+def forces(mode):
+    """The three ways something can push an asteroid: away from the Sun, along its path, and out of its plane."""
+    c = THEMES[mode]
+    fig, ax = plt.subplots(figsize=(11, 3.3), layout="constrained")
+    fig.set_facecolor(c["bg"])
+    ax.set_facecolor(c["bg"])
+    turn = np.linspace(0, 2 * np.pi, 300)
+    ax.fill(4 * np.cos(turn), 1.15 * np.sin(turn), color=c["blue"], alpha=0.1, lw=0)
+    ax.plot(4 * np.cos(turn), 1.15 * np.sin(turn), color=c["soft"], lw=1.6)
+    ax.plot(0, 0, "o", ms=26, color=c["accent"])
+    ax.text(0, -0.52, "Sun", ha="center", color=c["ink"])
+    ax.text(-1.55, 0.1, "the flat plane\nof its orbit", ha="center", va="center", color=c["soft"])
+    at = np.array([4 * np.cos(-0.5), 1.15 * np.sin(-0.5)])
+    arrows = (
+        ((1.75, -0.28), c["soft"], "sunlight pushes outward", (1.95, -0.33), "left"),
+        ((0.98, 0.52), c["soft"], "its own heat speeds it up or slows it down", (1.15, 0.58), "left"),
+        ((0, 1.75), c["blue"], "sideways push: what we looked for", (0.2, 1.62), "left"),
+    )
+    for step, color, label, place, side in arrows:
+        ax.annotate("", at + step, at, arrowprops={"arrowstyle": "-|>", "lw": 3, "color": color, "mutation_scale": 22})
+        strong = color == c["blue"]
+        ax.text(
+            *(at + place), label, ha=side, va="center", color=c["ink"] if strong else c["soft"],
+            weight="semibold" if strong else "normal",
+        )  # fmt: skip
+    ax.plot(*at, "o", ms=13, color=c["ink"], zorder=5)
+    ax.text(at[0] - 0.15, at[1] - 0.42, "asteroid", ha="center", color=c["ink"])
+    ax.set_xlim(-4.3, 9.3)
+    ax.set_ylim(-1.45, 1.5)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    save(fig, "sideways-forces", mode)
+
+
+def sideways_rank(mode):
+    """How hard each asteroid is being pushed out of its plane, beside the ones NASA lists."""
+    c, table = THEMES[mode], pd.read_csv(DATA / "sideways/pushes.csv")
+    table["speed"] = table.A3_1e12.abs() * 0.0632  # cm per second gained in a year at 1 au
+    table["error"] = table.error_1e12 * 0.0632
+    table = table.sort_values("speed", ignore_index=True)
+    fig, ax = plt.subplots(figsize=(11, 5.8), layout="constrained")
+    for y, row in table.iterrows():
+        color = c["soft"] if row.status == "known" else c["blue"]
+        fill = c["bg"] if row.status == "candidate" else color
+        ax.errorbar(row.speed, y, xerr=row.error, fmt="o", ms=9, color=color, mfc=fill, mew=2, lw=2.2)
+        digits = 1 if row.speed >= 1 else 2
+        ax.text(row.speed + row.error + 0.14, y, f"{row.speed:.{digits}f}", va="center", color=c["soft"])
+    labels = {"found here": (c["blue"], c["blue"]), "candidate": (c["blue"], c["bg"]), "known": (c["soft"], c["soft"])}
+    words = {"found here": "found here", "candidate": "candidate", "known": "already listed by NASA"}
+    for status, (edge, fill) in labels.items():
+        ax.plot([], [], "o", ms=9, color=edge, mfc=fill, mew=2, label=words[status])
+    style(
+        ax,
+        c,
+        "How hard each one is pushed sideways",
+        "Speed gained in a year, at Earth's distance from the Sun (cm per second)",
+    )
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    ax.set_yticks(range(len(table)), table.name)
+    for tick, status in zip(ax.get_yticklabels(), table.status):
+        tick.set_color(c["soft"] if status == "known" else c["ink"])
+        tick.set_weight("normal" if status == "known" else "semibold")
+    ax.set_xlim(0, 7.4)
+    ax.legend(frameon=False, loc="lower right", labelcolor=c["ink"])
+    save(fig, "sideways-rank", mode)
+
+
+def sideways_blind(mode):
+    """2021 ER in photos from two telescopes, with the places two orbits said it would be."""
+    c, table = THEMES[mode], pd.read_csv(DATA / "plots/sideways_blind.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(11, 6.3), layout="constrained")
+    fig.set_facecolor(c["bg"])
+    fig.get_layout_engine().set(w_pad=0.12, h_pad=0.08)
+    with np.load(DATA / "plots/sideways_photos.npz") as photos:
+        for ax, (photo, part) in zip(axes, table.groupby("photo", sort=False)):
+            picture, half = photos[photo], photos[photo].shape[0] // 2 * photos["step_arcsec"]
+            edge = half + photos["step_arcsec"] / 2
+            top = picture[42:49, 42:49].max()
+            ax.imshow(
+                picture,
+                cmap="gray",
+                vmin=-0.05 * top,
+                vmax=0.9 * top,
+                origin="lower",
+                extent=(edge, -edge, -edge, edge),
+                interpolation="bilinear",
+            )
+            marks = {"push": ("#58a6ff", "with a sideways push"), "no push": ("#f2cc60", "without one")}
+            for row in part.itertuples():
+                color, label = marks[row.model]
+                ax.plot(-row.east_arcsec, -row.north_arcsec, "o", ms=30, mfc="none", mec=color, mew=2.4)
+                below = row.model == "push"
+                end = -row.north_arcsec + (-3.9 if below else 2.0)
+                ax.plot(
+                    [-row.east_arcsec] * 2, [-row.north_arcsec + (-0.62 if below else 0.62), end], color=color, lw=1.4
+                )
+                ax.text(
+                    -row.east_arcsec, end + (-0.2 if below else 0.2), f"{label}: {row.miss_arcsec:.1f}″ off",
+                    color=color, ha="center", va="top" if below else "bottom", weight="semibold", fontsize=12.5,
+                )  # fmt: skip
+            first = part.iloc[0]
+            when = f"{pd.Timestamp(first.date_utc):%d %B %Y}".lstrip("0")
+            ax.set_title(when, color=c["ink"], weight="semibold", loc="left", pad=30)
+            note = f"{first.telescope}, {first.photos} photos added"
+            ax.text(0, 1.025, note, color=c["soft"], transform=ax.transAxes, fontsize=11.5)
+            ax.plot([6.6, 1.6 + 2], [-7.2, -7.2], color="#e6edf3", lw=2)
+            ax.text(5.1, -7.0, "3 arcseconds", color="#e6edf3", ha="center", va="bottom", fontsize=10.5)
+            ax.set_xlim(7.4, -7.4)
+            ax.set_ylim(-7.9, 6.9)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for spine in ax.spines.values():
+                spine.set_color(c["grid"])
+    save(fig, "sideways-blind", mode)
+
+
+def sideways_break(mode):
+    """What is left of each push when its best night or observatory is taken away."""
+    c = THEMES[mode]
+    others = pd.read_csv(DATA / "sideways/ordinary.csv")
+    others = others[others.strength_sigma.abs() > 5].assign(status="other")
+    table = pd.concat([others, pd.read_csv(DATA / "sideways/pushes.csv").query("status != 'known'")])
+    table["start"] = table.strength_sigma.abs()
+    table["left"] = table[["weakest_without_one_night", "weakest_without_one_observatory"]].min(axis=1).clip(lower=0)
+    table = table.sort_values(["left", "start"], ignore_index=True)
+    fig, ax = plt.subplots(figsize=(11, 6.2), layout="constrained")
+    for y, row in table.iterrows():
+        color = c["soft"] if row.status == "other" else c["blue"]
+        ax.plot([row.left, row.start], [y, y], color=color, lw=2, alpha=0.55)
+        ax.plot(row.start, y, "o", ms=9, color=color, mfc=c["bg"], mew=2)
+        ax.plot(row.left, y, "o", ms=10, color=color)
+        if row["name"] == "2021 ER":
+            note = "leans on one observatory, but two others agree"
+            ax.text(row.start + 0.35, y, note, va="center", color=c["soft"], fontsize=10.5)
+    ax.plot([], [], "o", ms=9, color=c["ink"], mfc=c["bg"], mew=2, label="with every sighting")
+    ax.plot([], [], "o", ms=10, color=c["ink"], label="without its best night or observatory")
+    style(
+        ax, c, "What is left when the best night or observatory is taken away", "Strength of the sideways push (sigma)"
+    )
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    ax.set_yticks(range(len(table)), table["name"])
+    for tick, status in zip(ax.get_yticklabels(), table.status):
+        tick.set_color(c["soft"] if status == "other" else c["ink"])
+        tick.set_weight("normal" if status == "other" else "semibold")
+    ax.set_xlim(-0.3, 21)
+    ax.set_xticks(range(0, 16, 5))
+    ax.legend(frameon=False, loc="lower right", labelcolor=c["ink"])
+    save(fig, "sideways-break", mode)
+
+
 def eclipse_shaking(mode):
     c, table = THEMES[mode], pd.read_csv(DATA / "plots/eclipse_shaking.csv")
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), sharey=True, layout="constrained")
@@ -616,6 +768,10 @@ def main():
             hogmanay,
             other_worlds,
             galaxy_spin,
+            forces,
+            sideways_rank,
+            sideways_blind,
+            sideways_break,
             eclipse_shaking,
             apollo17,
             repeating,
