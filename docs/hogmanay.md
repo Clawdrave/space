@@ -57,7 +57,7 @@ Positions are in [`earlier_sightings.csv`](../data/distant/earlier_sightings.csv
 
 - **Nobody else has checked it.** A big telescope could. On 15 September 2027 it should be at RA 359.790°, Dec -0.985°, to within about 7 arcseconds.
 - **Its size is a guess.** It depends on how much light the surface reflects, which is not known.
-- **There are more.** We have since searched the rest of the camera and followed up [five more candidates](five-worlds.md).
+- **There are more.** We have since searched the rest of the camera and found [five more candidates](five-worlds.md), then [another four](four-worlds.md).
 
 ## Repeat it
 

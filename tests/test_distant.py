@@ -66,32 +66,43 @@ def test_stacking_finds_a_faint_mover_and_ignores_a_star():
     assert backwards[50:71, 50:71].max() < 5
 
 
-FIVE = pd.read_csv(DATA / "five_worlds.csv")
+WORLDS = pd.concat([pd.read_csv(DATA / "five_worlds.csv"), pd.read_csv(DATA / "four_worlds.csv")])
 
 
 @pytest.mark.parametrize(
-    "world, size, shape, tilt",
+    "world, size, shape, tilt, nights, hidden_year",
     [
-        (2, 43.61, 0.049, 7.455),
-        (3, 43.91, 0.051, 1.711),
-        (4, 42.99, 0.075, 3.652),
-        (5, 43.73, 0.066, 4.380),
-        (6, 43.55, 0.150, 3.359),
+        (2, 43.61, 0.049, 7.455, 4, "2022"),
+        (3, 43.91, 0.051, 1.711, 4, "2022"),
+        (4, 42.99, 0.075, 3.652, 4, "2022"),
+        (5, 43.73, 0.066, 4.380, 4, "2022"),
+        (6, 43.55, 0.150, 3.359, 4, "2022"),
+        (7, 42.62, 0.064, 2.538, 4, "2022"),
+        (8, 44.42, 0.061, 1.187, 7, "2019"),
+        (9, 45.18, 0.051, 3.051, 6, "2019"),
+        (10, 43.80, 0.036, 3.380, 6, "2019"),
     ],
 )
-def test_each_of_the_five_follows_one_orbit_that_predicts_2022(world, size, shape, tilt):
-    table = FIVE[FIVE.world == world]
-    nights = table.mjd_utc.astype(int)
-    assert nights.nunique() == 4
+def test_each_world_follows_one_orbit_that_predicts_a_hidden_year(world, size, shape, tilt, nights, hidden_year):
+    table = WORLDS[WORLDS.world == world]
+    assert table.mjd_utc.astype(int).nunique() == nights
     orbit = distant.fit(table.mjd_utc, table.ra_deg, table.dec_deg, table.error_arcsec)
     assert orbit.elements() == pytest.approx([size, shape, tilt], abs=0.02)
     assert orbit.chi2 < 1.5 * (2 * len(table) - 6)
-    known, hidden = table[table.mjd_utc < 59500], table[table.mjd_utc > 59500]
-    early = distant.fit(known.mjd_utc, known.ra_deg, known.dec_deg, known.error_arcsec)
-    gaps = [distant.miss(early, r.mjd_utc, r.ra_deg, r.dec_deg) for r in hidden.itertuples()]
+    hide = table.time_utc.str.startswith(hidden_year)
+    known, hidden = table[~hide], table[hide]
+    rest = distant.fit(known.mjd_utc, known.ra_deg, known.dec_deg, known.error_arcsec)
+    gaps = [distant.miss(rest, r.mjd_utc, r.ra_deg, r.dec_deg) for r in hidden.itertuples()]
     (across, along), (narrow, long) = np.mean([gap for gap, _ in gaps], axis=0), gaps[0][1]
     assert abs(across) < 2 * np.hypot(narrow, 0.06)
     assert abs(along) < 2 * long
+
+
+def test_every_night_used_for_the_last_four_has_its_pictures_listed():
+    four = WORLDS[WORLDS.world > 6]
+    pictures = pd.read_csv(DATA / "four_worlds_pictures.csv")
+    assert set(four.time_utc.str[:10]) <= set(pictures.night)
+    assert pictures.noirlab_md5.is_unique
 
 
 def test_early_sightings_come_before_the_official_discoveries():

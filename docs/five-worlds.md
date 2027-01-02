@@ -65,12 +65,12 @@ The teams who took the pictures may have seen them and not said so yet.
 
 - **Some are surer than others.** Samhain is the faintest. Reveillon and Omisoka rest on the 2022 night with the higher chance of a false match, and Omisoka fits its orbit a little less tightly.
 - **The brightness is rough.** The 2019 and 2021 pictures used different colour filters. Samhain and Reveillon look a bit brighter in 2021 than the others do by comparison.
-- **There are more dots.** About 40 others were seen on the two 2019 nights only. That is too short to work out an orbit, so they are not claimed here.
+- **There are more.** We have since found [four more candidates](four-worlds.md). About 40 other dots were seen on the two 2019 nights only, and that is too short to work out an orbit, so they are not claimed here.
 
 ## Repeat it
 
 ```sh
-python scripts/five_worlds.py
+python scripts/worlds.py Silvester Callie Samhain Reveillon Omisoka
 ```
 
 It works offline in under a minute. It fits each orbit, then hides 2022 and predicts it. The wide search that first found them is not included.
