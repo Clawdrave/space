@@ -1,13 +1,16 @@
 name,A3_1e12,error_1e12,strength_sigma,weakest_without_one_night,weakest_without_one_observatory,status,source
-2021 ER,-89.7,6.2,14.4,11.7,2.6,found here,this work
-2007 EG,-6.45,0.59,10.9,8.6,9.8,found here,this work
-2019 XN3,-19.9,2.4,8.3,6.4,7.2,found here,this work
-2003 BM4,-2.95,0.6,4.9,3.6,3.7,candidate,this work
-2013 XY20,-97,9,,,,known,NASA/JPL
-2016 NJ33,85,16,,,,known,NASA/JPL
-2016 GW221,35,6.6,,,,known,NASA/JPL
-2005 VL1,-24,3.9,,,,known,NASA/JPL
-2013 BA74,19,5.3,,,,known,NASA/JPL
-2010 RF12,-15,1.4,,,,known,NASA/JPL
-2006 RH120,-12,3.4,,,,known,NASA/JPL
+2021 ER,-93.6,4.7,19.7,15.5,2.9,found here,this work
+2007 EG,-6.6,0.58,11.4,9.2,10.3,found here,this work
+2019 XN3,-19.6,1.8,10.9,6.7,8.9,found here,this work
+2013 KS1,6.04,0.69,8.8,6.3,6.4,found here,this work
+2017 RH16,6.5,1.0,6.5,4.8,4.9,candidate,this work
+2015 WN1,-13.0,2.2,6.0,4.9,4.2,candidate,this work
+2003 BM4,-3.32,0.58,5.7,3.7,4.3,candidate,this work
+2013 XY20,-97.0,9.0,,,,known,NASA/JPL
+2016 NJ33,85.0,16.0,,,,known,NASA/JPL
+2016 GW221,35.0,6.6,,,,known,NASA/JPL
+2005 VL1,-24.0,3.9,,,,known,NASA/JPL
+2013 BA74,19.0,5.3,,,,known,NASA/JPL
+2010 RF12,-15.0,1.4,,,,known,NASA/JPL
+2006 RH120,-12.0,3.4,,,,known,NASA/JPL
 1998 KY26,1.7,1.1,,,,known,NASA/JPL

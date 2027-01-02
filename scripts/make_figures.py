@@ -18,6 +18,7 @@ from astropy import units as u
 from astropy.coordinates import get_body_barycentric
 from astropy.time import Time
 from matplotlib.colors import LinearSegmentedColormap
+from scipy.ndimage import gaussian_filter
 
 from space import distant, moonquakes, passes
 
@@ -313,7 +314,7 @@ def sideways_rank(mode):
     table["speed"] = table.A3_1e12.abs() * 0.0632  # cm per second gained in a year at 1 au
     table["error"] = table.error_1e12 * 0.0632
     table = table.sort_values("speed", ignore_index=True)
-    fig, ax = plt.subplots(figsize=(11, 5.8), layout="constrained")
+    fig, ax = plt.subplots(figsize=(11, 6.8), layout="constrained")
     for y, row in table.iterrows():
         color = c["soft"] if row.status == "known" else c["blue"]
         fill = c["bg"] if row.status == "candidate" else color
@@ -390,12 +391,62 @@ def sideways_blind(mode):
     save(fig, "sideways-blind", mode)
 
 
+def sideways_old_photos(mode):
+    """2013 KS1 in two photos nobody had reported, and where it was compared with two predictions."""
+    c, table = THEMES[mode], pd.read_csv(DATA / "plots/sideways_ks1.csv", index_col="what")
+    fig, (left, right) = plt.subplots(1, 2, figsize=(11, 5.9), layout="constrained")
+    fig.set_facecolor(c["bg"])
+    fig.get_layout_engine().set(w_pad=0.12, h_pad=0.08)
+    with np.load(DATA / "plots/sideways_ks1.npz") as held:
+        picture, step = gaussian_filter(held["photo"].astype(float), 1.6), float(held["step_arcsec"])
+    edge = picture.shape[0] / 2 * step
+    top = picture[30:51, 30:51].max()
+    left.imshow(
+        picture, cmap="gray", vmin=-0.1 * top, vmax=0.95 * top, origin="lower", extent=(-edge, edge, -edge, edge),
+        interpolation="bilinear",
+    )  # fmt: skip
+    left.plot([5, 8], [-8.6, -8.6], color="#e6edf3", lw=2)
+    left.text(6.5, -8.4, "3 arcseconds", color="#e6edf3", ha="center", va="bottom", fontsize=10.5)
+    left.plot(0, 0, "o", ms=62, mfc="none", mec="#58a6ff", mew=2)
+    left.text(0, -3.1, "2013 KS1", color="#58a6ff", ha="center", va="top", weight="semibold", fontsize=12.5)
+    left.set_xlim(-9.4, 9.4)
+    left.set_ylim(-9.4, 9.4)
+    left.set_xticks([])
+    left.set_yticks([])
+    for spine in left.spines.values():
+        spine.set_color(c["grid"])
+    left.set_title("18 May 2022", color=c["ink"], weight="semibold", loc="left", pad=30)
+    note = "Dark Energy Camera, Chile, 2 photos added"
+    left.text(0, 1.025, note, color=c["soft"], transform=left.transAxes, fontsize=11.5)
+    style(right, c, "Where it was, against two predictions", "Along its path (arcseconds)", "Across it (arcseconds)")
+    looks = {
+        "no push": (c["accent"], "o", "without a push", (0, 0.16), "bottom"),
+        "push": (c["blue"], "o", "with a sideways push", (0, -0.16), "top"),
+        "photos": (c["ink"], "s", "in the photos", (0, 0.16), "bottom"),
+    }
+    for what, (color, shape, label, shift, side) in looks.items():
+        row = table.loc[what]
+        right.errorbar(
+            row.along_arcsec, row.across_arcsec, xerr=row.along_error, yerr=row.across_error, fmt=shape, ms=10,
+            color=color, lw=2, capsize=0,
+        )  # fmt: skip
+        right.text(
+            row.along_arcsec + shift[0], row.across_arcsec + shift[1], label, color=c["ink"], ha="center", va=side,
+            weight="semibold", fontsize=12,
+        )  # fmt: skip
+    right.set_aspect("equal")
+    right.set_xlim(-1.05, 0.55)
+    right.set_ylim(-0.75, 0.75)
+    save(fig, "sideways-old-photos", mode)
+
+
 def sideways_break(mode):
     """What is left of each push when its best night or observatory is taken away."""
     c = THEMES[mode]
     others = pd.read_csv(DATA / "sideways/ordinary.csv")
-    others = others[others.strength_sigma.abs() > 5].assign(status="other")
-    table = pd.concat([others, pd.read_csv(DATA / "sideways/pushes.csv").query("status != 'known'")])
+    ours = pd.read_csv(DATA / "sideways/pushes.csv").query("status != 'known'")
+    others = others[(others.strength_sigma.abs() > 5) & ~others.name.isin(ours.name)].assign(status="other")
+    table = pd.concat([others, ours])
     table["start"] = table.strength_sigma.abs()
     table["left"] = table[["weakest_without_one_night", "weakest_without_one_observatory"]].min(axis=1).clip(lower=0)
     table = table.sort_values(["left", "start"], ignore_index=True)
@@ -419,8 +470,8 @@ def sideways_break(mode):
     for tick, status in zip(ax.get_yticklabels(), table.status):
         tick.set_color(c["soft"] if status == "other" else c["ink"])
         tick.set_weight("normal" if status == "other" else "semibold")
-    ax.set_xlim(-0.3, 21)
-    ax.set_xticks(range(0, 16, 5))
+    ax.set_xlim(-0.3, 27.5)
+    ax.set_xticks(range(0, 21, 5))
     ax.legend(frameon=False, loc="lower right", labelcolor=c["ink"])
     save(fig, "sideways-break", mode)
 
@@ -771,6 +822,7 @@ def main():
             forces,
             sideways_rank,
             sideways_blind,
+            sideways_old_photos,
             sideways_break,
             eclipse_shaking,
             apollo17,

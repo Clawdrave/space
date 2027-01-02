@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the sideways push on four small asteroids, and try to break the result.
+"""Measure the sideways push on seven small asteroids, and try to break the result.
 
 Works offline from saved tables. With --nasa it starts again from the sightings and asks NASA's Horizons
 for every position, which takes a few minutes for each asteroid.
@@ -28,6 +28,10 @@ MODELS = {
     "sunlight and heat drift": pushes.SUN_AND_DRIFT,
     "sideways push and drift": pushes.SIDEWAYS,
 }
+PHOTOS = {  # photos we measured ourselves: observatories, first day, and what to call them
+    "2021 ER": (["J04", "V37"], 2461108, "both observatories that measured it after 9 March 2026"),
+    "2013 KS1": (["W84"], 2459717, "the three photos nobody had reported"),
+}
 
 
 def report(name, table):
@@ -43,9 +47,10 @@ def report(name, table):
     )
     weakest = pushes.leave_out(table, table.code)[0]
     print(f"  weakest without one observatory  {weakest[0]:.1f} sigma ({weakest[1]})")
-    if name == "2021 ER":
-        new = np.isin(table.code, ["J04", "V37"])
-        print("  Hide both observatories that measured it after 9 March 2026, and predict them:")
+    if name in PHOTOS:
+        codes, start, what = PHOTOS[name]
+        new = np.isin(table.code, codes) & (table.day >= start)
+        print(f"  Hide {what}, and predict them:")
         for label in ("with heat drift", "sideways push and drift"):
             miss, surprise = pushes.predict(table, MODELS[label], new & table.used)
             print(f"    {label:<25} off by {' and '.join(f'{m:.1f}' for m in miss)} arcsec, {surprise:.1f} sigma")

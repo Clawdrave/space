@@ -17,7 +17,7 @@ Space agencies publish far more than anyone has time to look at. This repo goes 
 | **1** | **The Moon shook during eclipses.** At the Apollo sites the ground shook as the Earth's shadow arrived, and again as sunlight returned. Some of the same quakes came back at eclipse after eclipse. | Seen in all 18 usable records of total eclipses, 1971 to 1975, and on four more sensors in 1976 and 1977. [Frederick Duennebier reported it in 1976](https://ui.adsabs.harvard.edu/abs/1976LPSC....7.1073D/abstract) for one eclipse at Apollo 17. The pattern across many eclipses and sites, and the returning quakes, may be new |
 | **2** | **Seven candidate icy worlds beyond Neptune** that were on no list we checked when we posted them. We call them **Hogmanay, Silvester, Callie, Samhain, Omisoka, Capodanno and Seollal**. Each takes about 280 to 300 years to go around the Sun. | Each seen on at least four nights from 2019 to 2022, and one orbit fits them all. Hide one year, and the other two predict it. Not officially confirmed, and they have no official names |
 | **3** | **Galaxies spin both ways equally.** A 2025 study of one deep Webb image found 60% of its spirals turning clockwise, and made headlines about living inside a black hole. We measured 3,917 spirals in seven deep Webb fields. The split is **50.9% to 49.1%**, and the excess is gone from the original field too. | The cuts and the rule for the verdict were fixed before any direction was seen. A 10-point excess is ruled out at 5.5 sigma, or 3.0 sigma counting the claim's own uncertainty. 164,375 nearby spirals are even as well. The black hole idea itself is not tested |
-| **4** | **Three asteroids are being pushed sideways by something unseen**, and a fourth may be. Gravity, sunlight and heat do not explain it. Objects like this are called dark comets. NASA lists a sideways push for only eight asteroids this small. They are **2021 ER, 2007 EG and 2019 XN3**, plus 2003 BM4 as a candidate. | The three stand at 14, 11 and 8 sigma, and NASA's own orbit calculator agrees. For 2021 ER, the push predicted where two other telescopes saw it, to about half an arcsecond. No gas has been seen, so the cause is open |
+| **4** | **Four asteroids are being pushed sideways by something unseen**, and three more may be. Gravity, sunlight and heat do not explain it. Objects like this are called dark comets. NASA lists a sideways push for only eight asteroids this small. They are **2021 ER, 2007 EG, 2019 XN3 and 2013 KS1**, plus 2017 RH16, 2015 WN1 and 2003 BM4 as candidates. | The four stand at 20, 11, 11 and 9 sigma, and NASA's own orbit calculator agrees. For 2021 ER and 2013 KS1, the push predicted where they would be in photos nobody had reported. No gas has been seen, so the cause is open |
 | **5** | The nearby red dwarf **HD 31412 B** is most likely **two stars** that eclipse each other every 6.64 days. | Pinned to the star, timed to about a minute, and supported by Gaia and Keck. Not yet confirmed by measured speeds. [Toukir Dosani](https://doi.org/10.5281/zenodo.25687887) reported the eclipses first, three days before us. We found them independently |
 | **6** | A **probable new crater** on the Moon, formed between October 2020 and May 2021, and **49 dark marks** that appeared nearby since 2009. | Crater seen in four photos, each mark checked in photos not used to find it |
 | **7** | The published orbit of planet candidate TIC 4809705 does not match the data. The dips repeat every **1.4645 days**, not 4.461. | Seen in seven sectors and two independent pipelines |
@@ -95,19 +95,20 @@ If the universe has no favourite direction, as many spiral galaxies should turn 
 
 ### 4. Asteroids pushed sideways
 
-Sunlight and heat can push a small asteroid, but only within the flat plane of its orbit. We checked 6,803 near-Earth asteroids, most of them small, for a push out of that plane. Three that were on no list have one. The best-known explanation is gas leaking from hidden ice, too thin to see.
+Sunlight and heat can push a small asteroid, but only within the flat plane of its orbit. We checked 6,803 near-Earth asteroids, most of them small, for a push out of that plane. Four that were on no list have one, and three more may. The best-known explanation is gas leaking from hidden ice, too thin to see.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sideways-blind-dark.png">
-  <img src="assets/sideways-blind-light.png" alt="2021 ER in photos from Texas and Tenerife. The orbit with a sideways push lands on it, 0.4 and 0.6 arcseconds off. The best orbit without one misses by 3.3 and 3.8 arcseconds.">
+  <img src="assets/sideways-blind-light.png" alt="2021 ER in photos from Texas and Tenerife. The orbit with a sideways push lands on it, 0.5 and 0.6 arcseconds off. The best orbit without one misses by 3.6 and 4.1 arcseconds.">
 </picture>
 
-- **It passed a prediction.** These photos of 2021 ER are public, but no positions from them were in the official record. The orbit with a push, worked out without them, lands on the asteroid. The best orbit without one misses, by more than 10 sigma.
+- **It passed a prediction.** These photos of 2021 ER are public, but no positions from them were in the official record. The orbit with a push, worked out without them, lands on the asteroid. The best orbit without one misses, by 14 sigma. 2013 KS1 passed the same kind of test in [photos from May 2022](docs/dark-comets.md#the-best-evidence-photos-nobody-had-reported).
 - **It takes very little.** 2021 ER weighs very roughly 2,000 tonnes, and the force on it is about the weight of a paperclip. Losing a gram of gas every minute and a half would do it.
-- **Others rarely do this.** We ran the same test on 867 other asteroids. Ten scored above 5 sigma, and eight of those collapsed when one night or observatory was removed. 2007 EG and 2019 XN3 did not.
+- **Others rarely do this.** We ran the same test on 867 other asteroids. Seven scored above 5 sigma, and five of those collapsed when one night or observatory was removed. The two that held up were 2013 KS1 and 2015 WN1, which is how we found them.
+- **Bad clocks are not the cause.** We took out the clock errors that [another team measured](https://skydex.org/asteroid-station-time-offsets) at 135 observatories. The pushes got stronger, not weaker.
 - **The weak point.** 2021 ER leans on one observatory, Mount Lemmon in Arizona. We checked that telescope's clock against 19 other fast asteroids, and it is good to about half a second. To fake the push it would have to be off by 10 to 18.
 - **Why it matters.** Nobody is sure what drives dark comets, and few are known. In 2026 one of them turned out to have [a faint tail](https://phys.org/news/2026-07-asteroid-unexplained-orbital-shift-dark.html), and a study of another found it [too warm for ice](https://doi.org/10.1016/j.icarus.2026.117361).
-- **The next test.** On 10 March 2028, 2007 EG should be 0.8 arcseconds east of NASA's current prediction.
+- **The next test.** On 10 March 2028, 2007 EG should be 0.8 arcseconds east of NASA's current prediction. 2017 RH16 comes back even sooner, in November 2027, but it will be very faint.
 
 [Full story, with the weak points](docs/dark-comets.md), and [the data](data/sideways).
 
@@ -235,7 +236,7 @@ python scripts/check_candidate.py 4809705 --period 4.461 --epoch 1549.352 --dura
 | Date the Skylab photo, offline | `python scripts/date_photo.py` |
 | Fit the orbit of Hogmanay and test its prediction, offline (`--stack` adds up the 2021 pictures, about 330 MB) | `python scripts/distant_world.py` |
 | Fit the orbits of the other six candidates, offline | `python scripts/worlds.py` |
-| Measure the sideways push on four asteroids, offline (`--nasa` asks NASA's Horizons for every position) | `python scripts/sideways_push.py` |
+| Measure the sideways push on seven asteroids, offline (`--nasa` asks NASA's Horizons for every position) | `python scripts/sideways_push.py` |
 | Recompute every galaxy spin result, offline (needs `pip install -r galaxy-spin/requirements.txt`) | `python galaxy-spin/reproduce.py` |
 | Time the eclipses of HD 31412 B | `python scripts/time_eclipses.py 262501618 --sector 110 --spacing 3.3192 --first 4346.07 --skip 3` |
 | Time the eclipses of TIC 35349987, and test the orbit | `python scripts/long_orbit.py` |
@@ -274,7 +275,7 @@ assets/          figures in light and dark versions
 - [ ] Ask a moonquake expert which parts of the eclipse shaking are new
 - [ ] Get the seven candidate worlds seen again by a large telescope
 - [ ] Follow up about 40 more moving dots seen on only two nights
-- [ ] Get 2007 EG seen in March 2028, and check 2013 KS1 and 2015 WN1 for a sideways push
+- [ ] Get 2017 RH16 seen in November 2027, and 2007 EG in March 2028
 - [ ] Get speeds for HD 31412 B and TIC 35349987, to weigh their stars
 - [ ] Ask for the 2025 galaxy list's selection steps, to learn why it is lopsided
 - [ ] Compare more of the Moon
@@ -304,7 +305,7 @@ The Apollo 14, 15 and 16 seismic records come from [EarthScope](https://doi.org/
 
 The pictures of Hogmanay and the other six candidates come from the [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/), taken with the Dark Energy Camera on the Víctor M. Blanco 4-metre Telescope for programmes led by J. Peña (2019B-1010) and D. Trilling (2019A-0337). They were checked against lists from the [Minor Planet Center](https://minorplanetcenter.net/), and measured with stars from Gaia and Pan-STARRS.
 
-The sightings of the four asteroids come from the [Minor Planet Center](https://minorplanetcenter.net/), and the orbits from [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The photos come from the [ESA NEO Coordination Centre](https://neo.ssa.esa.int/), which took them with its Optical Ground Station and with [Las Cumbres Observatory](https://archive.lco.global/) (proposal TSO2026A-020), and from the [Zwicky Transient Facility](https://www.ztf.caltech.edu/).
+The sightings of the seven asteroids come from the [Minor Planet Center](https://minorplanetcenter.net/), and the orbits from [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The photos come from the [ESA NEO Coordination Centre](https://neo.ssa.esa.int/), which took them with its Optical Ground Station and with [Las Cumbres Observatory](https://archive.lco.global/) (proposal TSO2026A-020), from the [Zwicky Transient Facility](https://www.ztf.caltech.edu/), from the [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/) (Dark Energy Camera, Young Supernova Experiment, proposal 2021A-0275) and from the [Canadian Astronomy Data Centre](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/) (Canada-France-Hawaii Telescope, program 17BH99). The clock errors come from [Wentao Li, Samir Mohammad and Mithil Salunkhe](https://skydex.org/asteroid-station-time-offsets), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The galaxy images come from the James Webb Space Telescope (NASA/ESA/CSA), through the [DAWN JWST Archive](https://dawn-cph.github.io/dja/) and [COSMOS-Web](https://cosmos.astro.caltech.edu/), and from the [DESI Legacy Imaging Surveys](https://www.legacysurvey.org/). The classifier learned from the volunteers of [Galaxy Zoo](https://www.galaxyzoo.org/). The [paper](galaxy-spin/paper/main.pdf) credits each survey.
 

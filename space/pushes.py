@@ -104,7 +104,11 @@ class Table:
 
 
 def prepare(sightings, orbit, rounds=2, say=lambda text: None):
-    """Compare sightings with an orbit in Horizons, improve the orbit, and compare again."""
+    """Compare sightings with an orbit in Horizons, improve the orbit, and compare again.
+
+    clock_error_s is how far ahead of the true time each observatory's clock runs, where that has been measured.
+    It makes the asteroid look as if it lags behind, so each miss is moved forward by its speed times that error.
+    """
     times, codes = sightings.jd_utc.to_numpy(), sightings.observatory.to_numpy(str)
     seen = sightings[["ra_deg", "dec_deg"]].to_numpy()
     numbers = np.array([orbit[name] for name in NAMES], float)
@@ -125,8 +129,9 @@ def prepare(sightings, orbit, rounds=2, say=lambda text: None):
         numbers, None, np.column_stack(columns), gap(later, now) / 60, sightings.error_arcsec.to_numpy(), night, codes,
         np.floor(times).astype(int), sightings.used.to_numpy(bool), orbit.scatter, orbit.offset_arcsec, orbit.clock_s,
     )  # fmt: skip
+    lag = np.tile(sightings.clock_error_s.fillna(0), 2) * table.speed
     for turn in range(rounds + 1):
-        table.misses = gap(seen, positions(table.orbit, orbit.epoch, times, codes))
+        table.misses = gap(seen, positions(table.orbit, orbit.epoch, times, codes)) + lag
         say(
             f"  round {turn}: typical miss {np.sqrt(np.mean(table.misses[np.tile(table.used, 2)] ** 2) * 2):.3f} arcsec"
         )

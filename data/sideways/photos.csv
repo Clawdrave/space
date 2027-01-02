@@ -114,3 +114,7 @@ asteroid,telescope,file,time_utc
 2019 XN3,"Zwicky Transient Facility, Palomar (I41)",ztf_20191214197731_000775_zg_c10_o_q1_sciimg.fits,2019-12-14T04:44:59
 2019 XN3,"Zwicky Transient Facility, Palomar (I41)",ztf_20191216220370_000656_zr_c14_o_q1_sciimg.fits,2019-12-16T05:17:37
 2019 XN3,"Zwicky Transient Facility, Palomar (I41)",ztf_20191216249086_000656_zr_c14_o_q1_sciimg.fits,2019-12-16T05:59:00
+2013 KS1,"Dark Energy Camera, Cerro Tololo (W84)",c4d_220518_071341_ooi_r_v1.fits.fz,2022-05-18T07:13:41
+2013 KS1,"Dark Energy Camera, Cerro Tololo (W84)",c4d_220518_072245_ooi_i_v1.fits.fz,2022-05-18T07:22:45
+2013 KS1,"Dark Energy Camera, Cerro Tololo (W84)",c4d_220521_073536_ooi_i_v1.fits.fz,2022-05-21T07:35:36
+2017 RH16,"Canada-France-Hawaii Telescope, Maunakea (T14)",2170975p.fits.fz,2017-09-14T08:32:38
